@@ -1,122 +1,80 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
+import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+
+import Calendar from './Pages/Calendar/Calendar'
+
+import Createactivity from './Pages/Create_Activity/Createactivity'
+
+import Dashboard from './Pages/Dashboard/Dashboard'
+
+import ActivitiesFollowedGroups from './Pages/Discover_Activities/Activities_followed_groups/Activitiesfollowedgroups'
+import Activitymap from './Pages/Discover_Activities/Activity_map/Activitymap'
+import Bookmarked from './Pages/Discover_Activities/Bookmarked/Bookmarked'
+import Myactivities from './Pages/Discover_Activities/My_Activities/Myactivities'
+import Specificactivity from './Pages/Discover_Activities/Specific_activity/Specificactivity'
+import Specificpoll from './Pages/Discover_Activities/Specific_poll/Specificpoll'
+import Discoveractivities from './Pages/Discover_Activities/Discoveractivities'
+
+import Specificequipment from './Pages/Facilities/Equipment/Specific_equipment/Specificequipment'
+import Equipment from './Pages/Facilities/Equipment/Equipment'
+import Roommap from './Pages/Facilities/Rooms/Room_map/Roommap'
+import Specificroom from './Pages/Facilities/Rooms/Specific_room/Specificroom'
+import Rooms from './Pages/Facilities/Rooms/Rooms'
+import Facilities from './Pages/Facilities/Facilities'
+
+import Discovergroups from './Pages/Groups/Discover_groups/Discovergroups'
+import Followedgroups from './Pages/Groups/Followed_groups/Followedgroups'
+import Mygroups from './Pages/Groups/My_groups/Mygroups'
+import ActivitiesByGroup from './Pages/Groups/Specific_Groups/Activities_by_group/Activitiesbygroup'
+import Managegroup from './Pages/Groups/Specific_Groups/Manage_group/Managegroup'
+import Specificgroups from './Pages/Groups/Specific_Groups/Specificgroups' 
+import Groups from './Pages/Groups/Groups'
+
+import Leaderboard from './Pages/Leaderboard/Leaderboard'
+
+import Login from './Pages/Login/Login'
+
+import Prelogin from './Pages/Pre-login/prelogin'
+
+import Profile from './Pages/Profile/Profile'
+
+
+//all global code in here
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <Router>
+      <Routes>
+        <Route path="/" element={<Prelogin />} />
+        <Route path="/Calendar" element={<Calendar />} />
+        <Route path="/Createactivity" element={<Createactivity />} />
+        <Route path="/Dashboard" element={<Dashboard />} />
+        <Route path="/Activitiesfollowedgroups" element={<ActivitiesFollowedGroups />} />
+        <Route path="/Activitymap" element={<Activitymap />} />
+        <Route path="/Bookmarked" element={<Bookmarked />} />
+        <Route path="/Myactivities" element={<Myactivities />} />
+        <Route path="/Specificactivity" element={<Specificactivity />} />
+        <Route path="/Specificpoll" element={<Specificpoll />} />
+        <Route path="/Discoveractivities" element={<Discoveractivities />} />
+        <Route path="/Specificequipment" element={<Specificequipment />} />
+        <Route path="/Equipment" element={<Equipment />} />
+        <Route path="/Roommap" element={<Roommap />} />
+        <Route path="/Specificroom" element={<Specificroom />} />
+        <Route path="/Rooms" element={<Rooms />} />
+        <Route path="/Facilities" element={<Facilities />} />
+        <Route path="/Discovergroups" element={<Discovergroups />} />
+        <Route path="/Followedgroups" element={<Followedgroups />} />
+        <Route path="/Mygroups" element={<Mygroups />} />
+        <Route path="/Activitiesbygroup" element={<ActivitiesByGroup />} />
+        <Route path="/Managegroup" element={<Managegroup />} />
+        <Route path="/Specificgroups" element={<Specificgroups />} />
+        <Route path="/Groups" element={<Groups />} />
+        <Route path="/Leaderboard" element={<Leaderboard />} />
+        <Route path="/Login" element={<Login />} />
+        <Route path="/Profile" element={<Profile />} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App
