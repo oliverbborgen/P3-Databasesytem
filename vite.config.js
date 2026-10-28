@@ -43,10 +43,15 @@ function mockApi() {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), mockApi()],
-    resolve: {
+  plugins: [react()],
+  resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
+    },
+  },
+  server: {
+    proxy: {
+      '/api': 'http://localhost:8080', // forward /api requests to Spring Boot
     },
   },
 })

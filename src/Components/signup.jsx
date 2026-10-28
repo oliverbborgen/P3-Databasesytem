@@ -23,38 +23,51 @@ const Signup = () => {
 
   // Runs when the form is submitted
   const handleSubmit = async (e) => {
-    e.preventDefault()   
+    e.preventDefault()
+
+        if (!STUDIES.includes(form.fieldOfStudy)) {
+        setError('Please choose a field of study from the list')
+          return
+        }
 
         if (!/^[^@\s]+@([a-z0-9-]+\.)*aau\.dk$/i.test(form.email)) {
           setError('AAU mail required')
           return
         }
 
+        if (form.password !== form.confirm) {
+          setError('Passwords do not match')
+          return
+        }
+        
 
-    if (form.password !== form.confirm) {
-      setError('Passwords do not match')
-      return
-    }
-    //sends the users signup data from the browser to your Java backend as an HTTP request.
-    const res = await fetch('/api/signup', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: form.name,
-        email: form.email,
-        phone: form.phone,
-        fieldOfStudy: form.fieldOfStudy,
-        password: form.password,
-      }),
-    })
+      const res = await fetch('http://localhost:8080/api/users/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          phoneNumber: form.phone,       
+          fieldOfStudy: form.fieldOfStudy,
+          password: form.password,
+        }),
+      })
     const data = await res.json()
 
     if (!res.ok) {
-      setError(data.error)   // e.g. "An account with this email already exists"
+      setError(data.error)   //"An account with this email already exists"
       return
     }
     navigate('/Login')
   }
+
+  const STUDIES = [
+  'Computer Science',
+  'Software',
+  'Information Technology',
+  'Interaction Design',
+  'Data Science and Machine Learning',
+]
 
   return (
     <div className='addUser'>
@@ -77,9 +90,17 @@ const Signup = () => {
             autoComplete='off' placeholder='Enter phone number' />
 
           <label htmlFor='fieldOfStudy'>Field of Study:</label>
-          <input type='text' id='fieldOfStudy' name='fieldOfStudy'
-            value={form.fieldOfStudy} onChange={handleChange}
-            autoComplete='off' placeholder='Choose field of study' />
+          <select
+            id='fieldOfStudy'
+            name='fieldOfStudy'
+            value={form.fieldOfStudy}
+            onChange={handleChange}
+          >
+            <option value='' disabled>Choose field of study</option>
+            {STUDIES.map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
 
           <label htmlFor='password'>Password:</label>
           <input type='password' id='password' name='password'

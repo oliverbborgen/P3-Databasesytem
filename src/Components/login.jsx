@@ -20,18 +20,20 @@ const Login = () => {
     setError('')
 
     try {
-      const res = await fetch('/api/login', {
+      const res = await fetch('http://localhost:8080/api/users/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include', // lets the browser store the session cookie
         body: JSON.stringify(form),
       })
       const data = await res.json()
 
       if (!res.ok) {
-        setError(data.error)   // "Invalid email or password"
+        setError(data.error)   // "Forkert email eller password"
         return
       }
+
+      // remember who is logged in
+      localStorage.setItem('user', JSON.stringify(data))
       navigate('/Dashboard')
     } catch {
       setError('Could not reach the server. Try again.')
