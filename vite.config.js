@@ -2,6 +2,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import { fileURLToPath } from "node:url"; //makes it easier to use import, instead of using ../../ we can use @ to automatically b in SRC folder
 
+//Mail: test@student.aau.dk
+//Password: kodeord67
 
 //alt her fra til næste kommentar skal slettes når database og server er oppe og kører
 function mockApi() {
