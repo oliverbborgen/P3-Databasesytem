@@ -1,5 +1,6 @@
 .addUser{
-    width: 50%;
+    width: 100%;
+    max-width: 550px;
     margin: 50px auto;
     background-color: white;
     padding: 40px;
