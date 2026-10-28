@@ -12,7 +12,6 @@ import {
   BellFill,
   PersonFill,
 } from 'react-bootstrap-icons';
-
 const navLinks = [
   { to: "/Dashboard", label: "Dashboard" },
   { to: "/Discoveractivities", label: "Discover activities" },
