@@ -9,6 +9,9 @@ export default function Prelogin() {
         <Link to="/Login" className={`nav-btn ${pathname === "/Login" ? "active" : ""}`}>
           Login
         </Link>
+        <Link to="/Signup" className={`nav-btn ${pathname === "/Signup" ? "active" : ""}`}>
+          Signup
+        </Link>
       </nav>
       <main className="page-content">
         <h1>Pre-login</h1>

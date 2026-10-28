@@ -1,20 +1,13 @@
 import { Link, useLocation } from "react-router-dom";
+import Login from "@/Components/Login";
 
-export default function Login() {
+export default function LoginPage() {
   const { pathname } = useLocation();
 
   return (
-    <div className="page page-login">
-      <nav className="nav-bar">
-        <Link to="/" className={`nav-btn ${pathname === "/" ? "active" : ""}`}>
-          Back
-        </Link>
-        <Link to="/Dashboard" className={`nav-btn ${pathname === "/Dashboard" ? "active" : ""}`}>
-          Dashboard
-        </Link>
-      </nav>
+    <div className="page-login">
       <main className="page-content">
-        <h1>Login</h1>
+        <Login />
       </main>
     </div>
   );

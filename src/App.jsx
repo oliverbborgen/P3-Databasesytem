@@ -1,5 +1,6 @@
 import './App.css'
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import {BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import ProtectedRoute from '@/Components/ProtectedRoutes'
 
 import Calendar from './Pages/Calendar/Calendar'
 
@@ -32,6 +33,7 @@ import Groups from './Pages/Groups/Groups'
 
 import Leaderboard from './Pages/Leaderboard/Leaderboard'
 
+import Signup from './Pages/Login/Signup'
 import Login from './Pages/Login/Login'
 
 import Prelogin from './Pages/Pre-login/prelogin'
@@ -45,7 +47,11 @@ function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/Signup" element={<Signup />} />
+        <Route path="/Login" element={<Login />} />
         <Route path="/" element={<Prelogin />} />
+
+    <Route element={<ProtectedRoute />}>
         <Route path="/Calendar" element={<Calendar />} />
         <Route path="/Createactivity" element={<Createactivity />} />
         <Route path="/Dashboard" element={<Dashboard />} />
@@ -70,8 +76,8 @@ function App() {
         <Route path="/Specificgroups" element={<Specificgroups />} />
         <Route path="/Groups" element={<Groups />} />
         <Route path="/Leaderboard" element={<Leaderboard />} />
-        <Route path="/Login" element={<Login />} />
         <Route path="/Profile" element={<Profile />} />
+         </Route>
       </Routes>
     </Router>
   );
