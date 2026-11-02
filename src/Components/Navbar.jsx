@@ -1,5 +1,17 @@
 import { Link, useLocation } from "react-router-dom";
-
+import Logo from "@/assets/Logo.png";
+import "./Navbar.css";
+import {
+  TrophyFill,
+  PeopleFill,
+  CalendarFill,
+  BuildingFill,
+  Globe,
+  Search,
+  PlusSquare,
+  BellFill,
+  PersonFill,
+} from 'react-bootstrap-icons';
 const navLinks = [
   { to: "/Dashboard", label: "Dashboard" },
   { to: "/Discoveractivities", label: "Discover activities" },
@@ -32,16 +44,67 @@ export default function Navbar() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="nav-bar">
-      {navLinks.map(({ to, label }) => (
-        <Link
-          key={to}
-          to={to}
-          className={`nav-btn ${pathname === to ? "active" : ""}`}
-        >
-          {label}
+    <div className="header">
+      <div className= "left-header">
+        <Link to="/Dashboard" className="nav-btn logo-btn">
+          <img src={Logo} className="logo-image" />
         </Link>
-      ))}
-    </nav>
+
+        <Link to="/Leaderboard" className="nav-btn">
+          <TrophyFill size={16} />
+        </Link>
+
+        <div className="dropdown">
+          <button className="nav-btn">
+            <PeopleFill size={16} />
+          </button>
+          <div className="dropdown-content">
+            <Link to="/Discovergroups" className="dropdown-item">Groups</Link>
+            <Link to="/Followedgroups" className="dropdown-item">Followed groups</Link>
+            <Link to="/Mygroups" className="dropdown-item">My groups</Link>
+          </div>
+        </div>
+
+        <Link to="/Calendar" className="nav-btn">
+           <CalendarFill size={16} />
+        </Link>
+
+        <Link to="/Facilities" className="nav-btn">
+          <BuildingFill size={16} />
+        </Link>
+
+        <div className="dropdown">
+          <button className="nav-btn">
+            <Globe size={16} />
+          </button>
+          <div className="dropdown-content">
+            <Link to="/Discoveractivities" className="dropdown-item">Activities</Link>
+            <Link to="/Bookmarked" className="dropdown-item">Bookmarked</Link>
+            <Link to="/Activitiesfollowedgroups" className="dropdown-item">Followed groups' activities</Link>
+            <Link to="/Myactivities" className="dropdown-item">My activities</Link>
+            <Link to="/Activitymap" className="dropdown-item">Activity map</Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="search-container">
+        <Search size={14} className="search-icon" />
+        <input className="search-bar" placeholder="Search" />
+      </div>
+
+      <div className="right-header">
+        <button className="nav-btn">
+          <PlusSquare size={16} />
+        </button>
+        
+        <button className="nav-btn">
+          <BellFill size={16} />
+        </button>
+
+        <Link to="/Profile" className="nav-btn">
+          <PersonFill size={16} />
+        </Link>
+      </div>
+    </div>
   );
 }
