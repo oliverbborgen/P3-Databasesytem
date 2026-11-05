@@ -1,7 +1,18 @@
-const BASE_URL = "http://localhost:8080/api";
+import axios from "axios";
+
+const API_BASE_URL = "http://localhost:8080/api";
+
+export const api = axios.create({
+  baseURL: '/api',          
+  withCredentials: true,
+})
+const getErrorMessage = (error, fallback) =>
+  error.response?.data?.message || fallback
+
 
 export async function request(path, options = {}) {
-  const res = await fetch(BASE_URL + path, {
+  const res = await fetch(`${API_BASE_URL}${path}`, {
+    credentials: "include", 
     headers: { "Content-Type": "application/json" },
     ...options,
   });

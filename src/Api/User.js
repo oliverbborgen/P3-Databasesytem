@@ -6,6 +6,9 @@ export const registerUser = (user) =>
 
 //take login data from database
 export const loginUser = (credentials) =>
-  request("/users/login", { method: "POST", body: JSON.stringify(credentials) });
+  request("/auth/login", { method: "POST", body: JSON.stringify(credentials) });
 
+
+export const loadSession = (data) =>
+  request("/auth/me", { method: "GET", body: JSON.stringify(data) });
 
