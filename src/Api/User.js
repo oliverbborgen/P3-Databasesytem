@@ -8,7 +8,10 @@ export const registerUser = (user) =>
 export const loginUser = (credentials) =>
   request("/auth/login", { method: "POST", body: JSON.stringify(credentials) });
 
-
+//henter en session fra serveren
 export const loadSession = (data) =>
   request("/auth/me", { method: "GET", body: JSON.stringify(data) });
 
+
+export const logoutUser = () =>
+  request("/auth/logout", { method: "POST" });

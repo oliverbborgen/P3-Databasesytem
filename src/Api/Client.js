@@ -1,5 +1,6 @@
 import axios from "axios";
 
+//dette burde ikke være nødvendigt
 const API_BASE_URL = "http://localhost:8080/api";
 
 export const api = axios.create({
@@ -12,6 +13,7 @@ const getErrorMessage = (error, fallback) =>
 
 export async function request(path, options = {}) {
   const res = await fetch(`${API_BASE_URL}${path}`, {
+    //tillad cookies til cross-origin requests
     credentials: "include", 
     headers: { "Content-Type": "application/json" },
     ...options,
