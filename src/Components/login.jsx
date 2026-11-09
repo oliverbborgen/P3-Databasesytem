@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { LoginUser } from '@/API/User'
+import { loginUser } from '@/API/User'
 import './signup.css'
 
 const Login = () => {
