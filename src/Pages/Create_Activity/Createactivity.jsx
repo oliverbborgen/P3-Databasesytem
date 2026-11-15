@@ -1,12 +1,12 @@
 import Navbar from "@/Components/Navbar";
+import CreateActivity from "@/Components/CreateActivity";
 
-export default function CreateActivity() {
+export default function CreateActivityPage() {
   return (
     <div className="page">
       <Navbar />
       <main className="page-content">
-        <h1>Create Activity</h1>
-        {/* page content goes here */}
+        <CreateActivity />
       </main>
     </div>
   );
