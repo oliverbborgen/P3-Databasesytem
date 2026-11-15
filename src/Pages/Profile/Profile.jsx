@@ -1,92 +1,14 @@
-import Navbar from "../../Components/Navbar";
-import {logoutUser} from "../../Api/User";
-import { useNavigate } from 'react-router-dom'
+import { Link, useLocation } from "react-router-dom";
+import Profile from "@/Components/profile";
 
-export default function Profile() {
-    const navigate = useNavigate();
-    async function handleLogout() {
-    setBusy(true)
-      try {
-      await logoutUser()
-      navigate('Login')
-    } catch (error) {
-      setMeMessage(error instanceof Error ? error.message : 'Logout failed')
-    } finally {
-      setBusy(false)
-    }
-  }
+export default function ProfilePage() {
+  const { pathname } = useLocation();
+
   return (
-    <div className="page">
-      <Navbar />
+    <div className="page-signup">
       <main className="page-content">
-        <h1>Profile</h1>
-        <li><MyAccount title="My account"/></li>
-        <li><Settings title="Settings"/></li>
-        <li><ActivitiesByMe title="Activities by me"/></li>
-        <li><PollsByMe title="Polls by me"/></li>
-        <li><GroupsByMe title="Groups by me"/></li>
-        <li><TOS title="Terms of Service"/></li>
-        <li><LogOut title="Log out" handleLogout={handleLogout} link="/login"/></li>
+        <Profile />
       </main>
     </div>
-  );
-}
-
-
-function MyAccount({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function Settings({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function ActivitiesByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function PollsByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function GroupsByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function TOS({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function LogOut({title, handleLogout, link}) {
-  return (
-    <a href={link}>
-      <div>
-          <button onClick={handleLogout}>{title}</button>
-      </div>
-    </a>
   );
 }
