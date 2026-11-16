@@ -4,6 +4,15 @@
     width: 100%;
 }
 
+
+
+.containerLimit .poster:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease-in-out;
+    z-index: 9000 !important;
+}
+
+
 .container{
     position: relative;
     width: 25%;
@@ -11,6 +20,7 @@
     float: left;
     background: rgb(102 102 102 / 0);
 }
+
 
 .poster{
     position: relative;
@@ -26,11 +36,13 @@
     width: 20px;
     border-Radius: 50%;
     background-Color: blue;
-    top: -140px;
+    top: -160px;
     left: 90px;
 }
-{/*
+
+/*
+{
 large: top -180 left 120
 Small: top -140 left 90
 
- */}
+ }*/

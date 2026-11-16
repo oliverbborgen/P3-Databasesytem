@@ -1,0 +1,112 @@
+
+.DiscoverText {
+    transform: translate(0px, 15px);
+    display: flex;
+    width: auto;
+    height: auto;
+    padding: 0em 1em;
+    align-items: center;
+    justify-content: center;
+    background: #FEF0D6;
+    color: black;
+}
+
+.PosterBoardBackground {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 0 0 auto;
+    width: calc(60vw - var(--dashboard-left-offset));
+    height: calc(100vh - var(--dashboard-top-offset) - var(--dashboard-bottom-offset));
+    border: 20px solid #CFBC9B;
+    align-items: center;
+    justify-content: top;
+    background: #B38259;
+}
+
+.PosterBoardBackground .containerLimit {
+    display: grid;
+    grid-template-columns: repeat(4, 250px);
+    justify-content: center;
+    align-items: center;
+    gap: 0px;
+    transform: translate(-50px, -70px);
+    
+}
+
+.PosterBoardBackground .container {
+    height: 320px;
+    width: auto;
+    float: none;
+}
+
+/*
+.PosterBoard {
+    display: flex;
+    flex: 0 0 auto;
+    width: 600px;
+    height: 600px;
+    border: 20px solid rgb(92, 31, 31);
+    align-items: center;
+    justify-content: center;
+    background: rgb(235, 204, 67);
+    color: white;
+}*/
+
+.DashboardUpcomingGroupsActivities {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    height: 600px;
+    border: 2px solid black;
+    align-items: center;
+    justify-content: center;
+    background: navy;
+}
+
+.DashboardPatchNotes {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 2px solid black;
+    align-items: top;
+    justify-content: left;
+    background: navy;
+    color: white;
+}
+
+/*layout for the groups and normal activities, to the right of the poster board */
+.DashboardActivityCards {
+    display: flex;
+    flex: 0 0 600px;
+    min-width: 0;
+    gap: 16px;
+}
+
+/*layout for the groups and normal activities, and the patch notes*/
+.DashboardActivitiesLayout {
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    height: calc(100vh - var(--dashboard-top-offset) - var(--dashboard-bottom-offset));
+    flex-direction: column;
+    gap: 16px;
+}
+
+/*layout for the whole page, including the poster board and the activities*/
+.DashboardContentLayout {
+    --dashboard-left-offset: 20px;
+    --dashboard-top-offset: 100px;
+    --dashboard-bottom-offset: 20px;
+    position: fixed;
+    top: var(--dashboard-top-offset);
+    left: var(--dashboard-left-offset);
+    right: 20px;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    gap: 16px;
+}
