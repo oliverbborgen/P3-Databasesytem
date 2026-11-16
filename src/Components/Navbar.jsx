@@ -1,4 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
+import CreateActivity from "@/Components/CreateActivity";
+import { useState, useEffect, useRef } from 'react'
+import { Link, useLocation } from "react-router-dom";
 import Logo from "@/assets/Logo.png";
 import { logoutUser } from "@/Api/User";
 import "./Navbar.css";
@@ -54,6 +57,21 @@ export default function Navbar() {
       window.alert(error instanceof Error ? error.message : "Logout failed");
     }
   }
+  const { pathname } = useLocation();
+  const [expanded, setExpanded] = useState(false);
+  const detailsRef = useRef(null);
+  
+useEffect(() => {
+  if(!expanded) return;
+  const handleClickOutside = (e) => {
+      if (detailsRef.current && !detailsRef.current.contains(e.target)) {
+       setExpanded(false)            
+      }
+  };
+          document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, [expanded]);
+
 
   return (
     <div className="header">
@@ -105,9 +123,12 @@ export default function Navbar() {
       </div>
 
       <div className="right-header">
-        <button className="nav-btn">
-          <PlusSquare size={16} />
-        </button>
+        <div ref={detailsRef}>
+          <button className="nav-btn" onClick={() => setExpanded((current) => !current)}>
+            <PlusSquare size={16} />
+          </button>
+          <CreateActivity expanded={expanded} setExpanded={setExpanded} />
+        </div>
         
         <button className="nav-btn">
           <BellFill size={16} />
