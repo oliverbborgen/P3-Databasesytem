@@ -9,10 +9,10 @@ export function randomNumber(min, max){
     )
 }
 
-export function Discover(){
+export function Discover({ limit }) {
 
     const [activityPosts, setActivityPosts] = useState([
-        {id: 1, name: "Placeholder CS title", coordinates: [57.01248964906922, 9.990847676851102], desc: "Placeholder CS desc", image: false},
+        {id: 1, name: "Enzo watchparty", coordinates: [57.01248964906922, 9.990847676851102], desc: "come watch Enzo do stuff", image: false},
         {id: 2, name: "Placeholder Board Games title", coordinates: [57.01246134086682, 9.991521857981486], desc: "Placeholder Board desc", image: true},
         {id: 3, name: "Placeholder title", coordinates: [57.01248964906922, 9.990847676851102], desc: "Placeholder desc", image: null},
         {id: 4, name: "Game of Life", coordinates: [57.01246134086682, 9.991521857981486], desc: "Stop, drop and cry", image: null},
@@ -36,20 +36,23 @@ export function Discover(){
         {id: 22, name: "Fire Drills", desc: "Stop, drop and roll", image: null}
     ])
 
+    // If no limit prop is passed(it's undefined), then all posts will be displayed. If a limit is passed, only show the exact number of posts
+    // for example if the limit is 6, only the first 6 posts will be displayed (like in the dashboard)
+    const discoverPosts = limit === undefined ? activityPosts : activityPosts.slice(0, limit);
 
     function CreatePosters(){
         return(
             <>
-                {activityPosts.map(p => (
+                {discoverPosts.map(p => (
                     <div
                         key={p.id}
                         className="container"
                         >
                             <button className="poster" style={{
-                                zIndex: randomNumber(1020,1030),
-                                rotate: randomNumber(-5, 5) + 'deg',
-                                top: randomNumber(0, 60) + 'px',
-                                left: randomNumber(20, 60) + 'px'
+                            zIndex: randomNumber(1020,1030),
+                            rotate: randomNumber(-15, 15) + 'deg',
+                            top: randomNumber(0, 30) + 'px',
+                            left: randomNumber(20, 50) + 'px'
                             }}>
                                 {p.image ? (
                                     <div>

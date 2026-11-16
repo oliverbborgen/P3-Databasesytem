@@ -8,8 +8,12 @@ html, body {
     color: #000000;
 }
 
-body {
+/*body {
     background: #ffffff url('./assets/backgroundcass.svg') center center / cover no-repeat;
+}*/
+
+body {
+    background: #31A9C1 center center / cover no-repeat;
 }
 
 #root {
