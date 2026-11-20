@@ -34,7 +34,7 @@
     
 }
 
-.PosterBoardBackground .container {
+.PosterBoardBackground .poster-card {
     height: 320px;
     width: auto;
     float: none;
