@@ -46,7 +46,7 @@ export function Discover({ limit }) {
                 {discoverPosts.map(p => (
                     <div
                         key={p.id}
-                        className="container"
+                        className="poster-card"
                         >
                             <button className="poster" style={{
                             zIndex: randomNumber(1020,1030),

@@ -1,7 +1,6 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import CreateActivity from "@/Components/CreateActivity";
 import { useState, useEffect, useRef } from 'react'
-import { Link, useLocation } from "react-router-dom";
 import Logo from "@/assets/Logo.png";
 import { logoutUser } from "@/Api/User";
 import "./Navbar.css";
