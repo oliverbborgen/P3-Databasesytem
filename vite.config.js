@@ -12,7 +12,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      '/api': 'http://localhost:8080', // forward /api requests to Spring Boot
+      '/api': 'http://100.71.16.105:8080', // forward /api requests to Spring Boot
     },
   },
 })
