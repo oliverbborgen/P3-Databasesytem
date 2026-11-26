@@ -1,59 +1,92 @@
-import Button from 'react-bootstrap/Button';
-import ButtonGroup from 'react-bootstrap/ButtonGroup';
-import Dropdown from 'react-bootstrap/Dropdown';
-import Image from 'react-bootstrap/Image';
-import Container from 'react-bootstrap/Container';
-import Col from 'react-bootstrap/Col';
-import testImage from '@/assets/LucasTestFoto.png';
+import DatePicker from 'react-datepicker';
+import { addMonths } from 'date-fns';
+import 'react-datepicker/dist/react-datepicker.css';
 
 
 
-export default function LocationTime({ nextStep, prevStep, values, handleInputData }) {
+export default function LocationTime({createValues, handleCreateData }) {
+
+  //Combines the date and time into a single Date object
+function updateDateTime(date, time) {
+  if (!date || !time) return date;
+
+  const [hours, minutes] = time.split(":");
+
+  const updatedDate = new Date(date);
+
+  updatedDate.setHours(Number(hours), Number(minutes), 0, 0);
+
+  return updatedDate;
+}
+
+// Formats the time to a string in "HH:mm" format
+function formatTime(date) {
+  if (!date) return "";
+
+  return date.toTimeString().slice(0, 5);
+}
+
   return (
     <div>
-      <div className="activityNameRow">
-        <Dropdown  as={ButtonGroup} className="publicKnap">
-          <Button variant="primary">
-          {values.isPublic === true
-            ? "Public" :  "Private"}
-          </Button>
-          <Dropdown.Toggle split variant="primary" id="dropdown-split-basic" />
-          <Dropdown.Menu>
-          <Dropdown.Item onClick={() => handleInputData("isPublic", true)}>
-            Public
-          </Dropdown.Item>
-           <Dropdown.Item onClick={() => handleInputData("isPublic", false)}>
-              Private
-          </Dropdown.Item>    
-          </Dropdown.Menu>
-        </Dropdown>
-        <div>
-          <input
-          type='text'
-          id='ActivityName'
-          name='activityName'
-          autoComplete='off'
-          placeholder='Enter activity name'
-          className="formName"
-          />
-        </div>
-      <div className="overblik">
-        <h3>Describe Activity</h3>
-        <h3 style={{ color: "red" }}>Location and time</h3>
-        <h3>Publish</h3>
-      </ div>
-        </div>  
-      <Container>
-        <Col xs={6} md={4}>
-          <Image src={testImage} rounded />
-          </Col>
-     </Container>
-        <button onClick={prevStep } className="prevButton">
-          Prev
-        </button>
-        <button onClick={nextStep} className="nextButton">
-          Next
-        </button>
+
+          <div className="calendarSection">
+            <h3>Choose date(s)</h3>
+
+            <DatePicker
+              selected={createValues.StartDateTime}
+              onChange={(dates) => {
+                const [start, end] = dates;
+
+                handleCreateData("StartDateTime", start);
+                handleCreateData("EndDateTime", end);
+              }}
+              startDate={createValues.StartDateTime}
+              endDate={createValues.EndDateTime}
+              selectsRange
+              inline
+              minDate={new Date()}
+              maxDate={addMonths(new Date(), 5)}
+              showDisabledMonthNavigation
+            />
+          </div>
+
+          <div className="timeSection">
+            <h3>Choose time</h3>
+
+            <label>Start time</label>
+              <input
+                type="time"
+                className="form-control"
+                step="900"
+                value={formatTime(createValues.StartDateTime)}
+                onChange={(e) => {
+                  const updateDate = updateDateTime(
+                    createValues.StartDateTime,
+                    e.target.value
+                  );
+                  
+                  handleCreateData("StartDateTime", updateDate);
+                
+                }}
+              />
+
+                <label>End time</label>
+                <input
+                  type="time"
+                  className="form-control"
+                  step="900"
+                  disabled={!createValues.EndDateTime}
+                  value={formatTime(createValues.EndDateTime)}
+                  onChange={(e) => {
+                    const updateDate = updateDateTime(
+                      createValues.EndDateTime,
+                      e.target.value
+                    );
+                    
+                    handleCreateData("EndDateTime", updateDate);
+                }}
+              />
+          </div>
       </div>
   );
 }
