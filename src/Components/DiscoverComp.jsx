@@ -61,7 +61,7 @@ export function Discover(){
                                 zIndex: randomNumber(1020,1030),
                                 rotate: randomNumber(-5, 5) + 'deg',
                                 top: randomNumber(8, 12) + '%',
-                                left: randomNumber(15, 25) + '%',
+                                //left: randomNumber(15, 25) + '%',
                             }}
                                     /*onMouseEnter={() => setIsMouseOver(true)}
                                     onMouseLeave={() => setIsMouseOver(false)}*/
@@ -109,13 +109,46 @@ export function Discover(){
             <div>
                 {isOpen ?
 
-                    <OpenActivity
-                        selected
-                    />
-                    :
-                    <div className="containerLimit">
-                        <CreatePosters/>
+                    <div>
+                        <OpenActivity
+                            selected
+                        />
+                        <button className={'backButton'} onClick={() => setOpen(false)}> Back </button>
                     </div>
+
+                    :
+                    <>
+                        <div className={'pageTitleBackground'}>
+                            <div className={'pageTitle'}>
+                                Discover
+                            </div>
+                            <>
+                                <div className={'tape'} style={{
+                                    rotate: '-40deg',
+                                    top: '5%',
+                                    left: '-7%'
+                                }}></div>
+                                <div className={'tape'} style={{
+                                    rotate: '40deg',
+                                    top: '80%',
+                                    left: '-7%'
+                                }}></div>
+                                <div className={'tape'} style={{
+                                    rotate: '-40deg',
+                                    top: '80%',
+                                    left: '88%'
+                                }}></div>
+                                <div className={'tape'} style={{
+                                    rotate: '40deg',
+                                    top: '5%',
+                                    left: '88%'
+                                }}></div>
+                            </>
+                        </div>
+                        <div className="containerLimit">
+                            <CreatePosters/>
+                        </div>
+                    </>
 
                 }
             </div>
