@@ -37,13 +37,23 @@
     aspect-ratio: 2/1;
 }
 
-.container{
+
+
+.containerLimit .poster:hover{
+    transform: scale(1.05);
+    transition: transform 0.3s ease-in-out;
+    z-index: 9000 !important;
+}
+
+
+.poster-card{
     position: relative;
     width: 25%;
     height: 60%;
     float: left;
     background: rgb(102 102 102 / 0);
 }
+
 
 .poster{
     position: absolute;

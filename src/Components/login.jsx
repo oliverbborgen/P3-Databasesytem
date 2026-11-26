@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { loginUser } from '@/API/User'
 import './signup.css'
 
+const ADMIN_CREDENTIALS = { email: 'admin', password: 'admin' }
+
 const Login = () => {
   const navigate = useNavigate()
 
@@ -19,6 +21,24 @@ const Login = () => {
 const handleSubmit = async (e) => {
   e.preventDefault()
   setError('')
+
+  // check if the user is the admin user
+  if ( // only allow admin login in development mode
+    import.meta.env.DEV &&
+    form.email === ADMIN_CREDENTIALS.email &&
+    form.password === ADMIN_CREDENTIALS.password
+  ) { // admin user is logged in
+    const admin = {
+      name: 'Admin',
+      email: ADMIN_CREDENTIALS.email,
+      authenticated: true,
+      isAdmin: true,
+    }
+    // admin user is not stored in the backend, so we store it in localStorage for development purposes
+    localStorage.setItem('user', JSON.stringify(admin))
+    navigate('/Dashboard')
+    return
+  }
 
   try {
     const data = await loginUser(form)
@@ -57,6 +77,11 @@ const handleSubmit = async (e) => {
                   autoComplete='off'
                   placeholder='Enter your password'
                   />
+                  {import.meta.env.DEV && (
+                    <p className='login-help'>
+                      Admin login: {ADMIN_CREDENTIALS.email} / {ADMIN_CREDENTIALS.password}
+                    </p>
+                  )}
                   {error && <p className='error'>{error}</p>}
                   <button type="submit" className="btn-solid theme-success">Sign in</button>
               </div>

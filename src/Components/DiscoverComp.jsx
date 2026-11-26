@@ -11,7 +11,7 @@ export function randomNumber(min, max){
     )
 }
 
-export function Discover(){
+export function Discover({ limit }) {
 
     const [activityPosts, setActivityPosts] = useState([
         {id: 1, name: "Christmas Party", coordinates: [57.01248964906922, 9.990847676851102], desc: "Hohohooo  Save the date Den 5. december er der institut-julefrokost for alle på Computer science Hohooo  Det vil blive afholdt i kantinen på Cass. Mere info kommer senere hohohoooo  Ved spørgsmål henvend dig gerne til Sofie Lindtoft Wøhlk.", image: false},
@@ -39,9 +39,11 @@ export function Discover(){
     ])
     const [selected, setSelected] = useState(activityPosts[1])
     const [isOpen, setOpen] = useState(false)
-
+    // If no limit prop is passed(it's undefined), then all posts will be displayed. If a limit is passed, only show the exact number of posts
+    // for example if the limit is 6, only the first 6 posts will be displayed (like in the dashboard)
+    const discoverPosts = limit === undefined ? activityPosts : activityPosts.slice(0, limit);
     function updateSelected(post){
-
+      
         setSelected(activityPosts[post - 1])
         setOpen(true)
 
@@ -52,10 +54,10 @@ export function Discover(){
 
         return(
             <>
-                {activityPosts.map(p => (
+                {discoverPosts.map(p => (
                     <div
                         key={p.id}
-                        className="container"
+                        className="poster-card"
                         >
                             <button className="poster" style={{
                                 zIndex: randomNumber(1020,1030),

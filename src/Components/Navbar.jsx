@@ -1,5 +1,8 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import CreateActivity from "@/Components/CreateActivity";
+import { useState, useEffect, useRef } from 'react'
 import Logo from "@/assets/Logo.png";
+import { logoutUser } from "@/Api/User";
 import "./Navbar.css";
 import {
   TrophyFill,
@@ -41,7 +44,33 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  // Use useNavigate to navigate to the login page after you logout
+  const navigate = useNavigate();
+
+  async function handleLogout(event) {
+    event.preventDefault();
+    try {
+      await logoutUser();
+      navigate("/Login");
+    } catch (error) {
+      window.alert(error instanceof Error ? error.message : "Logout failed");
+    }
+  }
   const { pathname } = useLocation();
+  const [expanded, setExpanded] = useState(false);
+  const detailsRef = useRef(null);
+  
+useEffect(() => {
+  if(!expanded) return;
+  const handleClickOutside = (e) => {
+      if (detailsRef.current && !detailsRef.current.contains(e.target)) {
+       setExpanded(false)            
+      }
+  };
+          document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, [expanded]);
+
 
   return (
     <div className="header">
@@ -78,10 +107,10 @@ export default function Navbar() {
             <Globe size={16} />
           </button>
           <div className="dropdown-content">
-            <Link to="/Discoveractivities" className="dropdown-item">Activities</Link>
-            <Link to="/Bookmarked" className="dropdown-item">Bookmarked</Link>
+            <Link to="/Discoveractivities" className="dropdown-item">Discover</Link>
+            <Link to="/Bookmarked" className="dropdown-item">Upcoming activities</Link>
             <Link to="/Activitiesfollowedgroups" className="dropdown-item">Followed groups' activities</Link>
-            <Link to="/Myactivities" className="dropdown-item">My activities</Link>
+            <Link to="/Myactivities" className="dropdown-item">Activities by me</Link>
             <Link to="/Activitymap" className="dropdown-item">Activity map</Link>
           </div>
         </div>
@@ -93,17 +122,31 @@ export default function Navbar() {
       </div>
 
       <div className="right-header">
-        <button className="nav-btn">
-          <PlusSquare size={16} />
-        </button>
+        <div ref={detailsRef}>
+          <button className="nav-btn" onClick={() => setExpanded((current) => !current)}>
+            <PlusSquare size={16} />
+          </button>
+          <CreateActivity expanded={expanded} setExpanded={setExpanded} />
+        </div>
         
         <button className="nav-btn">
           <BellFill size={16} />
         </button>
 
-        <Link to="/Profile" className="nav-btn">
-          <PersonFill size={16} />
-        </Link>
+        <div className="dropdown dropdown-right">
+          <button className="nav-btn">
+            <PersonFill size={16} />
+          </button>
+          <div className="dropdown-content">
+            <Link to="/Profile" className="dropdown-item">My account</Link>
+            <Link to="/Profile" className="dropdown-item">Settings</Link>
+            <Link to="/Profile" className="dropdown-item">Activities by me</Link>
+            <Link to="/Profile" className="dropdown-item">Polls by me</Link>
+            <Link to="/Profile" className="dropdown-item">Groups by me</Link>
+            <Link to="/Profile" className="dropdown-item">Terms of Service</Link>
+            <Link to="/Login" className="dropdown-item" onClick={handleLogout}>Log out</Link>
+          </div>
+        </div>
       </div>
     </div>
   );
