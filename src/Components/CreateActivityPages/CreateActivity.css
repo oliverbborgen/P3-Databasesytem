@@ -5,11 +5,15 @@
   top: 10vh;
   left: 10vw;
   box-sizing: border-box;
-  overflow-y: auto;
+  overflow-y: hidden;
   padding: 20px;
   background: #fff;
   border-radius: 5px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 
 .close {
@@ -23,47 +27,103 @@
   width: 640px;
 }
 
-.activityNameRow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
 
 .publicKnap {
   position: static;
   flex-shrink: 0;
 }
 
-.overblik {
+.navigationButtons {
     display: flex;
-    position: absolute;
-    top: 50px;
-    left: 30%;
-    right: 0;
-}
-
-.nextButton {
-    position: absolute;
-    bottom: 20px;
-    right: 20px;
-}
-
-.prevButton {
-    position: absolute;
-    bottom: 20px;
-    right: 100px;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+    flex-shrink: 0;
 }
 
 .description {
-    position: absolute;
-    top: 200px;
-    left: 300px;
+    display: block;
+    margin-bottom: 8px;
 }
 
 .descriptionBox {
-    position: absolute;
-    top: 250px;
-    left: 300px;
-    width: 600px;
-    height: 300px;
+    width: 100%;
+    min-height: 200px;
+}
+
+.publishContent {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.publishDescription,
+.publishLocationTime {
+    width: 100%;
+}
+
+.publicKnap {
+    position: static;
+    flex-shrink: 0;
+}
+
+
+.activityImage {
+    min-width: 0;
+}
+
+.calendarSection,
+.timeSection {
+    min-width: 0;
+}
+
+.createActivityLayout {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  height: 55vh;
+  flex: 1;
+  min-height: 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.activityImage {
+  min-width: 0;
+}
+
+.activityImage img {
+  width: 100%;
+  height: auto;
+}
+
+.createActivityContent {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.activityHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.overview {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.overview h3 {
+  margin: 0;
+}
+
+.activeStep {
+  color: red;
 }

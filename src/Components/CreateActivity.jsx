@@ -1,45 +1,45 @@
-import { useState, useRef } from "react";
+import { useState } from "react";
 import DescribeActivity from "@/Components/CreateActivityPages/DescribeActivity";
 import LocationTime from "@/Components/CreateActivityPages/LocationTime";
 import Publish from "@/Components/CreateActivityPages/Publish";
 import CloseButton from 'react-bootstrap/CloseButton';
 import "@/Components/CreateActivityPages/CreateActivity.css";
+import Image from 'react-bootstrap/Image';
+import testImage from '@/assets/LucasTestFoto.png';
 
 export default function CreateActivity({ expanded, setExpanded }) {
 const [createData, setCreateData] = useState({
-    StartDate: "",
-    EndDate: "",
+    StartDateTime: new Date(),
+    EndDateTime: null,
     Location: "",
-    cordinates: "",
+    Coordinates: "",
     FacilityID: "",
     informationID: "",
     GroupID: ""
 });
 
 const [information, setInformation] = useState({
-    InformationID: "",
     Name: "",
     Description: "",
-    CreationDate: "",
-    isPublic: "",
+//    CreationDate: "",
+    isPublic: true,
 })
 
-const detailsRef = useRef(null);
 const [step, setStep] = useState(1);
 const totalStep = 3;
-  if (!expanded) return null;3
+  if (!expanded) return null;
 
 
-  function nextStep() {
+  function nextStep() {   console.log("Current step:", step);
     if (step < totalStep) {
       setStep(step + 1);}
     }
 
 
-    function prevStep() {
+  function prevStep() {
       if (step > 1) {
         setStep(step - 1);}
-      }
+    }
 
       //source: https://github.com/Mediumtutorial/multistep-form/blob/main/src/App.js
 const handleInputData = (input, value) => {
@@ -49,33 +49,115 @@ const handleInputData = (input, value) => {
   }));
 };
 
+console.log("Input data:", information);
 
- switch (step) {
-    case 1:
-      return (
-        <div ref={detailsRef} className="size">
-            <CloseButton className="close" onClick={() => setExpanded(false)} />
-            <DescribeActivity nextStep={nextStep} values={information} handleInputData={handleInputData}/>
-        </div>
-        );
-    }
-switch (step) {
-    case 2:
-      return (
-        <div ref={detailsRef} className="size">
-            <CloseButton className="close" onClick={() => setExpanded(false)} />
-            <LocationTime nextStep={nextStep} prevStep={prevStep} handleInputData={handleInputData} values={information}/>
-        </div>
-        );
-    }
+const handleCreateData = (input, value) => {
+  setCreateData((previous) => ({
+    ...previous,
+    [input]: value,
+  }));
+};
+
+console.log("Create data:", createData);
+
+
+let currentPage;
 
 switch (step) {
-    case 3:
-      return (
-        <div ref={detailsRef} className="size">
-            <CloseButton className="close" onClick={() => setExpanded(false)} />
-            <Publish prevStep={prevStep} handleInputData={handleInputData} values={information} />
+  case 1:
+    currentPage = (
+      <DescribeActivity
+        values={information}
+        handleInputData={handleInputData}
+      />
+    );
+    break;
+
+  case 2:
+    currentPage = (
+      <LocationTime
+        values={information}
+        handleInputData={handleInputData}
+        createValues={createData}
+        handleCreateData={handleCreateData}
+      />
+    );
+    break;
+
+  case 3:
+    currentPage = (
+      <Publish
+        handleInputData={handleInputData}
+        values={information}
+        createValues={createData}
+        handleCreateData={handleCreateData}
+      />
+    );
+    break;
+  }
+
+  return (
+    <>
+      <div className="size">
+        <CloseButton
+          className="close"
+          onClick={() => setExpanded(false)}
+        />
+
+        <div className="activityHeader">
+          <input
+            type="text"
+            value={information.Name}
+            placeholder="Enter activity name"
+            className="formName"
+            onChange={(e) => handleInputData("Name", e.target.value)}
+          />
+
+          <div className="overview">
+            <h3 className={step === 1 ? "activeStep" : ""}>
+              Describe Activity
+            </h3>
+
+            <h3 className={step === 2 ? "activeStep" : ""}>
+              Location and time
+            </h3>
+
+            <h3 className={step === 3 ? "activeStep" : ""}>
+              Publish
+            </h3>
+          </div>
         </div>
-        );
-    }
+
+        <div className="createActivityLayout">
+          <div className="activityImage">
+            <Image src={testImage} fluid />
+          </div>
+
+          <div className="createActivityContent">
+            {currentPage}
+        </div>
+      </div>
+
+      <div className="navigationButtons">
+        {step > 1 && (
+          <button onClick={prevStep} className="prevButton">
+            Previous
+          </button>
+        )}
+
+        {step < 3 && (
+          <button onClick={nextStep} className="nextButton">
+            Next
+          </button>
+        )}
+
+        {step === 3 && (
+          <button className="nextButton">
+            Publish
+          </button>
+        )}
+        </div>
+      </div>
+    </>
+  );
 }
