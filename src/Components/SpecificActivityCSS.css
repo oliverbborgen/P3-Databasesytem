@@ -1,0 +1,184 @@
+
+.background{
+    position: absolute;
+    width: 100%;
+    height: 100vw;
+    background: #00ADC5;
+    z-index: 1080;
+}
+
+.title{
+    position: absolute;
+    width: 40%;
+    height: 3vw;
+    top: 6vw;
+    left: 40%;
+    z-index: 1090;
+    color: #000000;
+    font-size: 3vw;
+}
+
+.dateTitle{
+    position: relative;
+    float: left;
+    width: 40%;
+    height: 5vw;
+    top: 5vw;
+    left: 40%;
+    color: red;
+    z-index: 1090;
+    font-size: 1.1vw;
+}
+
+.locationTitle{
+    position: relative;
+    float: left;
+    width: 40%;
+    height: 1vw;
+    top: 10vw;
+    color: rgb(102 102 102 / 1);
+    z-index: 1090;
+    font-size: 1.1vw;
+}
+
+.posterImage{
+    position: absolute;
+    height: 55vw;
+    left: 2%;
+    top: 5vw;
+    background: #FFFFFF;
+    aspect-ratio: 2/3;
+    z-index: 1090;
+}
+
+.infoPanel{
+    position: absolute;
+    height: 45vw;
+    width: 58%;
+    left: 40%;
+    top: 15vw;
+    background: #FFFFFF;
+    z-index: 1090;
+    border-radius: 15px;
+}
+
+.owner{
+    position: absolute;
+    width: 40%;
+    height: 5vw;
+    top: 3vw;
+    left: 20%;
+    font-size: 1vw;
+}
+
+.profilImage{
+    position: absolute;
+    width: 5vw;
+    height: 5vw;
+    top: 1.5vw;
+    left: 5%;
+    border-radius: 50px;
+    background: #9f9f9f;
+}
+
+.confirmation{
+    position: absolute;
+    width: 50%;
+    height: 2vw;
+    top: 1vw;
+    left: 60%;
+    color: #ff0007;
+    font-size: 1vw;
+}
+
+.Publicity{
+    position: absolute;
+    width: 30%;
+    height: 2vw;
+    top: 4vw;
+    left: 70%;
+    font-size: 1vw;
+}
+
+.description{
+    position: absolute;
+    width: 90%;
+    height: 10vw;
+    left: 5%;
+    top: 8vw;
+    z-index: 1200;
+    background: rgb(191 191 191);
+    border-radius: 15px;
+}
+.descriptionText{
+    position: absolute;
+    width: 90%;
+    height: 90%;
+    top: 5%;
+    left: 2%;
+    color: #000000;
+    font-size: 1vw;
+}
+
+
+
+.buttonBackground{
+    position: absolute;
+    float: left;
+    height: 3vw;
+    width: 23%;
+    left: 75%;
+    top: 11vw;
+    background: #FFFFFF;
+    border-radius: 15px;
+    z-index: 1090;
+}
+
+.chatBackground{
+    position: absolute;
+    float: left;
+    height: 35vw;
+    width: 58%;
+    left: 40%;
+    top: 62vw;
+    background: #FFFFFF;
+    border-radius: 15px;
+    z-index: 1090;
+}
+
+.chatInputField{
+    position: absolute;
+    width: 80%;
+    height: 4vw;
+    top: 30vw;
+    left: 10%;
+    border-radius: 25px;
+    background: #dfdfdf;
+    border: 3px solid #656565;
+}
+
+.mapPosition{
+    position: absolute;
+    width: 37%;
+    height: 35vw;
+    top: 62vw;
+    left: 2%;
+    z-index: 1060;
+}
+
+.mapLocation{
+    position: absolute;
+    width: 100%;
+    height: 5vw;
+    top: 30vw;
+    z-index: 1080;
+    background: #ffffff;
+}
+
+.mapLocationText{
+    position: absolute;
+    width: 100%;
+    height: 5vw;
+    top: 1vw;
+    left: 5%;
+}
