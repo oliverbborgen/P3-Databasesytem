@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { createInformation } from "@/api/Information";
+import { createActivity } from "@/api/Activity";
 import DescribeActivity from "@/Components/CreateActivityPages/DescribeActivity";
 import LocationTime from "@/Components/CreateActivityPages/LocationTime";
 import Publish from "@/Components/CreateActivityPages/Publish";
@@ -10,7 +12,7 @@ import testImage from '@/assets/LucasTestFoto.png';
 export default function CreateActivity({ expanded, setExpanded }) {
 const [createData, setCreateData] = useState({
     StartDateTime: new Date(),
-    EndDateTime: null,
+    EndDateTime: new Date(),
     Location: "",
     Coordinates: "",
     FacilityID: "",
@@ -47,6 +49,43 @@ const handleInputData = (input, value) => {
     ...previous,
     [input]: value,
   }));
+};
+
+function formatDateTime(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0") + "T" +
+        String(date.getHours()).padStart(2, "0") + ":" +
+        String(date.getMinutes()).padStart(2, "0") + ":00";
+}
+
+const handlePublish = async () => {
+    try {
+        // Check if both dates are selected
+        if (!createData.StartDateTime || !createData.EndDateTime) {
+            alert("Please select both start and end dates.");
+            return;
+        }
+        //Send createData to backend
+        const savedInformation = await createInformation({
+            name: information.Name,
+            description: information.Description,
+            isPublic: information.isPublic
+        });
+
+        console.log("Saved information:", savedInformation);
+
+        const savedActivity = await createActivity({
+            startDate: formatDateTime(createData.StartDateTime),
+            endDate: formatDateTime(createData.EndDateTime),
+            location: createData.Location,
+            coordinates: createData.Coordinates,
+            information: { informationId: savedInformation.informationId }
+        });
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
 };
 
 console.log("Input data:", information);
@@ -152,7 +191,8 @@ switch (step) {
         )}
 
         {step === 3 && (
-          <button className="nextButton">
+          <button className="nextButton"
+          onClick={handlePublish}>
             Publish
           </button>
         )}
