@@ -9,6 +9,8 @@ import "@/Components/CreateActivityPages/CreateActivity.css";
 import Image from 'react-bootstrap/Image';
 import testImage from '@/assets/LucasTestFoto.png';
 
+      //source: https://github.com/Mediumtutorial/multistep-form/blob/main/src/App.js
+
 export default function CreateActivity({ expanded, setExpanded }) {
 const [createData, setCreateData] = useState({
     StartDateTime: new Date(),
@@ -43,7 +45,8 @@ const totalStep = 3;
         setStep(step - 1);}
     }
 
-      //source: https://github.com/Mediumtutorial/multistep-form/blob/main/src/App.js
+
+ //saves the input data from the form to the information state object
 const handleInputData = (input, value) => {
   setInformation((previous) => ({
     ...previous,
@@ -51,6 +54,7 @@ const handleInputData = (input, value) => {
   }));
 };
 
+//formats the date and time to the format that the backend expects
 function formatDateTime(date) {
     return date.getFullYear() + "-" +
         String(date.getMonth() + 1).padStart(2, "0") + "-" +
@@ -59,6 +63,7 @@ function formatDateTime(date) {
         String(date.getMinutes()).padStart(2, "0") + ":00";
 }
 
+//handles the publish button click, sends the data to the backend
 const handlePublish = async () => {
     try {
         // Check if both dates are selected
@@ -75,6 +80,7 @@ const handlePublish = async () => {
 
         console.log("Saved information:", savedInformation);
 
+        //Send createData to backend
         const savedActivity = await createActivity({
             startDate: formatDateTime(createData.StartDateTime),
             endDate: formatDateTime(createData.EndDateTime),
@@ -90,6 +96,7 @@ const handlePublish = async () => {
 
 console.log("Input data:", information);
 
+//saves the input data from the form to the createData state object
 const handleCreateData = (input, value) => {
   setCreateData((previous) => ({
     ...previous,
@@ -100,6 +107,7 @@ const handleCreateData = (input, value) => {
 console.log("Create data:", createData);
 
 
+//renders the current page based on the step
 let currentPage;
 
 switch (step) {
