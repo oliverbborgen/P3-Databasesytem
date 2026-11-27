@@ -1,4 +1,4 @@
-import { request } from "./Activity";
+import { request } from "./Client";
 
 // Creates an activity in the database
 export const createActivity = (activity) => 
