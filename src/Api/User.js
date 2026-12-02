@@ -15,3 +15,6 @@ export const loadSession = (data) =>
 
 export const logoutUser = () =>
   request("/auth/logout", { method: "POST" });
+
+export const getUsers = () =>
+  request("/users", { method: "GET" });

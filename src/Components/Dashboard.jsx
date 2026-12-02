@@ -50,7 +50,7 @@ export default function Dashboard() {
       const session = await loadSession()
 
       if (!session?.authenticated) {
-        navigate('/')
+        navigate('/login')
         return
       }
 
