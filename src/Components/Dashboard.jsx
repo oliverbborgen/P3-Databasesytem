@@ -102,6 +102,7 @@ export default function Dashboard() {
                   className="poster-card"
                   style={{
                     width: '33.33%',
+                    height: '48%'
                   }}
               >
                 <button className="poster" style={{
