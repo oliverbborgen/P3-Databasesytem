@@ -2,9 +2,31 @@ import Navbar from "@/Components/Navbar";
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from 'react-router-dom'
 import { loadSession } from "@/Api/User";
-import { Discover } from "@/Components/DiscoverComp";
+import {randomNumber} from "@/Components/DiscoverComp";
 import "@/Components/Dasboard.css"
+import "@/Components/DiscoverCSS.css"
 import "@/App.css"
+import {getAllActivities} from "@/Api/Activity.js";
+
+// Splits the first part of the string
+function splitStringDate(string){
+  let newString = []
+  newString = string.split("T");
+  let date = newString[0];
+  return(date)
+}
+
+// Splits the second part of the string
+function splitStringTime(string){
+  let newString = []
+  newString = string.split("T");
+  let time = newString[1];
+  // This subtracks a part of a string into a new string
+  // Used to remove the seconds from the time
+  let newTime = time.substring(0,5)
+  return(newTime)
+}
+
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -44,6 +66,23 @@ export default function Dashboard() {
     }
   }, [navigate])
 
+  //  Contains the array of activities
+  const [activityPosts, setActivityPosts] = useState([])
+
+  // Fetches all activities from the server
+  useEffect(() => {
+    (async function () {
+      const data = await getAllActivities();
+      const temp = [];
+      for(let i = 0; i < 6; i++){
+        if (await data[i] != null){
+          temp.push(await data[i])
+        }
+      }
+      setActivityPosts(await temp);
+    }())
+  }, []);
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
       void initializeSession()
@@ -51,6 +90,84 @@ export default function Dashboard() {
 
     return () => window.clearTimeout(timer)
   }, [])
+
+
+  // Creates the activity posters
+  function CreatePosters(){
+    return(
+        <>
+          {activityPosts.map(p => (
+              <div
+                  key={p.activityId}
+                  className="poster-card"
+                  style={{
+                    width: '33.33%',
+                  }}
+              >
+                <button className="poster" style={{
+                  zIndex: randomNumber(1020,1030),
+                  rotate: randomNumber(-5, 5) + 'deg',
+                  top: randomNumber(8, 12) + '%',
+                  left: '20%',
+                  width: '55%'
+                }}
+                >
+                  <div>
+                    <div className={'headerPanel'}>
+                      <div className={'headerTitle'}>
+                        {p.information.name}
+                      </div>
+                      <div className={'headerDate'} style={{left: '-30%'}}>
+                        {splitStringDate(p.startDate)}
+                      </div>
+                      <div className={'headerDate'} style={{left: '30%'}}>
+                        {splitStringTime(p.startDate)}
+                      </div>
+                      <div className={"pin"}></div>
+                    </div>
+                  </div>
+                  <span className={'hover-button--on'}>
+                    <div className={'infoOverlay'} ></div>
+                      <div className={'creatorBackground'}>
+                        {p.groupId != null ?
+                            <>
+                              <div className={'creatorName'}>
+                                Group Name
+                              </div>
+                            </>
+                            :
+                            <>
+                              <div className={'creatorName'}>
+                                Jacob
+                              </div>
+                              <div className={'creatorEmail'}>
+                                123@student.aau.dk
+                              </div>
+                            </>
+                        }
+                        <div className={'creatorImage'}></div>
+                      </div>
+                    <div className={'addressBackground'}>
+                      <div className={'addressText'}>
+                        {p.location}
+                      </div>
+                    </div>
+                    <div className={'tagsContainer'}>
+                      <div className={'tagsCard'}>
+                        <div className={'tags'}>
+                          Sport Party
+                        </div>
+                      </div>
+                    </div>
+                  </span>
+                  <span className={'hover-button--off'}></span>
+                </button>
+              </div>
+          ))}
+        </>
+    );
+  }
+
 
   return (
     <div className="page">
@@ -64,8 +181,11 @@ export default function Dashboard() {
           <div className="DiscoverText">
             <h1>Discover</h1>
           </div>
-          <Discover limit={8} />
         </div>
+        <div className={'discoverContainer'}>
+          <CreatePosters/>
+        </div>
+
         
         <div className="DashboardActivitiesLayout">
           <div className="DashboardActivityCards">

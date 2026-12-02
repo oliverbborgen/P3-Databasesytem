@@ -1,6 +1,8 @@
 
 .DiscoverText {
-    transform: translate(0px, 15px);
+    //transform: translate(0px, 15px);
+    position: absolute;
+    top: -2vw;
     display: flex;
     width: auto;
     height: auto;
@@ -20,7 +22,7 @@
     height: calc(100vh - var(--dashboard-top-offset) - var(--dashboard-bottom-offset));
     border: 20px solid #CFBC9B;
     align-items: center;
-    justify-content: top;
+    //justify-content: top;
     background: #B38259;
 }
 
@@ -110,3 +112,12 @@
     flex-wrap: nowrap;
     gap: 16px;
 }
+
+.discoverContainer{
+    position: absolute;
+    top: 1vw;
+    width: 60%;
+    height: 95%;
+    //background: rgb(101 101 101 / 0.5);
+}
+
