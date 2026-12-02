@@ -28,7 +28,7 @@ export default function Dashboard() {
       const session = await loadSession()
 
       if (!session?.authenticated) {
-        navigate('/')
+        navigate('/login')
         return
       }
 
@@ -56,8 +56,6 @@ export default function Dashboard() {
     <div className="page">
       <Navbar />
       <main className="page-content">
-        {/* <h1>Dashboard</h1> */}
-        <h1>Welcome, {auth.name}!</h1>
       </main>
       <div className="DashboardContentLayout">
         <div className="PosterBoardBackground">

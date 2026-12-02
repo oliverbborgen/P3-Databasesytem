@@ -1,0 +1,100 @@
+.GroupBoardBackground {
+    width: calc(100% - 40px);
+    min-height: calc(100vh - 40px);
+    margin: 20px;
+    box-sizing: border-box;
+    background: #FFFFEE;
+    border-radius: 20px;
+}
+.group-title {
+    width: 100%;
+    text-align: center;
+    font-size: 48px;
+    font-family: Barlow;
+    color: #000000;
+    font-weight: 300;
+    letter-spacing: 0%;
+}
+
+.group-card-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 16px;
+}
+.group-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 400px;
+    padding: 16px;
+    background: white;
+    border: 2px solid #000000;
+    border-radius: 8px;
+}
+
+.group-card:hover {
+    background: rgb(238, 238, 238);
+}
+
+.group-card-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50px;
+}
+
+.group-card h3 {
+    margin: 0;
+}
+
+.group-text-small {
+font-size: 18px;
+font-family: Barlow;
+color: #000000;
+font-weight: 100;
+letter-spacing: 0%;
+}
+
+.group-test-big{
+font-size: 36px;
+font-family: Barlow;
+color: #000000;
+font-weight: 300;
+letter-spacing: 0%;
+}
+
+.group-card-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.group-card-text p {
+    margin: 0 0 4px;
+}
+
+
+.verified-icon {
+    width: 25px;
+    height: 25px;
+    display: inline-block;
+    object-fit: contain;
+    vertical-align: middle;
+    margin: 5px;
+}
+
+.group-card-verified {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 400px;
+    padding: 16px;
+    background: #d6f5ff;
+    border: 2px solid #000000;
+    border-radius: 8px;
+}
+.group-card-verified:hover {
+    background: #bdecfc;
+}

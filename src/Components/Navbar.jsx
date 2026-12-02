@@ -64,7 +64,7 @@ useEffect(() => {
   if(!expanded) return;
   const handleClickOutside = (e) => {
       if (detailsRef.current && !detailsRef.current.contains(e.target)) {
-       setExpanded(false)            
+      setExpanded(false)            
       }
   };
           document.addEventListener("mousedown", handleClickOutside);
@@ -88,14 +88,20 @@ useEffect(() => {
             <PeopleFill size={16} />
           </button>
           <div className="dropdown-content">
-            <Link to="/Discovergroups" className="dropdown-item">Groups</Link>
-            <Link to="/Followedgroups" className="dropdown-item">Followed groups</Link>
-            <Link to="/Mygroups" className="dropdown-item">My groups</Link>
+            <Link to="/Discovergroups" className="dropdown-item">
+              Groups
+            </Link>
+            <Link to="/Followedgroups" className="dropdown-item">
+              Followed groups
+            </Link>
+            <Link to="/Mygroups" className="dropdown-item">
+              My groups
+            </Link>
           </div>
         </div>
 
         <Link to="/Calendar" className="nav-btn">
-           <CalendarFill size={16} />
+          <CalendarFill size={16} />
         </Link>
 
         <Link to="/Facilities" className="nav-btn">
