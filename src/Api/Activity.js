@@ -1,4 +1,3 @@
-//import { request } from "./Activity";
 import { request } from "./Client";
 
 // Creates an activity in the database
@@ -7,7 +6,7 @@ export const createActivity = (activity) =>
 
 // Gets all activities from the database
 export const getAllActivities = () =>
-  request("/activities", { method: "GET"});
+  request("/activities", { method: "GET" });
 
 // Gets an activity by ID
 export const getActivityById = (id) =>

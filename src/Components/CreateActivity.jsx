@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { createInformation } from "@/api/Information";
+import { createActivity } from "@/api/Activity";
 import DescribeActivity from "@/Components/CreateActivityPages/DescribeActivity";
 import LocationTime from "@/Components/CreateActivityPages/LocationTime";
 import Publish from "@/Components/CreateActivityPages/Publish";
@@ -7,10 +9,12 @@ import "@/Components/CreateActivityPages/CreateActivity.css";
 import Image from 'react-bootstrap/Image';
 import testImage from '@/assets/LucasTestFoto.png';
 
+      //source: https://github.com/Mediumtutorial/multistep-form/blob/main/src/App.js
+
 export default function CreateActivity({ expanded, setExpanded }) {
 const [createData, setCreateData] = useState({
     StartDateTime: new Date(),
-    EndDateTime: null,
+    EndDateTime: new Date(),
     Location: "",
     Coordinates: "",
     FacilityID: "",
@@ -41,7 +45,8 @@ const totalStep = 3;
         setStep(step - 1);}
     }
 
-      //source: https://github.com/Mediumtutorial/multistep-form/blob/main/src/App.js
+
+ //saves the input data from the form to the information state object
 const handleInputData = (input, value) => {
   setInformation((previous) => ({
     ...previous,
@@ -49,8 +54,49 @@ const handleInputData = (input, value) => {
   }));
 };
 
+//formats the date and time to the format that the backend expects
+function formatDateTime(date) {
+    return date.getFullYear() + "-" +
+        String(date.getMonth() + 1).padStart(2, "0") + "-" +
+        String(date.getDate()).padStart(2, "0") + "T" +
+        String(date.getHours()).padStart(2, "0") + ":" +
+        String(date.getMinutes()).padStart(2, "0") + ":00";
+}
+
+//handles the publish button click, sends the data to the backend
+const handlePublish = async () => {
+    try {
+        // Check if both dates are selected
+        if (!createData.StartDateTime || !createData.EndDateTime) {
+            alert("Please select both start and end dates.");
+            return;
+        }
+        //Send createData to backend
+        const savedInformation = await createInformation({
+            name: information.Name,
+            description: information.Description,
+            isPublic: information.isPublic
+        });
+
+        console.log("Saved information:", savedInformation);
+
+        //Send createData to backend
+        const savedActivity = await createActivity({
+            startDate: formatDateTime(createData.StartDateTime),
+            endDate: formatDateTime(createData.EndDateTime),
+            location: createData.Location,
+            coordinates: createData.Coordinates,
+            information: { informationId: savedInformation.informationId }
+        });
+
+    } catch (error) {
+        console.error("Error:", error);
+    }
+};
+
 console.log("Input data:", information);
 
+//saves the input data from the form to the createData state object
 const handleCreateData = (input, value) => {
   setCreateData((previous) => ({
     ...previous,
@@ -61,6 +107,7 @@ const handleCreateData = (input, value) => {
 console.log("Create data:", createData);
 
 
+//renders the current page based on the step
 let currentPage;
 
 switch (step) {
@@ -152,7 +199,8 @@ switch (step) {
         )}
 
         {step === 3 && (
-          <button className="nextButton">
+          <button className="nextButton"
+          onClick={handlePublish}>
             Publish
           </button>
         )}
