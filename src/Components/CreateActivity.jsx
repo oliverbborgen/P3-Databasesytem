@@ -1,13 +1,17 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { createInformation } from "@/api/Information";
 import { createActivity } from "@/api/Activity";
+import { getTags } from "@/api/TagList";
+import { createInformationTag } from "@/api/InformationTag";
 import DescribeActivity from "@/Components/CreateActivityPages/DescribeActivity";
 import LocationTime from "@/Components/CreateActivityPages/LocationTime";
 import Publish from "@/Components/CreateActivityPages/Publish";
 import CloseButton from 'react-bootstrap/CloseButton';
 import "@/Components/CreateActivityPages/CreateActivity.css";
-import Image from 'react-bootstrap/Image';
-import testImage from '@/assets/LucasTestFoto.png';
+import { uploadInfoPic } from "@/api/InfoPic";
+
+//import Image from 'react-bootstrap/Image';
+//import testImage from '@/assets/LucasTestFoto.png';
 
       //source: https://github.com/Mediumtutorial/multistep-form/blob/main/src/App.js
 
@@ -31,6 +35,20 @@ const [information, setInformation] = useState({
 
 const [step, setStep] = useState(1);
 const totalStep = 3;
+
+const [tags, setTags] = useState([]);
+const [selectedTagIds, setSelectedTagIds] = useState([]);
+
+useEffect(() => {
+  getTags()
+    .then(setTags)
+    .catch((error) => console.error("Could not load tags:", error));
+}, []);
+
+const [pictureFile, setPictureFile] = useState(null);
+const [picturePreview, setPicturePreview] = useState(null);
+const [invitedUsers, setInvitedUsers] = useState([]);
+
   if (!expanded) return null;
 
 
@@ -54,6 +72,29 @@ const handleInputData = (input, value) => {
   }));
 };
 
+const toggleTag = (tagId) => {
+  setSelectedTagIds((previous) =>
+    previous.includes(tagId)
+      ? previous.filter((id) => id !== tagId)
+      : [...previous, tagId]
+  );
+};
+
+const toggleInvite = (user) => {
+  setInvitedUsers((previous) =>
+    previous.some((u) => u.userId === user.userId)
+      ? previous.filter((u) => u.userId !== user.userId)
+      : [...previous, user]
+  );
+};
+
+const handlePictureChange = (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  setPictureFile(file);
+  setPicturePreview(URL.createObjectURL(file));
+};
+
 //formats the date and time to the format that the backend expects
 function formatDateTime(date) {
     return date.getFullYear() + "-" +
@@ -69,13 +110,25 @@ const handlePublish = async () => {
         // Check if both dates are selected
         if (!createData.StartDateTime || !createData.EndDateTime) {
             alert("Please select both start and end dates.");
-            return;
+            return false;
+        }
+        if (!information.Name.trim()) {
+            alert("Please enter an activity name.");
+            return false;
+        }
+        if (createData.EndDateTime < createData.StartDateTime) {
+            alert("The end time can't be before the start time.");
+            return false;
+        }
+        if (!createData.Location.trim()) {
+            alert("Please enter an address.");
+            return false;
         }
         //Send createData to backend
         const savedInformation = await createInformation({
             name: information.Name,
             description: information.Description,
-            isPublic: information.isPublic
+            public: information.isPublic
         });
 
         console.log("Saved information:", savedInformation);
@@ -86,11 +139,29 @@ const handlePublish = async () => {
             endDate: formatDateTime(createData.EndDateTime),
             location: createData.Location,
             coordinates: createData.Coordinates,
+            facilityId: createData.FacilityID || null,
             information: { informationId: savedInformation.informationId }
         });
 
+        if (pictureFile) {
+          await uploadInfoPic(savedInformation.informationId, pictureFile);
+        }
+
+        await Promise.all(
+            selectedTagIds.map((tagId) =>
+                createInformationTag({
+                    information: { informationId: savedInformation.informationId },
+                    tag: { tagId },
+                })
+            )
+        );
+
+        return true;
+
     } catch (error) {
         console.error("Error:", error);
+        alert("Something went wrong while publishing. Please try again.");
+        return false;
     }
 };
 
@@ -113,11 +184,16 @@ let currentPage;
 switch (step) {
   case 1:
     currentPage = (
-      <DescribeActivity
-        values={information}
-        handleInputData={handleInputData}
-      />
-    );
+        <DescribeActivity
+          values={information}
+          handleInputData={handleInputData}
+          tags={tags}
+          selectedTagIds={selectedTagIds}
+          toggleTag={toggleTag}
+          invitedUsers={invitedUsers}
+          toggleInvite={toggleInvite}
+        />
+      );
     break;
 
   case 2:
@@ -177,7 +253,19 @@ switch (step) {
 
         <div className="createActivityLayout">
           <div className="activityImage">
-            <Image src={testImage} fluid />
+            <label className="pictureUpload">
+              {picturePreview ? (
+                <img src={picturePreview} alt="Activity" />
+              ) : (
+                <span>Click to upload a poster</span>
+              )}
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handlePictureChange}
+                className="pictureInput"
+              />
+            </label>
           </div>
 
           <div className="createActivityContent">
@@ -199,8 +287,30 @@ switch (step) {
         )}
 
         {step === 3 && (
-          <button className="nextButton"
-          onClick={handlePublish}>
+          <button
+            className="nextButton"
+            onClick={async () => {
+              const ok = await handlePublish();
+              if (!ok) return;
+
+              setInformation({ Name: "", Description: "", isPublic: true });
+              setCreateData({
+                StartDateTime: new Date(),
+                EndDateTime: new Date(),
+                Location: "",
+                Coordinates: "",
+                FacilityID: "",
+                informationID: "",
+                GroupID: ""
+              });
+              setSelectedTagIds([]);
+              setStep(1);
+              setExpanded(false);
+              setPictureFile(null);
+              setPicturePreview(null);
+              setInvitedUsers([]);
+            }}
+          >
             Publish
           </button>
         )}

@@ -1,12 +1,13 @@
 import Navbar from "@/Components/Navbar";
+import GroupPage from "@/Components/GroupPages/GroupPage";
+
 
 export default function DiscoverGroups() {
   return (
     <div className="page">
       <Navbar />
       <main className="page-content">
-        <h1>Discover Groups</h1>
-        {/* page content goes here */}
+          <GroupPage/>
       </main>
     </div>
   );

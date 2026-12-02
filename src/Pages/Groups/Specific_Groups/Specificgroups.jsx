@@ -1,12 +1,12 @@
 import Navbar from "@/Components/Navbar";
+import SpecificGroupPage from "@/Components/GroupPages/SpecificGroupPage.jsx";
 
 export default function SpecificGroups() {
   return (
     <div className="page">
       <Navbar />
       <main className="page-content">
-        <h1>Specific Groups</h1>
-        {/* page content goes here */}
+          <SpecificGroupPage/>
       </main>
     </div>
   );

@@ -1,29 +1,32 @@
-import { useState, useRef, useMemo, useCallback } from "react";
 import FullCalendar, { useCalendarController } from "@fullcalendar/react";
-import themePlugin from "@fullcalendar/react/themes/monarch"; // YOUR THEME
+import themePlugin from "@fullcalendar/react/themes/monarch"; // the theme
 import dayGridPlugin from "@fullcalendar/react/daygrid";
+import { useState, useRef, useCallback, useEffect } from "react";
+import { getAllActivities } from "@/api/Activity";
 
-// stylesheets
+// styles
 import "@fullcalendar/react/skeleton.css"; // ALWAYS NEED SKELETON
-import "@fullcalendar/react/themes/monarch/theme.css"; // YOUR THEME
-import "@fullcalendar/react/themes/monarch/palettes/purple.css"; // YOUR THEME'S PALETTE
+import "@fullcalendar/react/themes/monarch/theme.css"; // THEME
+import "@fullcalendar/react/themes/monarch/palettes/purple.css"; //THEME'S PALETTE
 
-// Defined outside the component so the plugins array is stable between renders
+// Defined outside the component so the plugins are reliable
 const plugins = [themePlugin, dayGridPlugin];
 
-// Sample events in the current month so you can see them straight away
-function buildSampleEvents() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, "0");
-  return [
-    { title: "event 1", date: `${y}-${m}-01` },
-    { title: "event 2", date: `${y}-${m}-02` },
-    { title: "event 3", date: `${y}-${m}-15` },
-  ];
+function activityToEvent(a) {
+  return {
+    id: String(a.activityId ?? a.id),
+    title: a.information?.name ?? a.name ?? "Activity",
+    start: a.startDate,
+    end: a.endDate,
+    extendedProps: {
+      location: a.location,
+      description: a.information?.description,
+      isPublic: a.information?.isPublic,
+    },
+  };
 }
 
-// Content injection: custom event rendering with JSX
+// Custom event rendering
 function renderEventContent(eventInfo) {
   return (
     <>
@@ -34,20 +37,33 @@ function renderEventContent(eventInfo) {
 }
 
 export default function Calendarcomp() {
-  // Props are reactive: toggling this updates the calendar automatically
+  //toggling this updates the calendar automatically
   const [weekends, setWeekends] = useState(true);
 
   // Calendar API via ref (for date navigation etc.)
   const calendarRef = useRef(null);
 
-  // Controller: lets us build our own toolbar outside the component
+  // lets us build our own toolbar outside the component
   const controller = useCalendarController();
   const buttons = controller.getButtonState();
 
-  // Memoized so the calendar doesn't see "new" values on every render
-  const events = useMemo(() => buildSampleEvents(), []);
+const [events, setEvents] = useState([]);
 
-  // Handler: called when the user clicks a date
+    const loadEvents = useCallback(async () => {
+    try {
+        const activities = await getAllActivities();
+        console.log("Activities from backend:", activities); // remove once it works
+        setEvents(activities.map(activityToEvent));
+    } catch (error) {
+        console.error("Could not load activities:", error);
+    }
+    }, []);
+
+    useEffect(() => {
+    loadEvents();
+    }, [loadEvents]);
+
+  // called when the user clicks a date
   const handleDateClick = useCallback((info) => {
     alert(info.dateStr);
   }, []);

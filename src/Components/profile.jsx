@@ -8,7 +8,7 @@ export default function profile() {
     setBusy(true)
       try {
       await logoutUser()
-      navigate('Login')
+      navigate('/Login')
     } catch (error) {
       setMeMessage(error instanceof Error ? error.message : 'Logout failed')
     } finally {

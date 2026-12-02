@@ -18,6 +18,11 @@ export async function request(path, options = {}) {
     headers: { "Content-Type": "application/json" },
     ...options,
   });
+  if (res.status === 401 && path !== "/auth/login" && path !== "/auth/register"){
+    localStorage.removeItem("user");
+    window.location.href = "/login";
+    throw new Error("Unauthorized. Redirecting to login.");
+  }
 
   if (!res.ok) {
     throw new Error(`Serverfejl: ${res.status}`);

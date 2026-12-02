@@ -32,3 +32,5 @@ export const getGroupsByInformation = (informationId) =>
 export const updateGroup = (id, group) =>
     request(`/groups/${id}`, { method: "PUT", body: JSON.stringify(group) });
 
+export const getAllGroups = () =>
+    request("/groups", { method: "GET" });
