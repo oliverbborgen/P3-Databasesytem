@@ -1,12 +1,12 @@
 import Navbar from "@/Components/Navbar";
+import MyGroups from "@/Components/MyGroups";
 
 export default function Mygroups() {
   return (
     <div className="page">
       <Navbar />
       <main className="page-content">
-        <h1>My Groups</h1>
-        {/* page content goes here */}
+        <MyGroups />
       </main>
     </div>
   );
