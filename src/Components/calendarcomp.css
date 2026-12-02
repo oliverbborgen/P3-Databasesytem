@@ -1,0 +1,8 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #ff0000;
+  border-bottom: 1px solid #eee;
+}
