@@ -1,9 +1,8 @@
-import Container from "react-bootstrap/Container";
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import "./DiscoverCSS.css"
-import backdrop from "bootstrap/js/src/util/backdrop.js";
+import "./Dasboard.css"
 import {OpenActivity} from "@/Components/SpecificActivity.jsx";
-
+import { getAllActivities } from "@/api/Activity";
 
 export function randomNumber(min, max){
     return(Math.floor(Math.random()
@@ -11,88 +10,121 @@ export function randomNumber(min, max){
     )
 }
 
-export function Discover({ limit }) {
+// Splits the first part of the string
+function splitStringDate(string){
+    let newString = []
+    newString = string.split("T");
+    let date = newString[0];
+    return(date)
+}
 
-    const [activityPosts, setActivityPosts] = useState([
-        {id: 1, name: "Christmas Party", coordinates: [57.01248964906922, 9.990847676851102], desc: "Hohohooo  Save the date Den 5. december er der institut-julefrokost for alle på Computer science Hohooo  Det vil blive afholdt i kantinen på Cass. Mere info kommer senere hohohoooo  Ved spørgsmål henvend dig gerne til Sofie Lindtoft Wøhlk.", image: false},
-        {id: 2, name: "Placeholder Board Games title", coordinates: [57.01246134086682, 9.991521857981486], desc: "Placeholder Board desc", image: true},
-        {id: 3, name: "Placeholder title", coordinates: [57.01248964906922, 9.990847676851102], desc: "Placeholder desc", image: null},
-        {id: 4, name: "Game of Life", coordinates: [57.01246134086682, 9.991521857981486], desc: "Stop, drop and cry", image: null},
-        {id: 5, name: "CS Grinding", coordinates: [57.01248964906922, 9.990847676851102], desc: "Making ranks and kicking ass", image: null},
-        {id: 6, name: "Board Games Night", coordinates: [57.01246134086682, 9.991521857981486], desc: "Boarding everyone", image: null},
-        {id: 7, name: "Fire Drills", coordinates: [57.01248964906922, 9.990847676851102], desc: "Stop, drop and roll", image: null},
-        {id: 8, name: "Game of Life", coordinates: [57.01246134086682, 9.991521857981486], desc: "Stop, drop and cry", image: null},
-        {id: 9, name: "Placeholder title", desc: "Placeholder desc", image: false},
-        {id: 10, name: "Placeholder Board Games title", desc: "Placeholder Board desc", image: true},
-        {id: 11, name: "Placeholder title", desc: "Placeholder desc", image: null},
-        {id: 12, name: "Christmas Party", desc: "Hohohooo  Save the date Den 5. december er der institut-julefrokost for alle på Computer science Hohooo  Det vil blive afholdt i kantinen på Cass. Mere info kommer senere hohohoooo  Ved spørgsmål henvend dig gerne til Sofie Lindtoft Wøhlk.", image: null},
-        {id: 13, name: "CS Grinding", desc: "Making ranks and kicking ass", image: null},
-        {id: 14, name: "Board Games Night", desc: "Boarding everyone", image: null},
-        {id: 15, name: "Fire Drills", desc: "Stop, drop and roll", image: null},
-        {id: 16, name: "Game of Life", desc: "Stop, drop and cry", image: null},
-        {id: 17, name: "Board Games Night", desc: "Boarding everyone", image: null},
-        {id: 18, name: "Fire Drills", desc: "Stop, drop and roll", image: null},
-        {id: 19, name: "Board Games Night", desc: "Boarding everyone", image: null},
-        {id: 20, name: "Fire Drills", desc: "Stop, drop and roll", image: null},
-        {id: 21, name: "Board Games Night", desc: "Boarding everyone", image: null},
-        {id: 22, name: "Fire Drills", desc: "Stop, drop and roll", image: null}
-    ])
-    const [selected, setSelected] = useState(activityPosts[1])
+// Splits the second part of the string
+function splitStringTime(string){
+    let newString = []
+    newString = string.split("T");
+    let time = newString[1];
+
+    // This subtracks a part of a string into a new string
+    // Used to remove the seconds from the time
+    let newTime = time.substring(0,5)
+    return(newTime)
+}
+
+export function Discover() {
+
+    //  Contains the array of activities
+    const [activityPosts, setActivityPosts] = useState([])
+
+    // Contains the selected
+    const [selected, setSelected] = useState(null)
     const [isOpen, setOpen] = useState(false)
-    // If no limit prop is passed(it's undefined), then all posts will be displayed. If a limit is passed, only show the exact number of posts
-    // for example if the limit is 6, only the first 6 posts will be displayed (like in the dashboard)
-    const discoverPosts = limit === undefined ? activityPosts : activityPosts.slice(0, limit);
-    function updateSelected(post){
-      
-        setSelected(activityPosts[post - 1])
-        setOpen(true)
+    const [backHeight, setHeight] = useState(80)
 
+    // Fetches all activities from the server
+    useEffect(() => {
+        (async function () {
+            const data = await getAllActivities();
+            setActivityPosts(await data);
+            setHeight((22 * Math.round(await data.length / 4)))
+
+        }())
+    }, []);
+
+    // Updates selected activity with the activity's ID as input and opens the specific activity
+    function updateSelected(post){
+        setSelected(post)
+        setOpen(true)
     }
 
-    // Creates the posters
+    // Creates the activity posters
     function CreatePosters(){
-
         return(
             <>
-                {discoverPosts.map(p => (
+                {activityPosts.map(p => (
                     <div
-                        key={p.id}
+                        key={p.activityId}
                         className="poster-card"
                         >
                             <button className="poster" style={{
                                 zIndex: randomNumber(1020,1030),
                                 rotate: randomNumber(-5, 5) + 'deg',
                                 top: randomNumber(8, 12) + '%',
-                                //left: randomNumber(15, 25) + '%',
                             }}
-                                    /*onMouseEnter={() => setIsMouseOver(true)}
-                                    onMouseLeave={() => setIsMouseOver(false)}*/
-                                    onClick={() => updateSelected(p.id)}
+                                    // Onclick run function for updating selected sending the activity ID
+                                    onClick={() => updateSelected(p.activityId)}
                             >
                                     <div>
                                         <div className={'headerPanel'}>
                                             <div className={'headerTitle'}>
 
-                                                {p.name}
-
+                                                {p.information.name}
                                             </div>
                                             <div className={'headerDate'} style={{left: '-30%'}}>
-                                                12/12/26
+                                                {splitStringDate(p.startDate)}
                                             </div>
                                             <div className={'headerDate'} style={{left: '30%'}}>
-                                                12:00
+                                                {splitStringTime(p.startDate)}
                                             </div>
-
-
+                                            <div className={"pin"}></div>
                                         </div>
 
                                     </div>
-                                <div className={"pin"}></div>
+
 
                                 <span className={'hover-button--on'}>
-                                    <div className={'infoOverlay'} >
+                                    <div className={'infoOverlay'} ></div>
+                                    <div className={'creatorBackground'}>
+                                        {p.groupId != null ?
+                                            <>
+                                                <div className={'creatorName'}>
+                                                    Group Name
+                                                </div>
+                                            </>
+                                            :
+                                            <>
+                                                <div className={'creatorName'}>
+                                                    Jacob
+                                                </div>
+                                                <div className={'creatorEmail'}>
+                                                    123@student.aau.dk
+                                                </div>
+                                            </>
 
+                                        }
 
+                                        <div className={'creatorImage'}></div>
+                                    </div>
+                                    <div className={'addressBackground'}>
+                                        <div className={'addressText'}>
+                                            {p.location}
+                                        </div>
+                                    </div>
+                                    <div className={'tagsContainer'}>
+                                        <div className={'tagsCard'}>
+                                            <div className={'tags'}>
+                                                Sport Party
+                                            </div>
+                                        </div>
                                     </div>
                                 </span>
 
@@ -110,16 +142,24 @@ export function Discover({ limit }) {
         <>
             <div>
                 {isOpen ?
-
                     <div>
+                        {/* Specific Activity import, currently only way to give the activity ID to Specific */}
                         <OpenActivity
-                            selected
+                            ID = {selected}
                         />
+                        {/* This button is used to close specific activity */}
                         <button className={'backButton'} onClick={() => setOpen(false)}> Back </button>
                     </div>
-
                     :
                     <>
+                        <div className={'PosterBoardBackground'} style={{
+                            width: '90%',
+                            height: (backHeight + 32 + 'vw'),
+                            top: '2vw',
+                            left: '5%',
+                            zIndex: '1000',
+                            position: 'absolute',
+                        }}></div>
                         <div className={'pageTitleBackground'}>
                             <div className={'pageTitle'}>
                                 Discover
@@ -147,8 +187,11 @@ export function Discover({ limit }) {
                                 }}></div>
                             </>
                         </div>
+
                         <div className="containerLimit">
+
                             <CreatePosters/>
+
                         </div>
                     </>
 

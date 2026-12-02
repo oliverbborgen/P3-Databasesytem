@@ -11,9 +11,9 @@
 }
 .pageTitleBackground{
     position: absolute;
-    height: 10%;
+    height: 5vw;
     width: 18%;
-    top: 10%;
+    top: 5vw;
     left: 41%;
     background: #CC8B66;
     z-index: 1050;
@@ -31,12 +31,11 @@
 .containerLimit{
     float: left;
     position: relative;
-    top: 75px;
+    top: 10vw;
     left: 9%;
     width: 85%;
     aspect-ratio: 2/1;
 }
-
 
 
 .containerLimit .poster:hover{
@@ -94,12 +93,12 @@
 }
 
 .pin{
-    position: relative;
-    height: 5%;
+    position: absolute;
+    height: 32%;
     width: 8%;
     border-Radius: 50%;
     background-Color: blue;
-    top: -45%;
+    top:  25%;
     left: 45%;
 }
 
@@ -112,6 +111,94 @@
     top: 17%;
     left: 0;
     z-index: 1090;
+}
+
+{/* Tag container, the position and size the tags can have */}
+.tagsContainer{
+    position: relative;
+    float: left;
+    width: 100%;
+    height: 10%;
+    top: 45%;
+    //background: rgb(0 0 0 / 0.81);
+}
+
+{/* Tag limiter, 25% = 4 tags */}
+.tagsCard{
+    position: relative;
+    float: left;
+    width: 25%;
+    height: 100%;
+
+    //background: rgb(102 102 102 / 0.5);
+}
+
+{/* Tag itself */}
+.tags{
+    position: absolute;
+    width: 100%;
+    height: 70%;
+    top: 15%;
+    background: rgb(11 203 187);
+    border-radius: 15px;
+    z-index: 1200;
+}
+
+.addressBackground{
+    position: absolute;
+    width: 80%;
+    height: 10%;
+    left: 18%;
+    top: 80%;
+    background: white;
+    border-radius: 10px;
+    z-index: 1200;
+}
+
+.addressText{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 10%;
+    z-index: 1210;
+}
+
+.creatorBackground{
+    position: absolute;
+    width: 60%;
+    height: 15%;
+    left: 38%;
+    top: 62%;
+    background: white;
+    border-radius: 10px;
+    z-index: 1200;
+}
+.creatorName{
+    position: absolute;
+    height: 30%;
+    width: 60%;
+    top: 20%;
+    left: 40%;
+    text-align: center;
+    font-size: 100%;
+}
+.creatorEmail{
+    position: absolute;
+    height: 20%;
+    width: 60%;
+    top: 70%;
+    left: 40%;
+    text-align: center;
+    font-size: 50%;
+}
+.creatorImage{
+    position: absolute;
+    height: 90%;
+    width: 35%;
+    top: 5%;
+    left: 5%;
+    background: #656565;
+    border-radius: 50%;
 }
 
 .poster .hover-button--on,

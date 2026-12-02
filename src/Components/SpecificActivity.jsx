@@ -1,16 +1,22 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import "./SpecificActivityCSS.css"
 import {MapContainer, Marker, TileLayer} from "react-leaflet";
+import {getActivityById} from "@/API/Activity"
 
-// Fetch activity data from server using the activity ID
-function fetchActivity(ID){
-    return(123);
-
-}
 
 export function OpenActivity(ActivityID){
 
-    const [current,setCurrent] = useState(fetchActivity(ActivityID))
+    // Contains the current activity
+    const [currentActivity, setActivity] = useState()
+
+    // Fetches the activity from the server using only the ID
+    useEffect(() => {
+        (async function () {
+            const data = await getActivityById(ActivityID);
+            setActivity(await data);
+        }())
+    }, []);
+
 
     return(
         <>
