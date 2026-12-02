@@ -127,3 +127,151 @@
 .activeStep {
   color: red;
 }
+
+.pictureUpload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  box-sizing: border-box;
+  border: 2px dashed #bbb;
+  border-radius: 8px;
+  color: #777;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.pictureUpload:hover {
+  border-color: #888;
+  color: #444;
+}
+
+.pictureUpload img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pictureInput {
+  display: none;
+}
+
+.publicRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.invitePanel {
+  margin: 10px 0;
+}
+
+.inviteSearch {
+  width: 100%;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+.inviteList {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.inviteItem {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.inviteItem:hover {
+  background: #f2f2f2;
+}
+
+.inviteSelected {
+  background: #e7f1ff;
+}
+
+.inviteName {
+  font-weight: 600;
+}
+
+.inviteEmail {
+  font-size: 0.85em;
+  color: #777;
+}
+
+.inviteChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.inviteChip {
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #e7f1ff;
+  font-size: 0.85em;
+  cursor: pointer;
+}
+
+.paidSwitch {
+  margin: 10px 0;
+}
+
+.locationSection {
+  margin-bottom: 15px;
+}
+
+.calendarRow {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.facilitySection {
+  flex: 1;
+  min-width: 0;
+}
+
+.facilityList {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+}
+
+.facilityItem {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.facilityItem:hover {
+  background: #f2f2f2;
+}
+
+.facilitySelected {
+  background: #e7f1ff;
+}
+
+.facilityName {
+  font-weight: 600;
+}
+
+.facilityDescription {
+  font-size: 0.85em;
+  color: #777;
+}
