@@ -1,7 +1,7 @@
 // used for create group overlay
 import { useState } from "react";
 import CreateGroup from "@/Components/CreateGroup";
-import "./CreateGroup.css"
+import "../CreateGroup.css"
 
 export default function myGroups() {
     // used for create group overlay
@@ -12,6 +12,7 @@ export default function myGroups() {
             <CreateGroup />
             <button
                 type="button"
+                className="create-group-button"
                 onClick={() => setExpanded(true)}>Create group
             </button>
             <CreateGroup expanded={expanded} setExpanded={setExpanded} />

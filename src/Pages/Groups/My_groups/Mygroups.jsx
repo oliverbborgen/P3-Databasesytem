@@ -1,5 +1,5 @@
 import Navbar from "@/Components/Navbar";
-import MyGroups from "@/Components/MyGroups";
+import MyGroups from "@/Components/GroupPages/MyGroups";
 
 export default function Mygroups() {
   return (
