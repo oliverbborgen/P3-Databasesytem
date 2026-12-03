@@ -29,8 +29,8 @@ export const getGroupsByInformation = (informationId) =>
   request(`/groups/information/${informationId}`, { method: "GET" });
 
 // Updates exisiting group in the database
-export const updateGroup = (id, group) =>
-    request(`/groups/${id}`, { method: "PUT", body: JSON.stringify(group) });
+export const updateGroup = (id) =>
+    request(`/groups/${id}`, { method: "PUT" });
 
 export const getAllGroups = () =>
     request("/groups", { method: "GET" });
