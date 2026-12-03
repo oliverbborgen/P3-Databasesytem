@@ -1,0 +1,87 @@
+.pageBackground{
+    position: absolute;
+    width: 95%;
+    left: 2.5%;
+    top: 6vw;
+    background: rgb(255 242 218);
+    z-index: 1060;
+    border-radius: 20px;
+    border: 1px solid #e3d7b7;
+}
+.pageHeader{
+    position: absolute;
+    width: 100%;
+    height: 6%;
+    top: 7vw;
+    font-size: 2vw;
+    text-align: center;
+    z-index: 1070;
+}
+.containerLimit{
+    float: left;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    top: 10vw;
+    left: 0%;
+    //aspect-ratio: 2/1;
+}
+
+.facilityCardLimit{
+    position: relative;
+    width: 33.33%;
+    height: 40%;
+    float: left;
+    //background: rgb(255 242 218);
+}
+
+.facilityCard{
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    left: 10%;
+    top: 10%;
+    background: #ffffff;
+    color: #000000;
+    z-index: 1080;
+    border-radius: 15px;
+    border: 2px solid black;
+}
+.facilityTitle{
+    position: absolute;
+    width: 100%;
+    height: 20%;
+    top: 1vw;
+    font-size: 1.2vw;
+    text-align: center;
+}
+.facilityDesc{
+    position: absolute;
+    height: 40%;
+    width: 60%;
+    top: 5vw;
+    left: 40%;
+    font-size: 1.2vw;
+    text-align: center;
+    //background: rgb(102 102 102 / 0.5);
+}
+.facilityLocation{
+    position: absolute;
+    height: 40%;
+    width: 100%;
+    top: 13vw;
+    font-size: 1.2vw;
+    text-align: center;
+}
+.facilityImage{
+    position: absolute;
+    height: 8vw;
+    width: 8vw;
+    top: 4vw;
+    left: 10%;
+    background: #31A9C1;
+    color: #FFFFFF;
+    text-align: center;
+    border: 1px solid black;
+}
+
