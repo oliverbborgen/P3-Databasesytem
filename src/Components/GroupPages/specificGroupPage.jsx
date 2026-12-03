@@ -1,5 +1,248 @@
-export default function specificGroupPage() {
+import "@/Components/Dasboard.css";
+import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import placeholder from "@/assets/NoImageGroup.svg";
+import "@/Components/GroupPages/GroupPage.css";
+import "@/Components/DiscoverCSS.css"
+import "@/Components/Dasboard.css"
+import verified from "@/assets/verified.svg";
+import Back from "@/assets/back.svg";
+
+
+export default function SpecificGroupPage({ groupId }) {
+    // Gemmmer den hentede gruppe i state
+    const [group, setGroup] = useState(null);
+    const [activity, setActivity] = useState([]);
+    const [member, setMember] = useState(null)
+    //find owner 
+    const ownerRelation = Array.isArray(member)
+    ? member.find((relation) => relation.role === "Owner")
+    : null;
+    // navigate to discover groups
+    const [noActivity, setNoActivity] = useState(false);
+    const navigate = useNavigate();
+        const changePage = (groupId) => {
+        navigate(`/Discovergroups`);
+    }
+    useEffect(() => {
+        const fetchMember = async () => {
+            try {
+                const result = await getGroupMembers(groupId);
+                setMember(result);
+            } catch (error) {
+                console.error("Error fetching member:", error);
+            }
+        };
+        fetchMember();
+    }, [groupId]);
+    
+    // Henter group activity
+    useEffect(() => {
+        const fetchGroupActivity = async () => {
+            try {
+                const result = await getGroupActivityById(groupId);
+
+                if (result == null) {
+                    setActivity([]);
+                    setNoActivity(true);
+                } else if (Array.isArray(result)) {
+                    setActivity(result);
+                    setNoActivity(result.length === 0);
+                } else {
+                    throw new Error("Forventede en liste af aktiviteter fra API'et");
+                }
+            } catch (error) {
+                console.error("Error fetching group activity:", error);
+            }
+        };
+        fetchGroupActivity();
+    }, [groupId]);
+
+    //henter den grupppe der matcher groupId fra url'en
+    useEffect(() => {
+        const fetchGroup = async () => {
+            try {
+                const result = await getGroupById(groupId);
+                setGroup(result);
+            } catch (error) {
+                console.error("Error fetching group:", error);
+            }
+        };
+        fetchGroup();
+    }, [groupId]);
+    // Hvis gruppen ikke findes, vis en fejlmeddelelse
+            if (!group) {
+                return <div className="SpecificGroupBoardBackground">Group not found</div>;
+            }
     return (
-    <h1>Specific Group Page</h1>
+        <div className="background">
+            <div className="SpecificGroupBoardBackground">
+                <div className="backContainer" onClick={() => changePage()}>
+                    <img src={Back} alt="Back" className="backIcon" />
+                    <h3 className="back">Back</h3>
+                </div>
+                <div className="specificGroupContentRow">
+                    <div className="specificGroupDetailsColumn">
+                        <div className="specific-group-img-text">
+                            <img src={placeholder} alt="Group" className="big-group-pic" />
+                            <div>
+                                <div className="verifiedIcon">
+                                <p className="specific-group-title">{group.information.name}</p>
+                                {group.verification ? (
+                                    <img src={verified} alt="Verified" className="specific-group-verified-icon" />
+                                ) : null}
+                                </div>
+                                <p className="specific-group-text">Followers: Placeholder</p>
+                                <p className="specific-group-text">Owner: {ownerRelation?.user?.name ?? "No owner found"}</p>
+                            </div>
+                        </div>
+                        <div className="specificGroupBoardBackground">
+                            <div className="specific-Group-Description-Background">
+                                <p className="specific-group-description-text">
+                                    {group.information.description}
+                                </p>
+                            </div>
+                            <p className="line">_______________________________________</p>
+                            <div>
+                                <div className="specificGroupParticipantContainer">
+                                    {Array.isArray(member) && member.map((relation) => (
+                                        <p key={relation.user.userId}>
+                                            <img src={placeholder} alt="participant" className="specificGroupParticipantImg" />
+                                        </p>
+                                    ))}
+                                </div>
+                                <div className="specificGroupParticipantsText">
+                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{member?.length ?? 0}  Followers •</h3> <h3 className="specificGroupParticipantsTextUnderLine">See all followers</h3>
+                                </div>
+                            </div>
+                            <p className="line">_______________________________________</p>
+                        </div>
+                    </div>
+                    {noActivity ? (
+                        <div className="specificGroupActivityBackground">
+                            <p className="specificGroupNoActivityText">No activities yet</p>
+                        </div>
+                    ) : (
+                        <div className="specificGroupActivityBackground">
+                            <CreatePosters />
+                        </div>
+                    )}
+                </div>
+            </div>
+        </div>
     )
+
+
+
+//from this line its the create poster import from disvover 
+//_______________________________________________________
+
+        // Creates the activity posters
+        function CreatePosters(){
+            return(
+                <>
+                    {activity.map(p => (
+                        <div
+                            key={p.activityId}
+                            className="poster-card"
+                            >
+                                <button className="poster" style={{
+                                    zIndex: randomNumber(1020,1030),
+                                    rotate: randomNumber(-5, 5) + 'deg',
+                                    top: randomNumber(8, 12) + '%',
+                                }}
+                                        // Onclick run function for updating selected sending the activity ID
+                                        onClick={() => updateSelected(p.activityId)}
+                                >
+                                        <div>
+                                            <div className={'headerPanel'}>
+                                                <div className={'headerTitle'}>
+    
+                                                    {p.information.name}
+                                                </div>
+                                                <div className={'headerDate'} style={{left: '-30%'}}>
+                                                    {splitStringDate(p.startDate)}
+                                                </div>
+                                                <div className={'headerDate'} style={{left: '30%'}}>
+                                                    {splitStringTime(p.startDate)}
+                                                </div>
+                                                <div className={"pin"}></div>
+                                            </div>
+    
+                                        </div>
+    
+    
+                                    <span className={'hover-button--on'}>
+                                        <div className={'infoOverlay'} ></div>
+                                        <div className={'creatorBackground'}>
+                                            {p.groupId != null ?
+                                                <>
+                                                    <div className={'creatorName'}>
+                                                        Group Name
+                                                    </div>
+                                                </>
+                                                :
+                                                <>
+                                                    <div className={'creatorName'}>
+                                                        Jacob
+                                                    </div>
+                                                    <div className={'creatorEmail'}>
+                                                        123@student.aau.dk
+                                                    </div>
+                                                </>
+    
+                                            }
+    
+                                            <div className={'creatorImage'}></div>
+                                        </div>
+                                        <div className={'addressBackground'}>
+                                            <div className={'addressText'}>
+                                                {p.location}
+                                            </div>
+                                        </div>
+                                        <div className={'tagsContainer'}>
+                                            <div className={'tagsCard'}>
+                                                <div className={'tags'}>
+                                                    Sport Party
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </span>
+    
+                                    <span className={'hover-button--off'}></span>
+    
+    
+                                </button>
+                            </div>
+                    ))}
+                </>
+            );
+        }
+}
+
+function randomNumber(min, max){
+    return(Math.floor(Math.random()
+            * (max - min + 1)) + min
+    )
+}
+
+// Splits the first part of the string
+function splitStringDate(string){
+    let newString = []
+    newString = string.split("T");
+    let date = newString[0];
+    return(date)
+}
+
+// Splits the second part of the string
+function splitStringTime(string){
+    let newString = []
+    newString = string.split("T");
+    let time = newString[1];
+
+    // This subtracks a part of a string into a new string
+    // Used to remove the seconds from the time
+    let newTime = time.substring(0,5)
+    return(newTime)
 }

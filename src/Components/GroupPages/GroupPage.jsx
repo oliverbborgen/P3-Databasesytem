@@ -6,12 +6,14 @@ import verified from "@/assets/verified.svg";
 import { useNavigate } from "react-router-dom";
 
 export default function GroupDiscover() {
+    // navigate med ID når man trykker på en gruppe
     const navigate = useNavigate();
-    const changePage = () => {
-        navigate(`/Specificgroups`);
+    const changePage = (groupId) => {
+        navigate(`/Specificgroups/${groupId}`);
     }
+    // State til at gemme alle grupper
     const [groups, setGroups] = useState([]);
-
+    // Henter alle grupper
     useEffect(() => {
         const fetchGroups = async () => {
             try {
@@ -30,7 +32,7 @@ export default function GroupDiscover() {
         <h1 className="group-title">Discover group</h1>
             <div className="group-card-container">
             {groups.map((group) => (
-                <div className={group.verification ? "group-card-verified" : "group-card"} key={group.id} onClick={changePage}>
+                <div className={group.verification ? "group-card-verified" : "group-card"} key={group.groupId} onClick={() => changePage(group.groupId)}>
                     <img
                         src={PlaceHolder}
                         className="group-card-image"

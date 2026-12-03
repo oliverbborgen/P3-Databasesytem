@@ -73,11 +73,11 @@ function App() {
         <Route path="/Mygroups" element={<Mygroups />} />
         <Route path="/Activitiesbygroup" element={<ActivitiesByGroup />} />
         <Route path="/Managegroup" element={<Managegroup />} />
-        <Route path="/Specificgroups" element={<Specificgroups />} />
+        <Route path="/Specificgroups/:groupId" element={<Specificgroups />} />
         <Route path="/Groups" element={<Groups />} />
         <Route path="/Leaderboard" element={<Leaderboard />} />
         <Route path="/Profile" element={<Profile />} />
-         </Route>
+        </Route>
       </Routes>
     </Router>
   );

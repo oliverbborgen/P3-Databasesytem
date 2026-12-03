@@ -39,7 +39,7 @@ export default function DescribeActivity({
           <Dropdown.Item onClick={() => handleInputData("isPublic", true)}>
             Public
           </Dropdown.Item>
-           <Dropdown.Item onClick={() => handleInputData("isPublic", false)}>
+          <Dropdown.Item onClick={() => handleInputData("isPublic", false)}>
               Private
           </Dropdown.Item>    
           </Dropdown.Menu>
