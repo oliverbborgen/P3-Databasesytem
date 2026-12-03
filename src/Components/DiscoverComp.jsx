@@ -45,7 +45,7 @@ export function Discover() {
         (async function () {
             const data = await getAllActivities();
             setActivityPosts(await data);
-            setHeight((22 * Math.round(await data.length / 4)))
+            setHeight((22 * Math.ceil(await data.length / 4)))
 
         }())
     }, []);
