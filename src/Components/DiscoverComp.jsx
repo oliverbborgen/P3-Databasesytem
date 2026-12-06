@@ -183,7 +183,7 @@ export function Discover() {
         }));
 
             setActivityPosts(postsWithPositions);
-            setHeight((22 * Math.round(data.length / 4)))
+            setHeight((31 * Math.ceil(data.length / 4)))
 
         }())
     }, []);
@@ -227,10 +227,7 @@ export function Discover() {
                                             </div>
                                             <div className={"pin"}></div>
                                         </div>
-
                                     </div>
-
-
                                 <span className={'hover-button--on'}>
                                     <div className={'infoOverlay'} ></div>
                                     <div className={'creatorBackground'}>
@@ -267,10 +264,7 @@ export function Discover() {
                                         </div>
                                     </div>
                                 </span>
-
                                 <span className={'hover-button--off'}></span>
-
-
                             </button>
                         </div>
                 ))}
@@ -294,7 +288,7 @@ export function Discover() {
                     <>
                         <div className={'PosterBoardBackground'} style={{
                             width: '90%',
-                            height: (backHeight + 32 + 'vw'),
+                            height: (backHeight + 8 + 'vw'),
                             top: '2vw',
                             left: '5%',
                             zIndex: '1000',
