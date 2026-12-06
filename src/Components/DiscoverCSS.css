@@ -4,10 +4,10 @@
     float: left;
     width: 100%;
     height: 100%;
-    top: 15%;
-    left: 30%;
+    top: 17%;
+    left: 20%;
     font-size: 2vw;
-    color: white;
+    color: 000000;
 }
 .pageTitleBackground{
     position: absolute;
@@ -15,7 +15,7 @@
     width: 18%;
     top: 5vw;
     left: 41%;
-    background: #CC8B66;
+    background: #FFFFEE;
     z-index: 1050;
 }
 
@@ -57,11 +57,10 @@
     z-index: 1060;
 }
 
-
 .poster{
     position: absolute;
     width: 70%;
-    //height: 100%;
+    /* height: 100%; */
     left: 15%;
     background: #FFF2DA;
     color: #000000;
@@ -75,7 +74,7 @@
     top:  0;
     left: 0;
     float: left;
-    //background: rgb(103 103 103 / 0.5);
+    -background: rgb(103 103 103 / 0.5);
     background-image: linear-gradient(to bottom, #676767, rgb(103 103 103 / 0));
 }
 
@@ -109,7 +108,7 @@
 
 .infoOverlay{
     position: absolute;
-    //background: rgb(51 51 51 / 0.5);
+    -background: rgb(51 51 51 / 0.5);
     background-image: linear-gradient(to top, rgb(103 103 103 / 0.6), rgb(103 103 103 / 0));
     width: 100%;
     height: 83%;
@@ -118,27 +117,26 @@
     z-index: 1090;
 }
 
-{/* Tag container, the position and size the tags can have */}
+/* Tag container, the position and size the tags can have */
 .tagsContainer{
     position: relative;
     float: left;
     width: 100%;
     height: 10%;
     top: 45%;
-    //background: rgb(0 0 0 / 0.81);
+    -background: rgb(0 0 0 / 0.81);
 }
 
-{/* Tag limiter, 25% = 4 tags */}
+/* Tag limiter, 25% = 4 tags */
 .tagsCard{
     position: relative;
     float: left;
     width: 25%;
     height: 100%;
-
-    //background: rgb(102 102 102 / 0.5);
+    -background: rgb(102 102 102 / 0.5);
 }
 
-{/* Tag itself */}
+/* Tag itself */
 .tags{
     position: absolute;
     width: 100%;
@@ -224,4 +222,71 @@
     z-index: 1200;
     background: #ffffff;
     color: black;
+}
+
+.filterButton {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1100;
+
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.filterCircle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #EEDDB4;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.20);
+
+    transition: background 0.3s ease, 
+                width 0.3s ease, 
+                height 0.3s ease,
+                box-shadow 0.3s ease,
+                filter 0.3s ease;
+}
+
+
+
+.filterButton:hover .filterCircle {
+    background: #BC906B;
+    width: 51px;
+    height: 51px;
+}
+
+.filterButton.selected .filterCircle {
+    background: #954F96;
+    width: 51px;
+    height: 51px;
+
+    box-shadow:
+        inset 3px 11px 21.2px -1px rgba(255, 153, 241, 0.36),
+        0px 4px 4px rgba(55, 28, 5, 0.25);
+}
+
+.filterButton.selected .filterCircle i {
+    color: white;
+}
+
+.filterCircle i {
+    font-size: 24px;
+    color: #333;
+    transform: translateY(3px);
+}
+
+.filterButton:focus,
+.filterButton:active,
+.filterButton:hover {
+    background: transparent !important;
+    outline: none;
 }
