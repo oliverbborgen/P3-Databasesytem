@@ -1,0 +1,407 @@
+/* Filter Popup */
+
+.filter-popup {
+    position: fixed;
+    flex-direction: column;
+    top: 50%;
+    left: 77%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+
+    width: 500px;
+    min-height: 350px;
+
+    background: #FFFFEE;
+    border-radius: 15px;
+    padding: 25px;
+
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.25);
+    z-index: 10000;
+    flex-direction: column;
+    padding-bottom: 15px;
+
+}
+
+/* Group List */
+
+.group-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Individual Group */
+.group-item {
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px;
+
+    width: 100%;
+    min-width: 0;
+    height: 56px;
+    min-height: 56px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    background: #EEDDB4;
+    box-shadow: 0px 4px 4px rgba(55, 28, 5, 0.25);
+    border-radius: 15px;
+
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.group-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0px 5px 6px rgba(55, 28, 5, 0.3);
+}
+
+/* Selected Groups */
+
+.selected-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.selected-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background-color: #E9A15F;
+    color: white;
+    border-radius: 8px;
+}
+
+.selected-group button {
+    border: none;
+    background: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+
+/* Search results dropdown */
+.group-search-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    width: 100%;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    max-height: 180px;
+    overflow-y: auto;
+    z-index: 10;
+}
+
+/* Individual search result */
+.group-search-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.group-search-item:hover {
+    background-color: #FFFFEE;
+}
+
+/* Placeholder circle for groups */
+.group-placeholder-circle {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border-radius: 50%;
+    background-color: #e5e5e5;
+}
+
+/* Group search results */
+.group-search-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+
+    min-height: 56px;
+    height: auto;
+    box-sizing: border-box;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.group-item span {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 16px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+}
+.filter-cancel-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+    width: 165px;
+    height: 55px;
+
+    background: #EEDDB4;
+    box-shadow: 0px 4px 4px rgba(55, 28, 5, 0.25);
+    border-radius: 20px;
+
+    border: none;
+    cursor: pointer;
+}
+.filter-save-button {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+
+    padding: 10px;
+    width: 164px;
+    height: 55px;
+
+    background: #954F96;
+    box-shadow:
+        0px 4px 4px rgba(55, 28, 5, 0.25),
+        inset 3px 11px 21.2px -1px rgba(255, 153, 241, 0.36);
+
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+
+    color: white;
+}
+
+.filter-bottom-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+
+    width: 100%;
+    margin-top: auto;
+    padding-top: 30px;
+}
+
+/* Separator line */
+.filter-separator {
+    width: 100%;
+    height: 0px;
+    border-top: 1px solid #EEDDB4;
+    margin: 20px 0;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+/* Tag list */
+.tag-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 15px;
+}
+
+
+.tag-scroll-area {
+    max-height: 180px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 10px;
+    padding-right: 5px;
+}
+
+.tag-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+/* Ikke valgte tags */
+.tag-item {
+    background-color: #00ADC5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+
+}
+
+.tag-item:hover {
+    box-shadow: 0 3px 7px rgba(0, 0, 0, 0.22);
+    transform: translateY(-1px);
+}
+
+.selected-tags {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.selected-tag {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: #ED8800;
+    color: white;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Samme kryds som grupperne */
+.selected-tag button {
+    border: none;
+    background: none;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+}
+
+.group-search,
+.tag-search {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+}
+
+
+.group-search input,
+.tag-search input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 05px 5px;
+    border-radius: 10px;
+    border: 1.5px solid #BC906B;
+    outline: none;
+}
+
+.group-item.group-item-selected {
+    background: #E9A15F;
+    color: white;
+}
+/* Dropdown container */
+
+.filter-dropdown-container {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Dropdown button */
+
+.filter-dropdown-container > button {
+    width: 100%;
+    height: 100%;
+}
+
+/* Dropdown menu */
+
+.filter-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+
+    width: 180px;
+
+    background: #FFFFEE;
+    border-radius: 10px;
+
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+
+    padding: 5px;
+    z-index: 10001;
+}
+
+/* Individual options */
+.filter-dropdown-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px;
+    border-radius: 6px;
+
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.filter-dropdown-option:hover {
+    background: #EEDDB4;
+}
+/* Top buttons */
+
+.filter-top-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Giver alle fire knapper samme bredde og højde */
+.filter-dropdown-container,
+.filter-top-buttons > button {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 44px;
+}
+
+/* Fælles styling */
+.filter-top-buttons button {
+    width: 100%;
+    height: 44px;
+    padding: 10px 5px;
+
+    background-color: #EEDDB4;
+    color: black;
+
+    border: none;
+    border-radius: 10px;
+    box-sizing: border-box;
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Bookmarked aktiv */
+.filter-top-buttons button.bookmark-button-active {
+    background-color: #F1C856 !important;
+}
+
+/* Going aktiv */
+.filter-top-buttons button.going-button-active {
+    background-color: #71AFE3 !important;
+}
+
+/* Hover */
+.filter-top-buttons button:hover {
+    transform: translateY(-1px);
+}
+
+.filter-top-buttons button.filter-option-active {
+    background-color: #D3DCFF !important;
+}
+
