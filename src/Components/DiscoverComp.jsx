@@ -159,7 +159,7 @@ export function Discover() {
 
             // Update the displayed activities
             setActivityPosts(postsWithPositions);
-            setHeight(22 * Math.round(data.length / 4));
+            setHeight(31 * Math.ceil(data.length / 4));
 
             // Close the filter popup
             setFilterOpen(false);
