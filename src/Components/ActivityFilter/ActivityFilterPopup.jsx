@@ -304,7 +304,7 @@ export function ActivityFilterPopup({ onClose, onSave, initialFilters }) {
 
                 {matches.length > 0 && (
                     <ul className="group-search-list">
-                        // Filter out groups that are already selected
+                        {/* Filter out groups that are already selected */} 
                         {matches
                             .filter((group) =>
                                 !selectedGroups.some(
