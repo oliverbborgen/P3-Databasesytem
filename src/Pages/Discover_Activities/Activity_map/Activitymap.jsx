@@ -1,6 +1,5 @@
 import Navbar from "@/Components/Navbar";
-import Map from "@/Components/MapComp.jsx";
-import {useState} from "react";
+import Map from "@/Components/MapComp/MapComp.jsx";
 
 
 export default function ActivityMap() {
@@ -12,11 +11,7 @@ export default function ActivityMap() {
       <main className="page-content">
           {/*<h1>Activity Map</h1> */}
         {/* page content goes here */}
-          <Map
-              sizeHight={'645px'}
-              sizeWith={'1000px'}
-              position={'relative'}
-          />
+          <Map/>
 
       </main>
 
