@@ -280,9 +280,8 @@ export function Discover() {
                         {/* Specific Activity import, currently only way to give the activity ID to Specific */}
                         <OpenActivity
                             ID = {selected}
+                            onBack={() => setOpen(false)}
                         />
-                        {/* This button is used to close specific activity */}
-                        <button className={'backButton'} onClick={() => setOpen(false)}> Back </button>
                     </div>
                     :
                     <>

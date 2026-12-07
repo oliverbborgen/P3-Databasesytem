@@ -59,7 +59,7 @@ function App() {
         <Route path="/Activitymap" element={<Activitymap />} />
         <Route path="/Bookmarked" element={<Bookmarked />} />
         <Route path="/Myactivities" element={<Myactivities />} />
-        <Route path="/Specificactivity" element={<Specificactivity />} />
+        <Route path="/Specificactivity/:ActivityID" element={<Specificactivity />} />
         <Route path="/Specificpoll" element={<Specificpoll />} />
         <Route path="/Discoveractivities" element={<Discoveractivities />} />
         <Route path="/Specificequipment" element={<Specificequipment />} />

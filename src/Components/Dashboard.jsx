@@ -3,6 +3,7 @@ import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from 'react-router-dom'
 import { loadSession } from "@/Api/User";
 import {randomNumber} from "@/Components/DiscoverComp";
+import {OpenActivity} from "@/Components/SpecificActivity";
 import "@/Components/Dasboard.css"
 import "@/Components/DiscoverCSS.css"
 import "@/App.css"
@@ -68,6 +69,13 @@ export default function Dashboard() {
 
   //  Contains the array of activities
   const [activityPosts, setActivityPosts] = useState([])
+  const [selected, setSelected] = useState(null)
+  const [isOpen, setOpen] = useState(false)
+
+  function updateSelected(activityId) {
+    setSelected(activityId)
+    setOpen(true)
+  }
 
   // Fetches all activities from the server
   useEffect(() => {
@@ -91,6 +99,14 @@ export default function Dashboard() {
     return () => window.clearTimeout(timer)
   }, [])
 
+  if (isOpen) {
+    return (
+      <div className="page">
+        <Navbar />
+        <OpenActivity ID={selected} onBack={() => setOpen(false)} />
+      </div>
+    );
+  }
 
   // Creates the activity posters
   function CreatePosters(){
@@ -113,6 +129,7 @@ export default function Dashboard() {
                   left: '20%',
                   width: '55%'
                 }}
+                onClick={() => updateSelected(p.activityId)}
                 >
                   <div>
                     <div className={'headerPanel'}>

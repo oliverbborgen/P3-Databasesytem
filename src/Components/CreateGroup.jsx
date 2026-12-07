@@ -159,6 +159,11 @@ export default function CreateGroup({ expanded, setExpanded }) {
                 verification: createData.Verification,
             });
             console.log("Saved group:", savedGroup);
+
+            // throws anerror if createGroup doesn’t return a groupId, before creating member relations.
+            if (savedGroup?.groupId === null || savedGroup?.groupId === undefined) {
+                throw new Error("The created group did not return a group ID.");
+            }
             
             // Create member relations for the signed-in user and invited users seperately
             /*const savedMemberRelation = await createMemberRelation({
