@@ -7,7 +7,7 @@
     top: 17%;
     left: 20%;
     font-size: 2vw;
-    color: 000000;
+    color: #000000;
 }
 .pageTitleBackground{
     position: absolute;
@@ -70,7 +70,6 @@
     top:  0;
     left: 0;
     float: left;
-    -background: rgb(103 103 103 / 0.5);
     background-image: linear-gradient(to bottom, #676767, rgb(103 103 103 / 0));
 }
 
@@ -104,7 +103,6 @@
 
 .infoOverlay{
     position: absolute;
-    -background: rgb(51 51 51 / 0.5);
     background-image: linear-gradient(to top, rgb(103 103 103 / 0.6), rgb(103 103 103 / 0));
     width: 100%;
     height: 83%;
@@ -120,7 +118,6 @@
     width: 100%;
     height: 10%;
     top: 45%;
-    -background: rgb(0 0 0 / 0.81);
 }
 
 /* Tag limiter, 25% = 4 tags */
@@ -129,7 +126,6 @@
     float: left;
     width: 25%;
     height: 100%;
-    -background: rgb(102 102 102 / 0.5);
 }
 
 /* Tag itself */
