@@ -1,0 +1,60 @@
+.notificationWrapper {
+  position: relative;
+}
+
+.notificationWrapper .nav-btn {
+  position: relative;
+}
+
+.notificationBadge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #dc3545;
+  color: #fff;
+  font-size: 0.75em;
+  line-height: 18px;
+}
+
+.notificationPanel {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  z-index: 1000;
+  width: 300px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.notificationItem {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.notificationItem:last-child {
+  border-bottom: none;
+}
+
+.notificationDate {
+  margin-top: 2px;
+  font-size: 0.85em;
+  color: #777;
+}
+
+.notificationActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.notificationEmpty {
+  padding: 12px;
+  color: #777;
+}

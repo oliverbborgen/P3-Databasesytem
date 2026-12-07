@@ -6,7 +6,6 @@ import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import { getFacilities } from '@/api/Facility';
 
-
 const CASSIOPEIA_ADDRESS = "Selma Lagerløfs Vej 300, 9220 Aalborg";
 
 export default function LocationTime({createValues, handleCreateData }) {
@@ -15,9 +14,9 @@ export default function LocationTime({createValues, handleCreateData }) {
   const [facilityOpen, setFacilityOpen] = useState(false);
   const [facilities, setFacilities] = useState([]);
 
-  // load the facilities the first time the list is opened
+  // load the facilities when the list is opened, or when a facility is already chosen
   useEffect(() => {
-    if (!facilityOpen || facilities.length > 0) return;
+    if ((!facilityOpen && !createValues.FacilityID) || facilities.length > 0) return;
     getFacilities()
       .then(setFacilities)
       .catch((error) => console.error("Could not load facilities:", error));
@@ -31,6 +30,10 @@ export default function LocationTime({createValues, handleCreateData }) {
     }
   }, [atCassiopeia]);  
 
+    const selectedFacility = facilities.find(
+    (facility) => facility.facilityId === createValues.FacilityID
+  );
+  
   //Combines the date and time into a single Date object
 function updateDateTime(date, time) {
   if (!date || !time) return date;
@@ -109,6 +112,13 @@ function formatTime(date) {
                 >
                   + Add a facility
                 </Button>
+
+                {selectedFacility && !facilityOpen && (
+                  <div className="facilityChosen">
+                    <span className="facilityName">{selectedFacility.name}</span>
+                    <span className="facilityDescription">{selectedFacility.description}</span>
+                  </div>
+                )}              
 
                 {facilityOpen && (
                   <ul className="facilityList">
