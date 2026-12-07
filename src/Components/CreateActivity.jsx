@@ -9,7 +9,6 @@ import Publish from "@/Components/CreateActivityPages/Publish";
 import CloseButton from 'react-bootstrap/CloseButton';
 import "@/Components/CreateActivityPages/CreateActivity.css";
 import { uploadInfoPic } from "@/api/InfoPic";
-
 //import Image from 'react-bootstrap/Image';
 //import testImage from '@/assets/LucasTestFoto.png';
 
@@ -140,7 +139,9 @@ const handlePublish = async () => {
             location: createData.Location,
             coordinates: createData.Coordinates,
             facilityId: createData.FacilityID || null,
-            information: { informationId: savedInformation.informationId }
+            groupId: createData.GroupID || null,
+            information: { informationId: savedInformation.informationId },
+            invitedUserIds: invitedUsers.map((user) => user.userId),
         });
 
         if (pictureFile) {
@@ -192,6 +193,8 @@ switch (step) {
           toggleTag={toggleTag}
           invitedUsers={invitedUsers}
           toggleInvite={toggleInvite}
+          createValues={createData}
+          handleCreateData={handleCreateData}
         />
       );
     break;
