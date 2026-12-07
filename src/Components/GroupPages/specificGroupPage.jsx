@@ -1,4 +1,5 @@
 import "@/Components/Dasboard.css";
+import { OpenActivity } from "@/Components/SpecificActivity";
 import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +16,8 @@ export default function SpecificGroupPage({ groupId }) {
     const [group, setGroup] = useState(null);
     const [activity, setActivity] = useState([]);
     const [member, setMember] = useState(null)
+    const [selected, setSelected] = useState(null);
+    const [isOpen, setOpen] = useState(false);
     //find owner 
     const ownerRelation = Array.isArray(member)
     ? member.find((relation) => relation.role === "Owner")
@@ -25,6 +28,10 @@ export default function SpecificGroupPage({ groupId }) {
         const changePage = (groupId) => {
         navigate(`/Discovergroups`);
     }
+    const updateSelected = (activityId) => {
+        setSelected(activityId);
+        setOpen(true);
+    };
     useEffect(() => {
         const fetchMember = async () => {
             try {
@@ -71,6 +78,11 @@ export default function SpecificGroupPage({ groupId }) {
         };
         fetchGroup();
     }, [groupId]);
+
+    if (isOpen) {
+        return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
+    }
+
     // Hvis gruppen ikke findes, vis en fejlmeddelelse
             if (!group) {
                 return <div className="SpecificGroupBoardBackground">Group not found</div>;
