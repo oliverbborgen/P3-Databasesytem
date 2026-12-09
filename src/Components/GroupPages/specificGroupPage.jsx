@@ -1,6 +1,8 @@
 import "@/Components/Dasboard.css";
 import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
+import { updateMemberRelation, deleteMemberRelation } from "@/api/memberrelation";
 import { useEffect, useState } from "react";
+import { loadSession } from "@/api/user";
 import { useNavigate } from "react-router-dom";
 import placeholder from "@/assets/NoImageGroup.svg";
 import "@/Components/GroupPages/GroupPage.css";
@@ -13,16 +15,26 @@ import Back from "@/assets/back.svg";
 export default function SpecificGroupPage({ groupId }) {
     // Gemmmer den hentede gruppe i state
     const [group, setGroup] = useState(null);
+    const [followbutten, setFollowbutten] = useState(true)
     const [activity, setActivity] = useState([]);
     const [member, setMember] = useState(null)
     //find owner 
     const ownerRelation = Array.isArray(member)
     ? member.find((relation) => relation.role === "Owner")
     : null;
+
+    const followerRelations = Array.isArray(member)
+    ? member.filter((relation) => relation.role === "Follower")
+    : [];
+
+    const memberRelations = Array.isArray(member)
+    ? member.filter((relation) => relation.role === "Member" || relation.role === "Owner")
+    : [];
+
     // navigate to discover groups
     const [noActivity, setNoActivity] = useState(false);
     const navigate = useNavigate();
-        const changePage = (groupId) => {
+        const changePage = () => {
         navigate(`/Discovergroups`);
     }
     useEffect(() => {
@@ -59,6 +71,26 @@ export default function SpecificGroupPage({ groupId }) {
         fetchGroupActivity();
     }, [groupId]);
 
+
+
+    const handleFollow = async () => { 
+        const session = await loadSession();
+
+        //const followUpdate = await updateMemberRelation(groupId, session.email, {
+            //role: Follower
+        //})
+        setFollowbutten(false);
+    };
+    const handleUnFollow = async () => { 
+        const session = await loadSession();
+
+        //const followUpdate = await deleteMemberRelation(groupId, session.email, {
+            //role: ""
+        //})
+        setFollowbutten(true);
+    };
+
+
     //henter den grupppe der matcher groupId fra url'en
     useEffect(() => {
         const fetchGroup = async () => {
@@ -93,9 +125,16 @@ export default function SpecificGroupPage({ groupId }) {
                                     <img src={verified} alt="Verified" className="specific-group-verified-icon" />
                                 ) : null}
                                 </div>
-                                <p className="specific-group-text">Followers: Placeholder</p>
+                                <p className="specific-group-text">Followers: {followerRelations.length}</p>
                                 <p className="specific-group-text">Owner: {ownerRelation?.user?.name ?? "No owner found"}</p>
                             </div>
+                            <>
+                            {followbutten ? (
+                                <button onClick={handleFollow}>Follow</button>
+                            ) : (
+                                <button onClick={handleUnFollow}>Unfollow</button>
+                            )}
+                            </>
                         </div>
                         <div className="specificGroupBoardBackground">
                             <div className="specific-Group-Description-Background">
@@ -113,7 +152,7 @@ export default function SpecificGroupPage({ groupId }) {
                                     ))}
                                 </div>
                                 <div className="specificGroupParticipantsText">
-                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{member?.length ?? 0}  Followers •</h3> <h3 className="specificGroupParticipantsTextUnderLine">See all followers</h3>
+                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{memberRelations.length}  Members •</h3> <h3 className="specificGroupParticipantsTextUnderLine">See all members</h3>
                                 </div>
                             </div>
                             <p className="line">_______________________________________</p>
