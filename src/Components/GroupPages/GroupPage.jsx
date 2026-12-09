@@ -1,13 +1,14 @@
 import "@/Components/GroupPages/GroupPage.css";
 import PlaceHolder from "@/assets/NoImageGroup.svg";
 import { useEffect, useState } from "react";
-import { getAllGroups } from "@/Api/Group";
+import { getAllGroups , getGroupMembers } from "@/Api/Group";
 import verified from "@/assets/verified.svg";
 import { useNavigate } from "react-router-dom";
 
 export default function GroupDiscover() {
     // navigate med ID når man trykker på en gruppe
     const navigate = useNavigate();
+
     const changePage = (groupId) => {
         navigate(`/Specificgroups/${groupId}`);
     }
@@ -23,10 +24,52 @@ export default function GroupDiscover() {
                 console.error("Error fetching groups:", error);
             }
         };
-
         fetchGroups();
     }, []);
 
+const [memberCounts, setMemberCounts] = useState({});
+
+// henter relation mellem alle grupper og filtere mellem followers og medlemmer
+useEffect(() => {
+    if (!Array.isArray(groups) || groups.length === 0) {
+        return;
+    }
+
+    const fetchMemberCounts = async () => {
+        const counts = {};
+
+        await Promise.all(
+            groups.map(async (group) => {
+                try {
+                    const relations = await getGroupMembers(group.groupId);
+
+                    counts[group.groupId] = {
+                        members: relations.filter(
+                            (relation) => relation.role === "member" || "owner"
+                        ).length,
+                        followers: relations.filter(
+                            (relation) => relation.role === "follower"
+                        ).length,
+                    };
+                } catch (error) {
+                    console.error(
+                        `Kunne ikke hente medlemmer for gruppe ${group.groupId}:`,
+                        error
+                    );
+
+                    counts[group.groupId] = {
+                        members: 0,
+                        followers: 0,
+                    };
+                }
+            })
+        );
+
+        setMemberCounts(counts);
+    };
+
+    fetchMemberCounts();
+}, [groups]);
     return (
         <div className="GroupBoardBackground">
         <h1 className="group-title">Discover group</h1>
@@ -46,8 +89,8 @@ export default function GroupDiscover() {
                                         : ""}
                                 </span>
                             </p>
-                            <p className="group-text-small">Followers: Placeholder</p>
-                            <p className="group-text-small">Members: Placeholder</p>
+                            <p className="group-text-small">Followers: {memberCounts[group.groupId]?.followers ?? 0} </p>
+                            <p className="group-text-small">Members: {memberCounts[group.groupId]?.members ?? 0} </p>
                         </div>
                 </div>
             ))}
