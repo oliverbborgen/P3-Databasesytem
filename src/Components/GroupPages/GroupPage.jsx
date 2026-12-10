@@ -1,7 +1,9 @@
 import "@/Components/GroupPages/GroupPage.css";
 import PlaceHolder from "@/assets/NoImageGroup.svg";
+import badge from 'react-bootstrap/Badge';
 import { useEffect, useState } from "react";
 import { getAllGroups } from "@/Api/Group";
+import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import verified from "@/assets/verified.svg";
 import { useNavigate } from "react-router-dom";
 
@@ -26,6 +28,28 @@ export default function GroupDiscover() {
 
         fetchGroups();
     }, []);
+    //Henter alle ider fra array 
+    const groupIds = groups.map((group) => group.informationId);
+
+const [groupTags, setGroupTags] = useState([])
+    useEffect(() => {
+        if (groups.length === 0) return;
+        const fetchGroupTags = async () => {
+            const tagsByInformationId = {};
+            await Promise.all(
+                groups.map(async (group) => {
+                    const informationId = group.information.informationId;
+                    if (informationId == null) return;
+                    const tags = await getInformationTagsByInformationId(informationId);
+                    tagsByInformationId[informationId] = tags;
+                })
+            );
+            setGroupTags(tagsByInformationId);
+        };
+
+    fetchGroupTags();
+}, [groups]);
+
 
     return (
         <div className="GroupBoardBackground">
@@ -48,6 +72,19 @@ export default function GroupDiscover() {
                             </p>
                             <p className="group-text-small">Followers: Placeholder</p>
                             <p className="group-text-small">Members: Placeholder</p>
+                            <div>
+                                {groupTags[group.information.informationId]?.map((item) => {
+                                    const tag = item.tag ?? item;
+                                    return (
+                                        <span
+                                            key={tag.tagId}
+                                            className="badge text-bg-info me-1"
+                                        >
+                                            {tag.title}
+                                        </span>
+                                    );
+                                })}
+                            </div>
                         </div>
                 </div>
             ))}
