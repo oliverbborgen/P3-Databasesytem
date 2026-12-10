@@ -2,7 +2,7 @@ import "@/Components/GroupPages/GroupPage.css";
 import PlaceHolder from "@/assets/NoImageGroup.svg";
 import badge from 'react-bootstrap/Badge';
 import { useEffect, useState } from "react";
-import { getAllGroups } from "@/Api/Group";
+import { getAllGroups, getGroupMembers } from "@/Api/Group";
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import verified from "@/assets/verified.svg";
 import { useNavigate } from "react-router-dom";
@@ -77,7 +77,7 @@ useEffect(() => {
                     };
                 } catch (error) {
                     console.error(
-                        `Kunne ikke hente medlemmer for gruppe ${group.groupId}:`,
+                        `Could not get froup member from ${group.groupId}:`,
                         error
                     );
 
@@ -115,6 +115,19 @@ useEffect(() => {
                             </p>
                             <p className="group-text-small">Followers: {memberCounts[group.groupId]?.followers ?? 0} </p>
                             <p className="group-text-small">Members: {memberCounts[group.groupId]?.members ?? 0} </p>
+                            <div>
+                                {groupTags[group.information.informationId]?.map((item) => {
+                                    const tag = item.tag ?? item;
+                                    return (
+                                        <span
+                                            key={tag.tagId}
+                                            className="badge text-bg-info me-1"
+                                        >
+                                            {tag.title}
+                                        </span>
+                                    );
+                                })}
+                            </div>
                         </div>
                 </div>
             ))}
