@@ -127,7 +127,7 @@ export default function SpecificGroupPage({ groupId }) {
             try {
                 const result = await getInformationTagsByInformationId(informationId);
                 tagsByInformationId[informationId] = result;
-                if (!$.isArray(result) || !result.length) {
+                if (!Array.isArray(result)) {
                     setNoGroupTags(false);
                 } 
                 setGroupTags(tagsByInformationId);
