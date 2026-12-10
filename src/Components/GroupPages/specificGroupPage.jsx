@@ -1,7 +1,7 @@
 import "@/Components/Dasboard.css";
 import { OpenActivity } from "@/Components/SpecificActivity";
 import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
-import { updateMemberRelation, deleteMemberRelation } from "@/api/memberrelation";
+import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import { useEffect, useState } from "react";
 import { loadSession } from "@/api/user";
 import { useNavigate } from "react-router-dom";
@@ -115,6 +115,30 @@ export default function SpecificGroupPage({ groupId }) {
         return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
     }
 
+    const [groupTags, setGroupTags] = useState([])
+    const [noGroupTags, setNoGroupTags] = useState()
+    useEffect(() => {
+        const fetchGroups = async () => {
+            const informationId = group?.information?.informationId;
+            if (informationId == null) {
+                setNoGroupTags(false);
+                return;}
+            const tagsByInformationId = {};
+            try {
+                const result = await getInformationTagsByInformationId(informationId);
+                tagsByInformationId[informationId] = result;
+                if (!$.isArray(result) || !result.length) {
+                    setNoGroupTags(false);
+                } 
+                setGroupTags(tagsByInformationId);
+                setNoGroupTags(true);
+            } catch (error) {
+                console.error("Error fetching groups:", error);
+            }
+        };
+
+        fetchGroups();
+    }, [group?.information?.informationId]);
     // Hvis gruppen ikke findes, vis en fejlmeddelelse
             if (!group) {
                 return <div className="SpecificGroupBoardBackground">Group not found</div>;
@@ -168,6 +192,25 @@ export default function SpecificGroupPage({ groupId }) {
                                 </div>
                             </div>
                             <p className="line">_______________________________________</p>
+                            <div>
+                                {noGroupTags ? (
+                                    groupTags[group?.information?.informationId].map((item) => {
+                                    const tag = item.tag ?? item;
+                                    return (
+                                        <span
+                                            key={tag.tagId}
+                                            className="badge text-bg-info me-1"
+                                        >
+                                            {tag.title}
+                                        </span>
+                                    );
+                                })
+                            ) : (
+                        <div>
+                            <p className="specificGroupParticipantsTextNoUnderLine">No tag</p>
+                        </div>
+                                )}
+                            </div>
                         </div>
                     </div>
                     {noActivity ? (
