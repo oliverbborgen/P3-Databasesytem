@@ -24,3 +24,7 @@ export const updateGroup = (id) =>
 
 export const getAllGroups = () =>
     request("/groups", { method: "GET" });
+
+// Gets the groups a user is a member of
+export const getMyGroups = (userId) =>
+  request(`/groups/user/${userId}`, { method: "GET" });

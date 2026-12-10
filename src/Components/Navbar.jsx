@@ -15,6 +15,9 @@ import {
   BellFill,
   PersonFill,
 } from 'react-bootstrap-icons';
+import NotificationTray from "./NotificationTray";
+
+
 const navLinks = [
   { to: "/Dashboard", label: "Dashboard" },
   { to: "/Discoveractivities", label: "Discover activities" },
@@ -56,6 +59,22 @@ export default function Navbar() {
       window.alert(error instanceof Error ? error.message : "Logout failed");
     }
   }
+  const [trayOpen, setTrayOpen] = useState(false);
+  const [inviteCount, setInviteCount] = useState(0);
+  const trayRef = useRef(null);
+
+  // close the tray when clicking outside it
+  useEffect(() => {
+    if (!trayOpen) return;
+    const handleClickOutside = (e) => {
+      if (trayRef.current && !trayRef.current.contains(e.target)) {
+        setTrayOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [trayOpen]);
+
   const { pathname } = useLocation();
   const [expanded, setExpanded] = useState(false);
   const detailsRef = useRef(null);
@@ -135,9 +154,13 @@ useEffect(() => {
           <CreateActivity expanded={expanded} setExpanded={setExpanded} />
         </div>
         
-        <button className="nav-btn">
-          <BellFill size={16} />
-        </button>
+        <div className="notificationWrapper" ref={trayRef}>
+          <button className="nav-btn" onClick={() => setTrayOpen((current) => !current)}>
+            <BellFill size={16} />
+            {inviteCount > 0 && <span className="notificationBadge">{inviteCount}</span>}
+          </button>
+          <NotificationTray open={trayOpen} onCountChange={setInviteCount} />
+        </div>
 
         <div className="dropdown dropdown-right">
           <button className="nav-btn">

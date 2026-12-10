@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom";
 export default function GroupDiscover() {
     // navigate med ID når man trykker på en gruppe
     const navigate = useNavigate();
+
     const changePage = (groupId) => {
         navigate(`/Specificgroups/${groupId}`);
     }
@@ -25,7 +26,6 @@ export default function GroupDiscover() {
                 console.error("Error fetching groups:", error);
             }
         };
-
         fetchGroups();
     }, []);
     //Henter alle ider fra array 
@@ -51,6 +51,49 @@ const [groupTags, setGroupTags] = useState([])
 }, [groups]);
 
 
+const [memberCounts, setMemberCounts] = useState({});
+
+// henter relation mellem alle grupper og filtere mellem followers og medlemmer
+useEffect(() => {
+    if (!Array.isArray(groups) || groups.length === 0) {
+        return;
+    }
+
+    const fetchMemberCounts = async () => {
+        const counts = {};
+
+        await Promise.all(
+            groups.map(async (group) => {
+                try {
+                    const relations = await getGroupMembers(group.groupId);
+
+                    counts[group.groupId] = {
+                        members: relations.filter(
+                            (relation) => relation.role === "member" || "owner"
+                        ).length,
+                        followers: relations.filter(
+                            (relation) => relation.role === "follower"
+                        ).length,
+                    };
+                } catch (error) {
+                    console.error(
+                        `Kunne ikke hente medlemmer for gruppe ${group.groupId}:`,
+                        error
+                    );
+
+                    counts[group.groupId] = {
+                        members: 0,
+                        followers: 0,
+                    };
+                }
+            })
+        );
+
+        setMemberCounts(counts);
+    };
+
+    fetchMemberCounts();
+}, [groups]);
     return (
         <div className="GroupBoardBackground">
         <h1 className="group-title">Discover group</h1>
@@ -70,21 +113,8 @@ const [groupTags, setGroupTags] = useState([])
                                         : ""}
                                 </span>
                             </p>
-                            <p className="group-text-small">Followers: Placeholder</p>
-                            <p className="group-text-small">Members: Placeholder</p>
-                            <div>
-                                {groupTags[group.information.informationId]?.map((item) => {
-                                    const tag = item.tag ?? item;
-                                    return (
-                                        <span
-                                            key={tag.tagId}
-                                            className="badge text-bg-info me-1"
-                                        >
-                                            {tag.title}
-                                        </span>
-                                    );
-                                })}
-                            </div>
+                            <p className="group-text-small">Followers: {memberCounts[group.groupId]?.followers ?? 0} </p>
+                            <p className="group-text-small">Members: {memberCounts[group.groupId]?.members ?? 0} </p>
                         </div>
                 </div>
             ))}

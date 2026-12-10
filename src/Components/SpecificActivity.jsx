@@ -4,7 +4,9 @@ import {MapContainer, Marker, TileLayer} from "react-leaflet";
 import {getActivityById} from "@/Api/Activity"
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import {getFacilities} from "@/Api/Facility"
+import {getGroupById} from "@/Api/Group"
 import Back from "@/assets/back.svg";
+import { getAllParticipants } from "../Api/Participants";
 
 // Format the activity start date and time for the detail header.
 function formatActivityDateTime(value) {
@@ -39,14 +41,22 @@ export function OpenActivity ({ID, onBack}) {
     // Gemmmer den hentede activity i en state
     const [activity, setActivity] = useState([]);
     const [facility, setFacility] = useState(null);
+    const [organiserGroup, setOrganiserGroup] = useState(null);
     const [tags, setTags] = useState([]);
     const [tagsLoading, setTagsLoading] = useState(true);
     const [tagsError, setTagsError] = useState(false);
     const [member, setMember] = useState([]);
-    //find owner
     const ownerRelation = Array.isArray(member)
-    ? member.find((relation) => relation.role === "Organizer") ?? null
-    : null;
+        ? member.find((relation) => relation.role === "organiser")
+        : null;
+    const ownerName =
+        ownerRelation?.group?.information?.name
+        ?? ownerRelation?.group?.name
+        ?? organiserGroup?.information?.name
+        ?? organiserGroup?.name
+        ?? ownerRelation?.user?.name
+        ?? ownerRelation?.user?.username
+        ?? "No organiser found";
     // navigate to discover activities
     // The parent component handles returning to Discover.
 
@@ -76,20 +86,36 @@ export function OpenActivity ({ID, onBack}) {
         fetchMember();
     }, [groupId]);*/
 
-    // TODO: Import the activity-participants API helper here when the endpoint is available.
-    // It should return an array of relations so this effect can populate participants.
     useEffect(() => {
-        const fetchMember = async () => {
-            try {
-                const result = await getParticipantsByActivityId(ID);
-                setMember(result);
-            } catch (error) {
-                console.error("Error fetching activity participants:", error);
-            }
-        };
-
-        fetchMember();
+        getAllParticipants(ID)
+            .then(setMember)
+            .catch((error) =>
+                console.error("Error fetching activity participants:", error)
+            );
     }, [ID]);
+
+    useEffect(() => {
+        const groupId = activity?.groupId ?? activity?.group?.groupId;
+        if (groupId == null) {
+            setOrganiserGroup(null);
+            return;
+        }
+
+        let cancelled = false;
+        getGroupById(groupId)
+            .then((group) => {
+                if (!cancelled) {
+                    setOrganiserGroup(group);
+                }
+            })
+            .catch((error) => {
+                console.error("Error fetching activity organiser group:", error);
+            });
+
+        return () => {
+            cancelled = true;
+        };
+    }, [activity?.groupId, activity?.group?.groupId]);
 
     // Fetch the tags linked to this activity's information entry.
     useEffect(() => {
@@ -211,7 +237,7 @@ export function OpenActivity ({ID, onBack}) {
                                 : "Not available"}
                     </div>
                     <div className={'owner'}>
-                        Owner: {ownerRelation?.user?.name ?? "No owner found"}
+                        Organiser: {ownerName}
                     </div>
                     <div className={'profilImage'}></div>
                     <div className={'description'}>
@@ -221,7 +247,13 @@ export function OpenActivity ({ID, onBack}) {
                     </div>
                     <div className="activityParticipants">
                         <h3>Participants</h3>
-                        <p>{member?.length ?? 0} participants</p>
+                        <p>
+                            {Array.isArray(member)
+                                ? member.filter(
+                                    (relation) => relation.status?.toLowerCase() === "accepted"
+                                ).length
+                                : 0} participants
+                        </p>
                     </div>
                     <div className="activityTags">
                         <h3>Tags</h3>
