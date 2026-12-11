@@ -29,5 +29,8 @@ export async function request(path, options = {}) {
   }
 
   // DELETE returnerer ofte intet svar
-  return res.status === 204 ? null : res.json();
+  if (res.status === 204) return null;
+
+  const text = await res.text();
+  return text.trim() ? JSON.parse(text) : null;
 }

@@ -115,14 +115,13 @@ useEffect(() => {
                             </p>
                             <p className="group-text-small">Followers: {memberCounts[group.groupId]?.followers ?? 0} </p>
                             <p className="group-text-small">Members: {memberCounts[group.groupId]?.members ?? 0} </p>
-                            <div>
-                                {groupTags[group.information.informationId]?.map((item) => {
+                            <div className="overflow">
+                                {(groupTags[group.information.informationId] ?? [])
+                                .slice(0, 3)
+                                .map((item) => {
                                     const tag = item.tag ?? item;
                                     return (
-                                        <span
-                                            key={tag.tagId}
-                                            className="badge text-bg-info me-1"
-                                        >
+                                        <span key={tag.tagId}className="badge text-bg-info me-1">
                                             {tag.title}
                                         </span>
                                     );

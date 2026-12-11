@@ -2,8 +2,9 @@ import "@/Components/Dasboard.css";
 import { OpenActivity } from "@/Components/SpecificActivity";
 import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
+import {createMemberRelation, deleteMemberRelation} from "@/Api/MemberRelation.js"
 import { useEffect, useState } from "react";
-import { loadSession } from "@/api/user";
+import { getUsers, loadSession } from "@/api/user";
 import { useNavigate } from "react-router-dom";
 import placeholder from "@/assets/NoImageGroup.svg";
 import "@/Components/GroupPages/GroupPage.css";
@@ -21,7 +22,9 @@ export default function SpecificGroupPage({ groupId }) {
     const [member, setMember] = useState(null)
     const [selected, setSelected] = useState(null);
     const [isOpen, setOpen] = useState(false);
-    //find owner 
+    const [currentUserId, setCurrentUserId] = useState(null);
+    //find owner, followers and members
+    
     const ownerRelation = Array.isArray(member)
     ? member.find((relation) => relation.role === "Owner")
     : null;
@@ -31,7 +34,7 @@ export default function SpecificGroupPage({ groupId }) {
     : [];
 
     const memberRelations = Array.isArray(member)
-    ? member.filter((relation) => relation.role === "Member" || relation.role === "Owner")
+    ? member.filter((relation) => relation.role == "Member" || relation.role == "Owner")
     : [];
 
     // navigate to discover groups
@@ -44,17 +47,41 @@ export default function SpecificGroupPage({ groupId }) {
         setSelected(activityId);
         setOpen(true);
     };
-    useEffect(() => {
-        const fetchMember = async () => {
-            try {
-                const result = await getGroupMembers(groupId);
-                setMember(result);
-            } catch (error) {
-                console.error("Error fetching member:", error);
+useEffect(() => {
+    const fetchMember = async () => {
+        try {
+            const [relations, session, users] = await Promise.all([
+                getGroupMembers(groupId),
+                loadSession(),
+                getUsers(),
+            ]);
+
+            const currentUser = users.find(
+                (user) =>
+                    user.email?.toLowerCase() === session.email?.toLowerCase()
+            );
+
+            if (!currentUser?.userId) {
+                throw new Error("Kunne ikke finde den aktuelle brugers ID.");
             }
-        };
-        fetchMember();
-    }, [groupId]);
+
+            setCurrentUserId(currentUser.userId);
+            setMember(relations);
+
+            const isFollowing = relations.some(
+                (relation) =>
+                    relation.role === "Follower" &&
+                    String(relation.user?.userId) === String(currentUser.userId)
+            );
+
+            setFollowbutten(!isFollowing);
+        } catch (error) {
+            console.error("Kunne ikke hente gruppens medlemmer:", error);
+        }
+    };
+
+    fetchMember();
+}, [groupId]);
     
     // Henter group activity
     useEffect(() => {
@@ -82,18 +109,27 @@ export default function SpecificGroupPage({ groupId }) {
 
     const handleFollow = async () => { 
         const session = await loadSession();
+        const sessionId = session.Id
 
-        //const followUpdate = await updateMemberRelation(groupId, session.email, {
-            //role: Follower
-        //})
+        const followUpdate = await createMemberRelation({
+            user: { userId: sessionId },
+            group: { groupId: groupId },
+            role: "Follower",
+        })
+        const updatedMembers = await getGroupMembers(groupId);
+        setMember(updatedMembers);
         setFollowbutten(false);
     };
     const handleUnFollow = async () => { 
         const session = await loadSession();
+        const sessionId = session.Id
 
-        //const followUpdate = await deleteMemberRelation(groupId, session.email, {
-            //role: ""
-        //})
+        const unFollowUpdate = await deleteMemberRelation(
+            sessionId,
+            groupId,
+        )
+        const updatedMembers = await getGroupMembers(groupId);
+        setMember(updatedMembers);
         setFollowbutten(true);
     };
 
@@ -114,7 +150,7 @@ export default function SpecificGroupPage({ groupId }) {
     if (isOpen) {
         return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
     }
-
+// get tags
     const [groupTags, setGroupTags] = useState([])
     const [noGroupTags, setNoGroupTags] = useState()
     useEffect(() => {
@@ -181,7 +217,7 @@ export default function SpecificGroupPage({ groupId }) {
                             <p className="line">_______________________________________</p>
                             <div>
                                 <div className="specificGroupParticipantContainer">
-                                    {Array.isArray(member) && member.map((relation) => (
+                                    {Array.isArray(memberRelations) && memberRelations.map((relation) => (
                                         <p key={relation.user.userId}>
                                             <img src={placeholder} alt="participant" className="specificGroupParticipantImg" />
                                         </p>
