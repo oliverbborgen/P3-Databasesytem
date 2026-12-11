@@ -59,16 +59,21 @@ letter-spacing: 0%;
 }
 
 .group-test-big{
-font-size: 36px;
-font-family: Barlow;
-color: #000000;
-font-weight: 300;
-letter-spacing: 0%;
+    font-size: 36px;
+    font-family: Barlow;
+    color: #000000;
+    font-weight: 300;
+    letter-spacing: 0%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .group-card-text {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    flex: 1;
 }
 
 .group-card-text p {
@@ -99,6 +104,14 @@ letter-spacing: 0%;
 .group-card-verified:hover {
     background: #bdecfc;
     cursor: pointer;
+}
+
+.tags{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
 }
 /*
 Fra denne linje er det specifikke grupper
@@ -327,3 +340,4 @@ ____________________________________________________
     margin-left: 10px;
     filter: invert(100%) sepia(0%) saturate(7492%) hue-rotate(263deg) brightness(101%) contrast(100%);
 }
+

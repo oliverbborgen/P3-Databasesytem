@@ -1,7 +1,10 @@
 import "@/Components/Dasboard.css";
 import { OpenActivity } from "@/Components/SpecificActivity";
 import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
+import {getInformationTagsByInformationId} from "@/Api/InformationTag"
+import {createMemberRelation, deleteMemberRelation} from "@/Api/MemberRelation.js"
 import { useEffect, useState } from "react";
+import { getUsers, loadSession } from "@/api/user";
 import { useNavigate } from "react-router-dom";
 import placeholder from "@/assets/NoImageGroup.svg";
 import "@/Components/GroupPages/GroupPage.css";
@@ -14,35 +17,71 @@ import Back from "@/assets/back.svg";
 export default function SpecificGroupPage({ groupId }) {
     // Gemmmer den hentede gruppe i state
     const [group, setGroup] = useState(null);
+    const [followbutten, setFollowbutten] = useState(true)
     const [activity, setActivity] = useState([]);
     const [member, setMember] = useState(null)
     const [selected, setSelected] = useState(null);
     const [isOpen, setOpen] = useState(false);
-    //find owner 
+    const [currentUserId, setCurrentUserId] = useState(null);
+    //find owner, followers and members
+    
     const ownerRelation = Array.isArray(member)
     ? member.find((relation) => relation.role === "Owner")
     : null;
+
+    const followerRelations = Array.isArray(member)
+    ? member.filter((relation) => relation.role === "Follower")
+    : [];
+
+    const memberRelations = Array.isArray(member)
+    ? member.filter((relation) => relation.role == "Member" || relation.role == "Owner")
+    : [];
+
     // navigate to discover groups
     const [noActivity, setNoActivity] = useState(false);
     const navigate = useNavigate();
-        const changePage = (groupId) => {
+        const changePage = () => {
         navigate(`/Discovergroups`);
     }
     const updateSelected = (activityId) => {
         setSelected(activityId);
         setOpen(true);
     };
-    useEffect(() => {
-        const fetchMember = async () => {
-            try {
-                const result = await getGroupMembers(groupId);
-                setMember(result);
-            } catch (error) {
-                console.error("Error fetching member:", error);
+useEffect(() => {
+    const fetchMember = async () => {
+        try {
+            const [relations, session, users] = await Promise.all([
+                getGroupMembers(groupId),
+                loadSession(),
+                getUsers(),
+            ]);
+
+            const currentUser = users.find(
+                (user) =>
+                    user.email?.toLowerCase() === session.email?.toLowerCase()
+            );
+
+            if (!currentUser?.userId) {
+                throw new Error("Kunne ikke finde den aktuelle brugers ID.");
             }
-        };
-        fetchMember();
-    }, [groupId]);
+
+            setCurrentUserId(currentUser.userId);
+            setMember(relations);
+
+            const isFollowing = relations.some(
+                (relation) =>
+                    relation.role === "Follower" &&
+                    String(relation.user?.userId) === String(currentUser.userId)
+            );
+
+            setFollowbutten(!isFollowing);
+        } catch (error) {
+            console.error("Kunne ikke hente gruppens medlemmer:", error);
+        }
+    };
+
+    fetchMember();
+}, [groupId]);
     
     // Henter group activity
     useEffect(() => {
@@ -66,6 +105,35 @@ export default function SpecificGroupPage({ groupId }) {
         fetchGroupActivity();
     }, [groupId]);
 
+
+
+    const handleFollow = async () => { 
+        const session = await loadSession();
+        const sessionId = session.Id
+
+        const followUpdate = await createMemberRelation({
+            user: { userId: sessionId },
+            group: { groupId: groupId },
+            role: "Follower",
+        })
+        const updatedMembers = await getGroupMembers(groupId);
+        setMember(updatedMembers);
+        setFollowbutten(false);
+    };
+    const handleUnFollow = async () => { 
+        const session = await loadSession();
+        const sessionId = session.Id
+
+        const unFollowUpdate = await deleteMemberRelation(
+            sessionId,
+            groupId,
+        )
+        const updatedMembers = await getGroupMembers(groupId);
+        setMember(updatedMembers);
+        setFollowbutten(true);
+    };
+
+
     //henter den grupppe der matcher groupId fra url'en
     useEffect(() => {
         const fetchGroup = async () => {
@@ -82,7 +150,31 @@ export default function SpecificGroupPage({ groupId }) {
     if (isOpen) {
         return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
     }
+// get tags
+    const [groupTags, setGroupTags] = useState([])
+    const [noGroupTags, setNoGroupTags] = useState()
+    useEffect(() => {
+        const fetchGroups = async () => {
+            const informationId = group?.information?.informationId;
+            if (informationId == null) {
+                setNoGroupTags(false);
+                return;}
+            const tagsByInformationId = {};
+            try {
+                const result = await getInformationTagsByInformationId(informationId);
+                tagsByInformationId[informationId] = result;
+                if (!Array.isArray(result)) {
+                    setNoGroupTags(false);
+                } 
+                setGroupTags(tagsByInformationId);
+                setNoGroupTags(true);
+            } catch (error) {
+                console.error("Error fetching groups:", error);
+            }
+        };
 
+        fetchGroups();
+    }, [group?.information?.informationId]);
     // Hvis gruppen ikke findes, vis en fejlmeddelelse
             if (!group) {
                 return <div className="SpecificGroupBoardBackground">Group not found</div>;
@@ -105,9 +197,16 @@ export default function SpecificGroupPage({ groupId }) {
                                     <img src={verified} alt="Verified" className="specific-group-verified-icon" />
                                 ) : null}
                                 </div>
-                                <p className="specific-group-text">Followers: Placeholder</p>
+                                <p className="specific-group-text">Followers: {followerRelations.length}</p>
                                 <p className="specific-group-text">Owner: {ownerRelation?.user?.name ?? "No owner found"}</p>
                             </div>
+                            <>
+                            {followbutten ? (
+                                <button onClick={handleFollow}>Follow</button>
+                            ) : (
+                                <button onClick={handleUnFollow}>Unfollow</button>
+                            )}
+                            </>
                         </div>
                         <div className="specificGroupBoardBackground">
                             <div className="specific-Group-Description-Background">
@@ -118,17 +217,36 @@ export default function SpecificGroupPage({ groupId }) {
                             <p className="line">_______________________________________</p>
                             <div>
                                 <div className="specificGroupParticipantContainer">
-                                    {Array.isArray(member) && member.map((relation) => (
+                                    {Array.isArray(memberRelations) && memberRelations.map((relation) => (
                                         <p key={relation.user.userId}>
                                             <img src={placeholder} alt="participant" className="specificGroupParticipantImg" />
                                         </p>
                                     ))}
                                 </div>
                                 <div className="specificGroupParticipantsText">
-                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{member?.length ?? 0}  Followers •</h3> <h3 className="specificGroupParticipantsTextUnderLine">See all followers</h3>
+                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{memberRelations.length}  Members •</h3> <h3 className="specificGroupParticipantsTextUnderLine">See all members</h3>
                                 </div>
                             </div>
                             <p className="line">_______________________________________</p>
+                            <div>
+                                {noGroupTags ? (
+                                    groupTags[group?.information?.informationId].map((item) => {
+                                    const tag = item.tag ?? item;
+                                    return (
+                                        <span
+                                            key={tag.tagId}
+                                            className="badge text-bg-info me-1"
+                                        >
+                                            {tag.title}
+                                        </span>
+                                    );
+                                })
+                            ) : (
+                        <div>
+                            <p className="specificGroupParticipantsTextNoUnderLine">No tag</p>
+                        </div>
+                                )}
+                            </div>
                         </div>
                     </div>
                     {noActivity ? (

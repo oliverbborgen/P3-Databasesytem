@@ -8,6 +8,10 @@ import "@/Components/Dasboard.css"
 import "@/Components/DiscoverCSS.css"
 import "@/App.css"
 import {getAllActivities} from "@/Api/Activity.js";
+import { ListingMain } from "@/Components/ActivitySideList.jsx"
+import {getInformationTagsByInformationId} from "@/Api/InformationTag.js";
+import {getAllParticipants} from "@/Api/Participants.js";
+import {getGroupById} from "@/Api/Group.js";
 
 // Splits the first part of the string
 function splitStringDate(string){
@@ -72,6 +76,15 @@ export default function Dashboard() {
   const [selected, setSelected] = useState(null)
   const [isOpen, setOpen] = useState(false)
 
+  //  Contains the array of activities tags
+  const [activityTags, setActivityTags] = useState([])
+
+  //  Contains the array of activities
+  const [groups, setGroups] = useState([])
+
+  //  Contains the array of activities tags
+  const [users, setUsers] = useState([])
+
   function updateSelected(activityId) {
     setSelected(activityId)
     setOpen(true)
@@ -81,15 +94,81 @@ export default function Dashboard() {
   useEffect(() => {
     (async function () {
       const data = await getAllActivities();
-      const temp = [];
-      for(let i = 0; i < 6; i++){
-        if (await data[i] != null){
-          temp.push(await data[i])
+      const limited = []
+      const tempTag = []
+      const tempUser = []
+      const tempGroup = []
+
+      for (let i = 0; i < data.length; i++){
+        tempTag.push(await getInformationTagsByInformationId(data[i].information.informationId))
+      }
+
+      for (let i = 0; i < data.length; i++){
+        const comp = await getAllParticipants(data[i].activityId)
+        if(comp != null){
+          tempUser.push(comp)
         }
       }
-      setActivityPosts(await temp);
+
+      for (let i = 0; i < data.length; i++){
+        if(data[i].information.groupId != null){
+          tempGroup.push(await getGroupById(data[i].information.groupId))
+        }
+      }
+      for(let i = 0; i < 6; i++){
+        if (await data[i] != null){
+          limited.push(await data[i])
+        }
+      }
+
+      setActivityPosts(limited);
+      setActivityTags(tempTag)
+      setGroups(tempGroup)
+      setUsers(tempUser)
     }())
   }, []);
+
+  function CreateTagsList(index){
+    const currentTags = activityTags[index]
+    return(
+        <>
+          {currentTags.map(t => (
+              <div className={'tagsCard'} key={t.tag.tagId}>
+                <div className={'tags'}>
+                  {t.tag.title}
+                </div>
+              </div>
+          ))}
+        </>
+    )
+  }
+
+  function getGroupByID(groupID){
+    for (let i = 0; i < groups.length; i++){
+      if(groups[i].groupId === groupID){
+        return(groups[i].information.name)
+      }
+    }
+  }
+
+  function getUserByActivityID(actID){
+    for (let i = 0; i < users.length; i++){
+      for (let h = 0; h < users[i].length; h++){
+        if(users[i][h].role === "organiser"  && users[i][h].activity.activityId === actID){
+          return(
+              <>
+                <div className={'creatorName'}>
+                  {users[i][h].user.name}
+                </div>
+                <div className={'creatorEmail'}>
+                  {users[i][h].user.email}
+                </div>
+              </>
+          )
+        }
+      }
+    }
+  }
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -151,17 +230,12 @@ export default function Dashboard() {
                         {p.groupId != null ?
                             <>
                               <div className={'creatorName'}>
-                                Group Name
+                                {getGroupByID(p.groupId)}
                               </div>
                             </>
                             :
                             <>
-                              <div className={'creatorName'}>
-                                Jacob
-                              </div>
-                              <div className={'creatorEmail'}>
-                                123@student.aau.dk
-                              </div>
+                              {getUserByActivityID(p.activityId)}
                             </>
                         }
                         <div className={'creatorImage'}></div>
@@ -172,11 +246,7 @@ export default function Dashboard() {
                       </div>
                     </div>
                     <div className={'tagsContainer'}>
-                      <div className={'tagsCard'}>
-                        <div className={'tags'}>
-                          Sport Party
-                        </div>
-                      </div>
+                        {CreateTagsList(activityPosts.indexOf(p))}
                     </div>
                   </span>
                   <span className={'hover-button--off'}></span>
@@ -210,6 +280,13 @@ export default function Dashboard() {
               <button onClick={() => navigate('/Myactivities')}>
                 See all activities
               </button>
+              <div className={'activityListContainer'} >
+                <ListingMain version = {2}/>
+              </div>
+              <div className={'activityListContainer'} style={{left: '80.7%'}}>
+                <ListingMain version = {3}/>
+              </div>
+
             </div>
             <div className="DashboardUpcomingGroupsActivities">
               <button onClick={() => navigate('/Activitiesfollowedgroups')}>
@@ -229,9 +306,3 @@ export default function Dashboard() {
     </div>
   );
 }
-
-
-/* <div className="menu-icon-placement" data-no-close="true">
-    <button onClick={() => setOpenSidebar(!openSidebar)}><img src={BurgerMenuWhite} className="menu-image-size" /></button> 
-</div> 
-*/
