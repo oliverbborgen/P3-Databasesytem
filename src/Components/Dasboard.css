@@ -24,6 +24,8 @@
     align-items: center;
     justify-content: top;
     background: #B38259;
+    position: relative; /* Note that using "Absolute" position breaks the layout for reasons I cannot explain - Nana */
+    z-index: 750;
 }
 
 .PosterBoardBackground .containerLimit {
@@ -118,6 +120,7 @@
     top: 1vw;
     width: 60%;
     height: 95%;
+    background: rgb(101 101 101 / 0.5);
 }
 
 

@@ -1,3 +1,9 @@
 * {
     font-family: Barlow, Arial;
 }
+.button {
+    border-radius: 20px;
+    background: var(--Dark-paper, #EEDDB4);
+/* ButtonDropShadow */
+    box-shadow: 0 4px 4px 0 rgba(55, 28, 5, 0.25);
+}

@@ -1,21 +1,28 @@
 .header {
-    background-color: #E5E5E5;
+    background: var(--Navbar-fill, linear-gradient(0deg, rgba(110, 82, 201, 0.00) 0%, rgba(32, 17, 80, 0.70) 100%));
+    background-blend-mode: multiply;
     position: fixed;
     top: 0;
     left: 0;
-    width: 100%;
-    padding: 6px 10px;
     display: flex;
-    align-items: center;
-    height: 50px;
-    z-index: 9999;
+    width: 100%;
+    height: 225px;
+    padding: 10px;
+    align-items: flex-start;
+    gap: 10px;
+    flex-shrink: 0;
+    z-index: 10000;
 }
 
 .left-header {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+    position:relative;
+    display:contents;
+    align-items: flex-start;
+    flex-shrink: 0;
+    gap: 10px;
     flex: 1;
+    width: fit-content;
+    gap: 10px
 }
 
 .logo-btn {
@@ -24,27 +31,35 @@
 }
 
 .logo-image {
-  width: 18px;
-  height: 18px;
+    width: 18px;
+    height: 18px;
+}
+
+#navbarIcon {
+    fill: #954F96;
 }
 
 .nav-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
     padding: 0;
     margin: 0;
-    color: black;
-    background-color: white;
-    border: 1.5px solid #222;
-    border-radius: 8px;
+    border-radius: 0px;
     cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    width: 50px;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 15px;
+    background: var(--Paper, #FFE);
+/* ButtonDropShadow */
+    box-shadow: 0 4px 4px 0 rgba(55, 28, 5, 0.25);
 }
 
-.nav-btn:hover {
-    background-color: #f0f0f0;
+.nav-btn:hover #navbarIcon {
+    fill: #510d53;
+    /* transform: scale(1.15); -- Makes icons bigger, but viewbox value doesn't change – too low prio to fix right now - Nana*/
 }
 
 .dropdown {
@@ -52,24 +67,37 @@
     display: inline-block;
 }
 
+#seperator {
+    width: 100%;
+    height: 2px;
+    fill: var(--DarkPaper, #EEDDB4);
+}
+
 .dropdown-item {
     display: block;
     padding: 10px 15px;
-    color: black;
+    background: rgb(123, 17, 17);
     text-decoration: none;
 }
 
 .dropdown-content {
-    display: none;
+    display: none; /* Set to 'block' while in development, set to 'none' once finished - Nana */
     position: absolute;
-    top: 100%;
+    top: calc(100% + 5px);
     left: 0;
-    z-index: 10;
+    z-index: 10000;
     min-width: 160px;
-    background-color: #E5E5E5;
     border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    width: 265px;
+    padding: 10px 10px;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    border-radius: 10px;
+    background: var(--Paper, #FFE);
+    /* ButtonDropShadow */
+    box-shadow: 0 4px 4px 0 rgba(55, 28, 5, 0.25);
 }
 
 .dropdown-right .dropdown-content {
@@ -78,35 +106,51 @@
 }
 
 .dropdown:hover .dropdown-content {
-    display: block;
+    display:block;
+}
+
+.dropdown:hover::after { /* source for how pseudo-elements work: https://www.w3schools.com/css/css_pseudo_elements.asp - Nana */
+    content: ""; 
+    /* content: ""; Makes an invisible "bridge" between the icon and 
+    the drop down menu, so it doesn't dissappear when the mouse tries to cross - Nana */
+    /* The rest of the code positions the bridge and ensures its big enough - Nana */
+    position: absolute;
+    left: 0;
+    top: 100%;
+    height: 5px;
+    width: 100%;
 }
 
 .dropdown-item:hover {
-    background-color: #f0f0f0;
+    color: #238edb;
 }
 
 .search-container {
     position: relative;
+    display: flex;
     flex: 0 1 400px;
-    max-width: 400px;
+    height: 50px;
+    gap: 10px;
+    padding-left: 10px;
+    border-radius: 14px;
+    border-radius: 51px;
+    background: var(--Paper, #FFE);
+    min-width: 761px;
+    /* ButtonDropShadow */
+    box-shadow: 0 4px 4px 0 rgba(55, 28, 5, 0.25);
+    align-items: center;
 }
 
 .search-bar {
+    display: flex;
+    height: 100%;
     width: 100%;
-    height: 28px;
-    padding: 0 12px 0 32px;
     border: none;
-    border-radius: 14px;
-    background-color: #bdbdbd;
     outline: none;
+    background: transparent;
 }
 
-.search-icon {
-    position: absolute;
-    left: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: #333;
+.SearchIcon {
     pointer-events: none;
 }
 
@@ -115,5 +159,5 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 10px;
 }
