@@ -1,5 +1,5 @@
 import Navbar from "@/Components/Navbar";
-import Map from "@/Components/MapComp/MapComp.jsx";
+import Map from "@/Components/MapComp.jsx";
 
 
 export default function ActivityMap() {

@@ -10,4 +10,4 @@ export const declineInvitation = (activityId) =>
   request(`/participants/${activityId}/decline`, { method: "DELETE" });
 
 export const getAllParticipants = (activityId) =>
-  request(`/participants/activity/${activityId}`, { method: "GET" });
+    request(`/participants/activity/${activityId}`, { method: "GET" });

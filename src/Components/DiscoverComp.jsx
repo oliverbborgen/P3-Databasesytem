@@ -4,6 +4,9 @@ import "./Dasboard.css"
 import {OpenActivity} from "@/Components/SpecificActivity.jsx";
 import { getAllActivities, filterActivities } from "@/api/Activity";
 import { ActivityFilterPopup } from "@/Components/ActivityFilter/ActivityFilterPopup.jsx";
+import { getInformationTagsByInformationId } from "@/api/InformationTag.js";
+import { getGroupById } from "@/api/Group.js"
+import { getAllParticipants } from "@/api/Participants.js"
 
 export function randomNumber(min, max){
     return(Math.floor(Math.random()
@@ -108,10 +111,20 @@ function getDateRange(selectedDate) {
     };
 }
 
+
 export function Discover() {
 
     //  Contains the array of activities
     const [activityPosts, setActivityPosts] = useState([])
+
+    //  Contains the array of activities tags
+    const [activityTags, setActivityTags] = useState([])
+
+    //  Contains the array of activities
+    const [groups, setGroups] = useState([])
+
+    //  Contains the array of activities tags
+    const [users, setUsers] = useState([])
 
     // Contains the selected
     const [selected, setSelected] = useState(null)
@@ -126,8 +139,6 @@ export function Discover() {
         bookmarked: false,
         going: false
     });
-
-
 
 
         // Handles the filters selected in ActivityFilterPopup
@@ -169,10 +180,31 @@ export function Discover() {
         }
     }
 
-    // Fetches all activities from the server
+
+            // Fetches all activities from the server
     useEffect(() => {
         (async function () {
             const data = await getAllActivities();
+            const tempTag = []
+            const tempUser = []
+            const tempGroup = []
+
+            for (let i = 0; i < data.length; i++){
+                tempTag.push(await getInformationTagsByInformationId(data[i].information.informationId))
+            }
+
+            for (let i = 0; i < data.length; i++){
+                const comp = await getAllParticipants(data[i].activityId)
+                if(comp != null){
+                    tempUser.push(comp)
+                }
+            }
+
+            for (let i = 0; i < data.length; i++){
+                if(data[i].information.groupId != null){
+                    tempGroup.push(await getGroupById(data[i].information.groupId))
+                }
+            }
 
             // saves the activities with random positions and rotations to the state
         const postsWithPositions = data.map(p => ({
@@ -181,12 +213,57 @@ export function Discover() {
             rotation: randomNumber(-5, 5),
             top: randomNumber(8, 12)
         }));
-
             setActivityPosts(postsWithPositions);
             setHeight((31 * Math.ceil(data.length / 4)))
+            setActivityTags(tempTag)
+            setGroups(tempGroup)
+            setUsers(tempUser)
 
         }())
     }, []);
+
+
+    function CreateTagsList(index){
+        const currentTags = activityTags[index]
+        return(
+            <>
+                {currentTags.map(t => (
+                    <div className={'tagsCard'} key={t.tag.tagId}>
+                        <div className={'tags'}>
+                            {t.tag.title}
+                        </div>
+                    </div>
+                ))}
+            </>
+        )
+    }
+
+    function getGroupByID(groupID){
+        for (let i = 0; i < groups.length; i++){
+            if(groups[i].groupId === groupID){
+                return(groups[i].information.name)
+            }
+        }
+    }
+
+    function getUserByActivityID(actID){
+        for (let i = 0; i < users.length; i++){
+            for (let h = 0; h < users[i].length; h++){
+                if(users[i][h].role === "organiser"  && users[i][h].activity.activityId === actID){
+                    return(
+                        <>
+                            <div className={'creatorName'}>
+                                {users[i][h].user.name}
+                            </div>
+                            <div className={'creatorEmail'}>
+                                {users[i][h].user.email}
+                            </div>
+                        </>
+                    )
+                }
+            }
+        }
+    }
 
     // Updates selected activity with the activity's ID as input and opens the specific activity
     function updateSelected(post){
@@ -216,7 +293,6 @@ export function Discover() {
                                     <div>
                                         <div className={'headerPanel'}>
                                             <div className={'headerTitle'}>
-
                                                 {p.information.name}
                                             </div>
                                             <div className={'headerDate'} style={{left: '-30%'}}>
@@ -231,37 +307,26 @@ export function Discover() {
                                 <span className={'hover-button--on'}>
                                     <div className={'infoOverlay'} ></div>
                                     <div className={'creatorBackground'}>
-                                        {p.groupId != null ?
+                                        {(p.groupId != null) ?
                                             <>
                                                 <div className={'creatorName'}>
-                                                    Group Name
+                                                    {getGroupByID(p.groupId)}
                                                 </div>
                                             </>
                                             :
                                             <>
-                                                <div className={'creatorName'}>
-                                                    Jacob
-                                                </div>
-                                                <div className={'creatorEmail'}>
-                                                    123@student.aau.dk
-                                                </div>
+                                                {getUserByActivityID(p.activityId)}
                                             </>
-
                                         }
-
                                         <div className={'creatorImage'}></div>
                                     </div>
                                     <div className={'addressBackground'}>
                                         <div className={'addressText'}>
-                                            {p.location}
+                                            {p.location ?? 'No address'}
                                         </div>
                                     </div>
                                     <div className={'tagsContainer'}>
-                                        <div className={'tagsCard'}>
-                                            <div className={'tags'}>
-                                                Sport Party
-                                            </div>
-                                        </div>
+                                        {CreateTagsList(activityPosts.indexOf(p))}
                                     </div>
                                 </span>
                                 <span className={'hover-button--off'}></span>
