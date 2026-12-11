@@ -8,12 +8,10 @@ html, body {
     color: #000000;
 }
 
-/*body {
-    background: #ffffff url('./assets/backgroundcass.svg') center center / cover no-repeat;
-}*/
-
 body {
-    background: #31A9C1 center center / cover no-repeat;
+    background: 
+    url('assets/CassKlynge3Background.jpg') 
+    center center / cover;
 }
 
 #root {
