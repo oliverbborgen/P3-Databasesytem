@@ -100,6 +100,14 @@ letter-spacing: 0%;
     background: #bdecfc;
     cursor: pointer;
 }
+
+.tags{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
 /*
 Fra denne linje er det specifikke grupper
 ____________________________________________________
@@ -327,3 +335,4 @@ ____________________________________________________
     margin-left: 10px;
     filter: invert(100%) sepia(0%) saturate(7492%) hue-rotate(263deg) brightness(101%) contrast(100%);
 }
+
