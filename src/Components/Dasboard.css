@@ -118,6 +118,14 @@
     top: 1vw;
     width: 60%;
     height: 95%;
-    //background: rgb(101 101 101 / 0.5);
+}
+
+
+.activityListContainer{
+    position: absolute;
+    top: -1vw;
+    left: 60.8%;
+    height: 60vw;
+    width: 40%;
 }
 

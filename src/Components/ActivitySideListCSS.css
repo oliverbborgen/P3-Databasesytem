@@ -1,10 +1,8 @@
 .containerPos{
     position: absolute;
     overflow: auto;
-    width: 25vw;
+    width: 19vw;
     height: 80%;
-    left:   70%;
-    top: 1vw;
     background: #fff2da;
     z-index: 1080;
     border-radius: 10px;
@@ -16,7 +14,7 @@
     height: 10vw;
     left: 5%;
     top: 2%;
-    //background: #31A9C1;
+//background: #31A9C1;
 }
 
 .postStyle{
@@ -43,4 +41,8 @@
     top: 40%;
     left: 40%;
     text-align: center;
+}
+
+.image{
+
 }
