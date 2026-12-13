@@ -37,6 +37,15 @@ export default function SpecificGroupPage({ groupId }) {
     ? member.filter((relation) => relation.role == "Member" || relation.role == "Owner")
     : [];
 
+    //find the role of the current user
+    const currentUserRelation = Array.isArray(member)
+    ? member.find(
+        (relation) =>
+            String(relation.user?.userId) === String(currentUserId)
+    )
+    : null;
+
+const currentUserRole = currentUserRelation?.role;
     // navigate to discover groups
     const [noActivity, setNoActivity] = useState(false);
     const navigate = useNavigate();
@@ -150,6 +159,56 @@ useEffect(() => {
     if (isOpen) {
         return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
     }
+
+   const [inviteOpen, setInviteOpen] = useState(false);
+const [search, setSearch] = useState("");
+const [users, setUsers] = useState([]);
+
+useEffect(() => {
+    if (!inviteOpen || users.length > 0) return;
+
+    getUsers()
+        .then(setUsers)
+        .catch((error) => console.error("Kunne ikke hente brugere:", error));
+}, [inviteOpen, users.length]);
+
+const term = search.trim().toLowerCase();
+
+const matches = term === ""
+    ? []
+    : users.filter((user) =>
+        user.username?.toLowerCase().includes(term)
+    );
+
+
+    const availableUsers = matches.filter((user) =>
+    String(user.userId) !== String(currentUserId) &&
+    !member?.some(
+        (relation) =>
+            String(relation.user?.userId) === String(user.userId)
+    )
+);
+
+const handleInviteGroup = () => {
+    setInviteOpen((open) => !open);
+};
+
+
+const handleInviteUser = async (user) => {
+    try {
+        await createMemberRelation({
+            user: { userId: user.userId },
+            group: { groupId },
+            role: "Member",
+        });
+
+        const updatedMembers = await getGroupMembers(groupId);
+        setMember(updatedMembers);
+        setSearch("");
+    } catch (error) {
+        console.error("Kunne ikke invitere brugeren:", error);
+    }
+};
 // get tags
     const [groupTags, setGroupTags] = useState([])
     const [noGroupTags, setNoGroupTags] = useState()
@@ -200,13 +259,63 @@ useEffect(() => {
                                 <p className="specific-group-text">Followers: {followerRelations.length}</p>
                                 <p className="specific-group-text">Owner: {ownerRelation?.user?.name ?? "No owner found"}</p>
                             </div>
-                            <>
+                            <div>
                             {followbutten ? (
+                                <div>
+                                {!currentUserRelation  && (
                                 <button onClick={handleFollow}>Follow</button>
+                                )}
+                                </div>
                             ) : (
+                                <div>
+                                {currentUserRole === "Follower" && (
                                 <button onClick={handleUnFollow}>Unfollow</button>
+                                )}
+                                </div>
                             )}
-                            </>
+                            <div>
+                                {currentUserRole === "Owner" && (
+                                    <button>Rediger gruppe</button>
+                                )}
+                                {currentUserRole === "Owner" && (
+                                    <button onClick={handleInviteGroup}>
+                                        {inviteOpen ? "Luk invitation" : "Invite"}
+                                    </button>
+                                )}
+
+                                {inviteOpen && (
+    <div className="invitePanel groupInvitePanel">
+        <input
+            type="text"
+            value={search}
+            placeholder="Search for a username"
+            className="inviteSearch"
+            onChange={(event) => setSearch(event.target.value)}
+        />
+
+        {availableUsers.length > 0 && (
+            <ul className="inviteList">
+                {availableUsers.map((user) => (
+                    <li
+                        key={user.userId}
+                        className="inviteItem"
+                        onClick={() => handleInviteUser(user)}
+                    >
+                        <span className="inviteName">{user.username}</span>
+                        <span className="inviteEmail">{user.email}</span>
+                    </li>
+                ))}
+            </ul>
+        )}
+    </div>
+)}
+
+                                {currentUserRole === "Member" && (
+                                    <button onClick={handleLeaveGroup}>Forlad gruppe</button>
+                                )}
+                            </div>
+                            
+                            </div>
                         </div>
                         <div className="specificGroupBoardBackground">
                             <div className="specific-Group-Description-Background">
