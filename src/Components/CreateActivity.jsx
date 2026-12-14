@@ -225,7 +225,7 @@ switch (step) {
   return (
     <>
       <div className="size">
-        <CloseButton
+        <div
           className="close"
           onClick={() => setExpanded(false)}
         />

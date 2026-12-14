@@ -1,86 +1,8 @@
-.addUser {
-    width: 100%;
-    max-width: 550px;
-    margin: 0px auto;
-    padding: 30px 40px 20px;
-    background-color: #ffffff;
-    border-radius: 32px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2),
-                0 0 0 1px rgba(0, 0, 0, 0.08);
-    color: #000000;
-    box-sizing: border-box;
-    zoom: 0.8;
-}
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
 
-/* Logo on top, added from CSS (change the file name to your real one) */
-.addUser::before {
-    content: '';
-    display: block;
-    width: 100%;
-    height: 200px;
-    background: url('@/assets/Cossconnect.svg') center / contain no-repeat;
-}
-
-/* Hide the "Sign Up" heading (the logo replaces it) */
-.addUser h3 {
-    display: none;
-}
-
-.addUserForm .inputGroup {
-    display: flex;
-    flex-direction: column;
-}
-
-.addUserForm .inputGroup label {
-    margin-top: 8px;
-    font-size: 20px;
-}
-
-.addUserForm .inputGroup input,
-.addUserForm .inputGroup select {
-    width: 100%;
-    height: 48px;
-    margin-top: 4px;
-    padding: 0 12px;
-    background-color: #d9d9d9;
-    border: 1px solid #000000;
-    border-radius: 6px;
-    font-size: 18px;
-    font-family: inherit;
-    color: #000000;
-    box-sizing: border-box;
-}
-
-.addUserForm .inputGroup input::placeholder {
-    color: transparent;
-}
-
-/* Dropdown arrow on the select */
-.addUserForm .inputGroup select {
-    appearance: none;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'><path d='M2 2h24L14 12z' fill='none' stroke='black' stroke-width='1.5'/></svg>");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
-}
-
-/* Sign-up button */
-.inputGroup button {
-    align-self: center;
-    width: 65%;
-    margin-top: 35px;
-    padding: 12px;
-    background: #1f1750;
-    color: #ffffff;
-    border: none;
-    border-radius: 8px;
-    font-size: 20px;
-    font-family: inherit;
-    cursor: pointer;
-}
-
-.inputGroup button:hover {
-    background: #2d2375;
-}
+/* =====================================================================
+   Login + Sign-up card (shared by login.jsx and signup.jsx)
+   ===================================================================== */
 
 .PageCenter,
 .loginCenter {
@@ -96,20 +18,190 @@
     z-index: 10;
 }
 
+.addUser {
+    --auth-paper: #fffde8;
+    --auth-ink: #1a1a1a;
+    --auth-purple-top: #a862b8;
+    --auth-purple-bottom: #8a4c9c;
+
+    width: 100%;
+    max-width: 400px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    margin: 0 auto;
+    padding: 20px 46px 22px;
+    box-sizing: border-box;
+
+    font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+    color: var(--auth-ink);
+    color-scheme: light;
+    background-color: var(--auth-paper);
+    border-radius: 22px;
+    box-shadow:
+        0 0 0 1px rgba(150, 110, 170, 0.35),
+        0 3px 10px rgba(0, 0, 0, 0.25);
+    scrollbar-width: thin;
+}
+
+/* Logo (constellation + "CassConnect") */
+.addUser::before {
+    content: '';
+    display: block;
+    width: 100%;
+    height: 200px;
+    margin: 0 0 6px;
+    /* the SVG has lots of empty space around it, so scale it up and crop */
+    background: url('@/assets/Cossconnect.svg') center 50% / 160% auto no-repeat;
+}
+
+/* Login page: a bit more room under the logo, like the mock-up */
+.loginCenter .addUser::before {
+    margin-bottom: 24px;
+}
+
+/* The logo replaces the "Sign in" / "Sign Up" heading */
+.addUser h3 {
+    display: none;
+}
+
+.addUserForm .inputGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.addUserForm .inputGroup label {
+    margin: 8px 0 0;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.addUserForm .inputGroup label:first-child {
+    margin-top: 0;
+}
+
+.addUserForm .inputGroup input,
+.addUserForm .inputGroup select {
+    width: 100%;
+    height: 44px;
+    margin-top: 4px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--auth-ink);
+    -webkit-text-fill-color: var(--auth-ink);
+    caret-color: var(--auth-ink);
+    background-color: #ffffff;
+    border: 1px solid #2b2b2b;
+    border-radius: 6px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.18);
+    outline: none;
+    transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.addUserForm .inputGroup input:focus,
+.addUserForm .inputGroup select:focus {
+    border-color: var(--auth-purple-bottom);
+    box-shadow: 0 0 0 3px rgba(168, 98, 184, 0.3);
+}
+
+/* Empty fields like the mock-up (labels already say what goes where) */
+.addUserForm .inputGroup input::placeholder {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Field of study: solid black caret on the right */
+.addUserForm .inputGroup select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 48px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'%3E%3Cpath d='M1.5 2.5Q1 1 2.6 1h16.8q1.6 0 1.1 1.5L12.3 12.4q-1.3 1.5-2.6 0z' fill='%23111'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 20px 13px;
+}
+
+/* the "Choose field of study" placeholder option stays invisible in the closed select */
+.addUserForm .inputGroup select:has(option[value='']:checked) {
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+.addUserForm .inputGroup select option {
+    color: var(--auth-ink);
+    -webkit-text-fill-color: var(--auth-ink);
+}
+
+/* Sign-up / Log-in button */
+.addUser .inputGroup button {
+    align-self: stretch;
+    width: 100%;
+    height: 38px;
+    margin-top: 12px;
+    padding: 0 12px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background: linear-gradient(180deg, var(--auth-purple-top), var(--auth-purple-bottom));
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: filter 0.15s, transform 0.15s;
+}
+
+.addUser .inputGroup button:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+}
+
+.addUser .inputGroup button:active {
+    transform: translateY(0);
+    filter: brightness(0.95);
+}
+
+/* Error + dev hint */
+.addUser .error,
+.addUser .inputGroup p {
+    margin: 10px 0 0;
+    font-size: 14px;
+}
+
+.addUser .error,
+.addUser .inputGroup p[style] {
+    color: #c62f45 !important;
+    font-weight: 600;
+}
+
+.addUser .login-help {
+    color: #6b6152;
+}
+
+/* "Already have an account?" / "Don't have an account?" link */
 .login {
-    margin-top: 25px;
+    margin-top: 10px;
     text-align: center;
 }
 
 .signup-link {
-    color: #000000;
+    font-size: 12px;
+    color: var(--auth-ink, #1a1a1a);
     text-decoration: underline;
+    text-underline-offset: 2px;
     cursor: pointer;
 }
 
 .signup-link:hover {
-    color: #1f1750;
+    color: #8a4c9c;
 }
+
 html,
 body {
     margin: 0;

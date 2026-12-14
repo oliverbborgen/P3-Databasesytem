@@ -3,6 +3,7 @@ import themePlugin from "@fullcalendar/react/themes/monarch"; // the theme
 import dayGridPlugin from "@fullcalendar/react/daygrid";
 import { useState, useRef, useCallback, useEffect } from "react";
 import { getAllActivities } from "@/api/Activity";
+import "./calendarcomp.css";
 
 // styles
 import "@fullcalendar/react/skeleton.css"; // ALWAYS NEED SKELETON
