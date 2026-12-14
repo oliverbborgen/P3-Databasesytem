@@ -249,7 +249,15 @@ const handleInviteUser = async (user) => {
                 <div className="specificGroupContentRow">
                     <div className="specificGroupDetailsColumn">
                         <div className="specific-group-img-text">
-                            <img src={placeholder} alt="Group" className="big-group-pic" />
+                            <img
+                                src={`/api/infopic/${group.information.informationId}`}
+                                alt={group.information.name}
+                                className="big-group-pic"
+                                onError={(e) => {
+                                    e.currentTarget.onerror = null;     // stop if the placeholder also fails
+                                    e.currentTarget.src = placeholder;  // no picture uploaded → placeholder
+                                }}
+                            />
                             <div>
                                 <div className="verifiedIcon">
                                 <p className="specific-group-title">{group.information.name}</p>
