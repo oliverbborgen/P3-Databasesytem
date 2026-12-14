@@ -1,8 +1,345 @@
-.toolbar {
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
+
+/* =====================================================================
+   Calendar – cream/beige checkerboard (CSS only, Calendarcomp.jsx untouched)
+
+   Load it in Calendarcomp.jsx, AFTER the monarch theme imports:
+     import "./calendarcomp.css";
+
+   FullCalendar 7 uses hashed class names (fc-monarch-PVh …), so these
+   rules hook onto its stable ARIA attributes instead:
+     [role=row] [role=cell] [role=columnheader] [role=listitem]
+     data-date, aria-label="Week 49", aria-current="date"
+   Everything is scoped to the calendar wrapper: the div that holds .toolbar
+   ===================================================================== */
+
+div:has(> .toolbar) {
+  --cal-cream: #fffde8;
+  --cal-beige: #efdcb6;
+  --cal-other: #cfc5b0;
+  --cal-ink: #1a1a1a;
+  --cal-line: rgba(120, 95, 60, 0.14);
+  --cal-weeknum-w: 48px;
+
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--cal-ink);
+  color-scheme: light;
+  background: var(--cal-cream);
+  border-radius: 18px;
+  padding-bottom: 6px;
+  /* fill the space under the navbar, never taller than the window */
   display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  box-shadow:
+    0 0 0 1px rgba(150, 110, 170, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* ---------- Room for the fixed navbar ---------- */
+/* The navbar (Navbar.css .header) is position: fixed and 80px tall, so it
+   covers the top of the page. Push the calendar page down below it. */
+main:has(> div > .toolbar) {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100vh;
+  height: 100dvh;
+  padding: calc(80px + 12px) 12px 12px;
+}
+
+/* The page's "Calendar" heading used to sit hidden behind the navbar;
+   keep it out of sight (still read by screen readers) so it doesn't push
+   the calendar further down. */
+main:has(> div > .toolbar) > h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Toolbar (Prev / Today / Next / title / toggle weekends) ---------- */
+
+div:has(> .toolbar) > .toolbar {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  padding: 8px 14px;
+  background: transparent;
+  border-bottom: 1px solid var(--cal-line);
+}
+
+div:has(> .toolbar) > .toolbar button {
+  height: 32px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--cal-ink);
+  background: var(--cal-beige);
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+
+div:has(> .toolbar) > .toolbar button:hover {
+  filter: brightness(0.96);
+}
+
+div:has(> .toolbar) > .toolbar .toolbar-title {
+  flex: 1;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* ---------- Calendar box ---------- */
+
+/* the calendar takes the height that's left instead of its own
+   width-based height (FullCalendar sets aspect-ratio: 1.35 inline) */
+div:has(> .toolbar) > .toolbar + div {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+div:has(> .toolbar) [style*="aspect-ratio"] {
+  aspect-ratio: auto !important;
+  height: 100%;
+}
+
+div:has(> .toolbar) [role="table"] {
+  border: none;
+  border-radius: 0;
+  background: var(--cal-cream);
+  --fc-border-color: var(--cal-line);
+}
+
+div:has(> .toolbar) [role="table"] * {
+  border-color: var(--cal-line);
+}
+
+/* ---------- Weekday header: "Monday", "Tuesday", … ---------- */
+/* FullCalendar prints a short name ("Sun"); without JSX changes we
+   hide it and write the full name from CSS, by column position. */
+
+div:has(> .toolbar) [role="columnheader"] {
+  justify-content: center;
+  align-items: center;
+  padding: 4px 0;
+  background: var(--cal-cream);
+}
+
+/* the theme's small grey "SUN": hidden visually, kept for screen readers */
+div:has(> .toolbar) [role="columnheader"] > :not([aria-hidden]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+div:has(> .toolbar) [role="columnheader"] > [aria-hidden="true"] > * {
+  display: none;
+}
+
+div:has(> .toolbar) [role="columnheader"] > [aria-hidden="true"] {
+  font-size: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+div:has(> .toolbar) [role="columnheader"] > [aria-hidden="true"]::after {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--cal-ink);
+}
+
+/* 7 columns (weekends shown): Sunday … Saturday */
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(1) > [aria-hidden="true"]::after { content: "Sunday"; }
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(2) > [aria-hidden="true"]::after { content: "Monday"; }
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(3) > [aria-hidden="true"]::after { content: "Tuesday"; }
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(4) > [aria-hidden="true"]::after { content: "Wednesday"; }
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(5) > [aria-hidden="true"]::after { content: "Thursday"; }
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(6) > [aria-hidden="true"]::after { content: "Friday"; }
+div:has(> .toolbar) [role="row"]:has(> [role="columnheader"]:nth-child(7)) > :nth-child(7) > [aria-hidden="true"]::after { content: "Saturday"; }
+
+/* 5 columns ("toggle weekends" off): Monday … Friday */
+div:has(> .toolbar) [role="row"]:not(:has(> [role="columnheader"]:nth-child(7))) > :nth-child(1) > [aria-hidden="true"]::after { content: "Monday"; }
+div:has(> .toolbar) [role="row"]:not(:has(> [role="columnheader"]:nth-child(7))) > :nth-child(2) > [aria-hidden="true"]::after { content: "Tuesday"; }
+div:has(> .toolbar) [role="row"]:not(:has(> [role="columnheader"]:nth-child(7))) > :nth-child(3) > [aria-hidden="true"]::after { content: "Wednesday"; }
+div:has(> .toolbar) [role="row"]:not(:has(> [role="columnheader"]:nth-child(7))) > :nth-child(4) > [aria-hidden="true"]::after { content: "Thursday"; }
+div:has(> .toolbar) [role="row"]:not(:has(> [role="columnheader"]:nth-child(7))) > :nth-child(5) > [aria-hidden="true"]::after { content: "Friday"; }
+
+/* ---------- Week-number column (from aria-label="Week 49") ---------- */
+
+/* empty corner above the week numbers */
+div:has(> .toolbar) [role="row"]:not([aria-label])::before,
+div:has(> .toolbar) [role="row"][aria-label]::before {
+  flex: 0 0 var(--cal-weeknum-w);
+  width: var(--cal-weeknum-w);
+  background: var(--cal-cream);
+}
+
+div:has(> .toolbar) [role="row"]:not([aria-label])::before {
+  content: "";
+}
+
+/* Shows only the number: "Week 49" is pushed to the right edge and a
+   two-digit-wide window (clip-path) hides the "Week " part. The big
+   word-spacing keeps "Week" out of the window for one-digit weeks. */
+div:has(> .toolbar) [role="row"][aria-label]::before {
+  content: attr(aria-label);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  white-space: nowrap;
+  word-spacing: 1.5em;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--cal-ink);
+  --cal-weeknum-pad: calc((var(--cal-weeknum-w) - 1.25em) / 2);
+  padding-right: var(--cal-weeknum-pad);
+  clip-path: inset(0 var(--cal-weeknum-pad));
+}
+
+/* ---------- Day cells: checkerboard ---------- */
+
+div:has(> .toolbar) [role="cell"] {
+  background: var(--cal-cream);
+}
+
+div:has(> .toolbar) [role="row"]:nth-child(odd) > [role="cell"]:nth-child(even),
+div:has(> .toolbar) [role="row"]:nth-child(even) > [role="cell"]:nth-child(odd) {
+  background: var(--cal-beige);
+}
+
+/* days from the previous / next month (FullCalendar 7.1.5 marks their
+   day number with fc-monarch-bZ0 – update this if FullCalendar is upgraded) */
+div:has(> .toolbar) [role="row"]:nth-child(n) > [role="cell"]:nth-child(n):has(.fc-monarch-bZ0) {
+  background: var(--cal-other);
+}
+
+/* day number row */
+div:has(> .toolbar) [role="cell"] > [role="presentation"]:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 6px 1px;
+}
+
+div:has(> .toolbar) [role="cell"] > [role="presentation"]:first-child > [aria-hidden="true"] {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  height: auto;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--cal-ink);
+  background: none;
+  border-radius: 0;
+  opacity: 1;
+}
+
+/* today */
+div:has(> .toolbar) [role="cell"][aria-current="date"] > [role="presentation"]:first-child > [aria-hidden="true"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Events: "Activity name        2p" ---------- */
+
+div:has(> .toolbar) [role="listitem"] > div {
+  margin: 1px 4px;
+  padding: 1px 5px;
+  font-size: 10.5px;
+  color: var(--cal-ink);
+  background: #ffffff;
+  border: 1px solid #3a3a3a;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+div:has(> .toolbar) [role="row"]:nth-child(odd) > [role="cell"]:nth-child(even) [role="listitem"] > div,
+div:has(> .toolbar) [role="row"]:nth-child(even) > [role="cell"]:nth-child(odd) [role="listitem"] > div {
+  background: #f3e2be;
+}
+
+div:has(> .toolbar) [role="row"]:nth-child(n) > [role="cell"]:nth-child(n):has(.fc-monarch-bZ0) [role="listitem"] > div {
+  background: #eadbb9;
+}
+
+/* events spanning several days are always white, so their colour
+   doesn't depend on which square they happen to start in */
+div:has(> .toolbar) [role="row"]:nth-child(n) > [role="cell"]:nth-child(n) [role="listitem"][style*="calc"] > div {
+  background: #ffffff;
+}
+
+div:has(> .toolbar) [role="listitem"] > div:hover {
+  filter: brightness(0.97);
+}
+
+/* FullCalendar's event markup:
+     one-day:   [dot] [title row: <b>time</b><i>title</i>]
+     multi-day: [arrow box] [title row] [arrow box]
+   The title row is the child that contains the <i>, so we style it by
+   content, never by position. Dots and arrows are hidden. */
+div:has(> .toolbar) [role="listitem"] > div > div:not(:has(> i)) {
+  display: none;
+}
+
+div:has(> .toolbar) [role="listitem"] > div > div:has(> i) {
+  display: flex;
+  flex-direction: row-reverse;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
-  background: #ff0000;
-  border-bottom: 1px solid #eee;
+  gap: 6px;
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--cal-ink) !important;
+  background: none;
+}
+
+div:has(> .toolbar) [role="listitem"] i {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--cal-ink) !important;
+}
+
+div:has(> .toolbar) [role="listitem"] b {
+  flex-shrink: 0;
+  font-weight: 400;
+  color: var(--cal-ink) !important;
+}
+
+/* an event that continues from last week / into next week:
+   dashed, square edge on that side instead of the theme's arrow */
+div:has(> .toolbar) [role="listitem"] > div:has(> div:first-child svg) {
+  border-left-style: dashed;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+div:has(> .toolbar) [role="listitem"] > div:has(> div:last-child svg) {
+  border-right-style: dashed;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
