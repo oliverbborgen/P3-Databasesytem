@@ -105,10 +105,15 @@ const [expanded, setExpanded] = useState(false);
             <div className="group-card-container">
             {groups.map((group) => (
                 <div className={group.verification ? "group-card-verified" : "group-card"} key={group.groupId} onClick={() => changePage(group.groupId)}>
-                    <img
-                        src={PlaceHolder}
-                        className="group-card-image"
-                    />
+                       <img
+                            src={`/api/infopic/${group.information.informationId}`}
+                            alt={group.information.name}
+                            className="group-card-image"
+                            onError={(e) => {
+                                e.currentTarget.onerror = null;     // stop if the placeholder also fails
+                                e.currentTarget.src = PlaceHolder;  // no picture uploaded → placeholder
+                            }}
+                        />
                         <div className="group-card-text">
                             <p className="group-test-big">
                                 {group.information.name}

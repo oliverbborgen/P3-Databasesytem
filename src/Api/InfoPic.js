@@ -7,6 +7,8 @@ export const uploadInfoPic = (informationId, file) => {
     return api.post(`/infopic/${informationId}`, formData);
 };
 
-export const getInforPicByInforID = (informationId) => {
-    request(`/infopic/${informationId}`, {method: "GET"});
-}
+// Gets the picture for information and returns a URL you can use as <img src>
+export const getInforPicByInforID = async (informationId) => {
+    const res = await api.get(`/infopic/${informationId}`, { responseType: "blob" });
+    return URL.createObjectURL(res.data);
+};
