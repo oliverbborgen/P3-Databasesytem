@@ -9,7 +9,7 @@ import Createactivity from './Pages/Create_Activity/Createactivity'
 import Dashboard from './Pages/Dashboard/Dashboard'
 
 import Activitymap from './Pages/Discover_Activities/Activity_map/Activitymap'
-import Specificactivity from './Pages/Discover_Activities/Specific_activity/Specificactivity'
+import Specificactivity from './Pages/Discover_Activities/Specific_Activity/Specificactivity'
 import Discoveractivities from './Pages/Discover_Activities/Discoveractivities'
 
 import Facilities from './Pages/Facilities/Facilities'
