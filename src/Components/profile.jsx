@@ -38,6 +38,9 @@ export default function profile() {
                 <div className={'shortText'}>
                     Jacob
                 </div>
+                <div className={'shortText'} style={{top: '60%'}}>
+                    Email
+                </div>
             </>
         )
     }
