@@ -1,8 +1,13 @@
 import Navbar from "@/Components/Navbar";
-import {logoutUser} from "@/Api/User";
+import "./profileCSS.css"
+import {loadSession, logoutUser} from "@/Api/User";
 import { useNavigate } from 'react-router-dom'
+import {useEffect, useState} from "react";
 
 export default function profile() {
+
+    const [user,setUser] = useState()
+
     const navigate = useNavigate();
     async function handleLogout() {
     setBusy(true)
@@ -16,70 +21,43 @@ export default function profile() {
     }
   }
 
-return (
+    useEffect(() => {
+        (async function () {
+            const tempUser = await loadSession()
+
+            setUser( await tempUser)
+            console.log(tempUser)
+        }())
+    }, []);
+
+    function CurrentProfileInfo(){
+
+        return(
+            <>
+                <div className={'profilePic'}></div>
+                <div className={'shortText'}>
+                    Jacob
+                </div>
+            </>
+        )
+    }
+
+
+    return (
     <div className="page">
           <Navbar />
           <main className="page-content">
-            <h1>Profile</h1>
-            <li><MyAccount title="My account"/></li>
-            <li><Settings title="Settings"/></li>
-            <li><ActivitiesByMe title="Activities by me"/></li>
-            <li><PollsByMe title="Polls by me"/></li>
-            <li><GroupsByMe title="Groups by me"/></li>
-            <li><TOS title="Terms of Service"/></li>
-            <li><LogOut title="Log out" handleLogout={handleLogout} link="/login"/></li>
+              {/*<li><LogOut title="Log out" handleLogout={handleLogout} link="/login"/></li>*/}
+              <div className={'profileBackground'}>
+                  <CurrentProfileInfo/>
+              </div>
           </main>
         </div>
       );
 }
 
-function MyAccount({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
 
-function Settings({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
 
-function ActivitiesByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function PollsByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function GroupsByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function TOS({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
 
 function LogOut({title, handleLogout, link}) {
   return (

@@ -1,0 +1,31 @@
+
+.profileBackground{
+    position: absolute;
+    height: 80%;
+    width: 30%;
+    top: 10%;
+    left: 5%;
+    background: #FFFFFF;
+    border-radius: 5%;
+}
+
+.profilePic{
+    position: absolute;
+    width: 8vw;
+    height: 8vw;
+    left: 10%;
+    top: 8%;
+    background: black;
+    border-radius: 50%;
+}
+
+.shortText{
+    position: absolute;
+    width: 60%;
+    height: 20%;
+    top: 5%;
+    left: 35%;
+    background: rgb(158 158 158 / 0.51);
+    color: black;
+    z-index: 1200;
+}
