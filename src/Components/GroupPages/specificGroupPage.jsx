@@ -12,6 +12,7 @@ import "@/Components/DiscoverCSS.css"
 import "@/Components/Dasboard.css"
 import verified from "@/assets/verified.svg";
 import Back from "@/assets/back.svg";
+import {CreatePosters} from "@/Components/poster"
 
 
 export default function SpecificGroupPage({ groupId }) {
@@ -160,7 +161,7 @@ useEffect(() => {
         return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
     }
 
-   const [inviteOpen, setInviteOpen] = useState(false);
+const [inviteOpen, setInviteOpen] = useState(false);
 const [search, setSearch] = useState("");
 const [users, setUsers] = useState([]);
 
@@ -311,7 +312,7 @@ const handleInviteUser = async (user) => {
 )}
 
                                 {currentUserRole === "Member" && (
-                                    <button onClick={handleLeaveGroup}>Forlad gruppe</button>
+                                    <button>Forlad gruppe</button>
                                 )}
                             </div>
                             
@@ -364,124 +365,15 @@ const handleInviteUser = async (user) => {
                         </div>
                     ) : (
                         <div className="specificGroupActivityBackground">
-                            <CreatePosters />
+                            <CreatePosters 
+                                activityPosts={activity}
+                                onSelect={updateSelected}
+                                groups={group ? [group] : []}
+                            />
                         </div>
                     )}
                 </div>
             </div>
         </div>
     )
-
-
-
-//from this line its the create poster import from disvover 
-//_______________________________________________________
-
-        // Creates the activity posters
-        function CreatePosters(){
-            return(
-                <>
-                    {activity.map(p => (
-                        <div
-                            key={p.activityId}
-                            className="poster-card"
-                            >
-                                <button className="poster" style={{
-                                    zIndex: randomNumber(1020,1030),
-                                    rotate: randomNumber(-5, 5) + 'deg',
-                                    top: randomNumber(8, 12) + '%',
-                                }}
-                                        // Onclick run function for updating selected sending the activity ID
-                                        onClick={() => updateSelected(p.activityId)}
-                                >
-                                        <div>
-                                            <div className={'headerPanel'}>
-                                                <div className={'headerTitle'}>
-    
-                                                    {p.information.name}
-                                                </div>
-                                                <div className={'headerDate'} style={{left: '-30%'}}>
-                                                    {splitStringDate(p.startDate)}
-                                                </div>
-                                                <div className={'headerDate'} style={{left: '30%'}}>
-                                                    {splitStringTime(p.startDate)}
-                                                </div>
-                                                <div className={"pin"}></div>
-                                            </div>
-    
-                                        </div>
-    
-    
-                                    <span className={'hover-button--on'}>
-                                        <div className={'infoOverlay'} ></div>
-                                        <div className={'creatorBackground'}>
-                                            {p.groupId != null ?
-                                                <>
-                                                    <div className={'creatorName'}>
-                                                        Group Name
-                                                    </div>
-                                                </>
-                                                :
-                                                <>
-                                                    <div className={'creatorName'}>
-                                                        Jacob
-                                                    </div>
-                                                    <div className={'creatorEmail'}>
-                                                        123@student.aau.dk
-                                                    </div>
-                                                </>
-    
-                                            }
-    
-                                            <div className={'creatorImage'}></div>
-                                        </div>
-                                        <div className={'addressBackground'}>
-                                            <div className={'addressText'}>
-                                                {p.location}
-                                            </div>
-                                        </div>
-                                        <div className={'tagsContainer'}>
-                                            <div className={'tagsCard'}>
-                                                <div className={'tags'}>
-                                                    Sport Party
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </span>
-    
-                                    <span className={'hover-button--off'}></span>
-    
-    
-                                </button>
-                            </div>
-                    ))}
-                </>
-            );
-        }
-}
-
-function randomNumber(min, max){
-    return(Math.floor(Math.random()
-            * (max - min + 1)) + min
-    )
-}
-
-// Splits the first part of the string
-function splitStringDate(string){
-    let newString = []
-    newString = string.split("T");
-    let date = newString[0];
-    return(date)
-}
-
-// Splits the second part of the string
-function splitStringTime(string){
-    let newString = []
-    newString = string.split("T");
-    let time = newString[1];
-
-    // This subtracks a part of a string into a new string
-    // Used to remove the seconds from the time
-    let newTime = time.substring(0,5)
-    return(newTime)
 }

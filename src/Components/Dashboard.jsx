@@ -2,7 +2,6 @@ import Navbar from "@/Components/Navbar";
 import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from 'react-router-dom'
 import { loadSession } from "@/Api/User";
-import {randomNumber} from "@/Components/DiscoverComp";
 import {OpenActivity} from "@/Components/SpecificActivity";
 import "@/Components/Dasboard.css"
 import "@/Components/DiscoverCSS.css"
@@ -12,26 +11,7 @@ import { ListingMain } from "@/Components/ActivitySideList.jsx"
 import {getInformationTagsByInformationId} from "@/Api/InformationTag.js";
 import {getAllParticipants} from "@/Api/Participants.js";
 import {getGroupById} from "@/Api/Group.js";
-
-// Splits the first part of the string
-function splitStringDate(string){
-  let newString = []
-  newString = string.split("T");
-  let date = newString[0];
-  return(date)
-}
-
-// Splits the second part of the string
-function splitStringTime(string){
-  let newString = []
-  newString = string.split("T");
-  let time = newString[1];
-  // This subtracks a part of a string into a new string
-  // Used to remove the seconds from the time
-  let newTime = time.substring(0,5)
-  return(newTime)
-}
-
+import {CreatePosters} from "@/Components/poster"
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -158,14 +138,6 @@ export default function Dashboard() {
     )
   }
 
-  function getGroupByID(groupID){
-    for (let i = 0; i < groups.length; i++){
-      if(groups[i].groupId === groupID){
-        return(groups[i].information.name)
-      }
-    }
-  }
-
   function getUserByActivityID(actID){
     for (let i = 0; i < users.length; i++){
       for (let h = 0; h < users[i].length; h++){
@@ -202,81 +174,6 @@ export default function Dashboard() {
     );
   }
 
-  // Creates the activity posters
-  function CreatePosters(){
-    return(
-        <>
-          {activityPosts.map(p => (
-              <div
-                  key={p.activityId}
-                  className="poster-card"
-                  style={{
-                    width: '33.33%',
-                    height: '48%',
-                    left: '0%',
-                  }}
-              >
-                <button className="poster" style={{
-                  zIndex: randomNumber(1020,1030),
-                  rotate: randomNumber(-5, 5) + 'deg',
-                  top: randomNumber(8, 12) + '%',
-                  left: '20%',
-                  width: '55%'
-                }}
-                onClick={() => updateSelected(p.activityId)}
-                >
-                  <div>
-                    <div className={'headerPanel'}>
-                      <div className={'headerTitle'}>
-                        {p.information.name}
-                      </div>
-                      <div className={'headerDate'} style={{left: '-30%', fontSize: '0.7vw'}}>
-                        {splitStringDate(p.startDate)}
-                      </div>
-                      <div className={'headerDate'} style={{left: '30%', fontSize: '0.7vw'}}>
-                        {splitStringTime(p.startDate)}
-                      </div>
-                      <div className={"pin"}></div>
-                    </div>
-                  </div>
-                  <span className={'hover-button--on'}>
-                    <div className={'infoOverlay'} ></div>
-                      <div className={'creatorBackground'}>
-                        {p.groupId != null ?
-                            <>
-                              <div className={'creatorName'} style={{
-                                fontSize: '0.75vw',
-                              }}>
-                                {getGroupByID(p.groupId)}
-                              </div>
-                            </>
-                            :
-                            <>
-                              {getUserByActivityID(p.activityId)}
-                            </>
-                        }
-                        <div className={'creatorImage'}></div>
-                      </div>
-                    <div className={'addressBackground'}>
-                      <div className={'addressText'} style={{
-                        fontSize: '0.70vw',
-                      }}>
-                        {p.location}
-                      </div>
-                    </div>
-                      <div className={'tagsContainer'}>
-                        <div className={'activityTagList'}>
-                          {CreateTagsList(activityPosts.indexOf(p))}
-                        </div>
-                      </div>
-                  </span>
-                  <span className={'hover-button--off'}></span>
-                </button>
-              </div>
-          ))}
-        </>
-    );
-  }
 
 
   return (
@@ -291,7 +188,13 @@ export default function Dashboard() {
           </div>
         </div>
         <div className={'discoverContainer'}>
-          <CreatePosters/>
+          <CreatePosters
+            activityPosts={activityPosts}
+            onSelect={updateSelected}
+            groups={groups}
+            getUserByActivityID={getUserByActivityID}
+            createTagsList={CreateTagsList}
+          />
         </div>
 
         
