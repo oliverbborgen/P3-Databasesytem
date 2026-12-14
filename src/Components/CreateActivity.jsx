@@ -310,6 +310,7 @@ switch (step) {
               setStep(1);
               setExpanded(false);
               setPictureFile(null);
+              
               setPicturePreview(null);
               setInvitedUsers([]);
             }}

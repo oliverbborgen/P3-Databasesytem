@@ -11,3 +11,13 @@ export const declineInvitation = (activityId) =>
 
 export const getAllParticipants = (activityId) =>
     request(`/participants/activity/${activityId}`, { method: "GET" });
+
+export const joinActivity = (activityId) =>
+    request(`/participants/${activityId}/going`, { method: "POST" });
+
+export const leaveActivity = (activityId) =>
+    request(`/participants/${activityId}/going`, { method: "DELETE" });
+
+export const getMyGoingStatus = (activityId) =>
+    request(`/participants/${activityId}/going`, { method: "GET" });
+
