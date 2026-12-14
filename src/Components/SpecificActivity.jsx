@@ -6,7 +6,7 @@ import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import {getFacilities} from "@/Api/Facility"
 import {getGroupById} from "@/Api/Group"
 import Back from "@/assets/back.svg";
-import { getAllParticipants } from "../Api/Participants";
+import { getAllParticipants, getMyGoingStatus, joinActivity, leaveActivity} from "../Api/Participants.js";
 
 // Format the activity start date and time for the detail header.
 function formatActivityDateTime(value) {
@@ -39,7 +39,7 @@ export function OpenActivity ({ID, onBack}) {
         }())
     }, []);*/
     // Gemmmer den hentede activity i en state
-    const [activity, setActivity] = useState([]);
+    const [activity, setActivity] = useState(null);
     const [facility, setFacility] = useState(null);
     const [organiserGroup, setOrganiserGroup] = useState(null);
     const [tags, setTags] = useState([]);
@@ -60,6 +60,9 @@ export function OpenActivity ({ID, onBack}) {
     // navigate to discover activities
     // The parent component handles returning to Discover.
 
+    // Going and bookmarked
+    const [bookmarked, setBookmarked] = useState(false);
+    const [going, setGoing] = useState(false);
 
     //
     useEffect(() => {
@@ -86,6 +89,7 @@ export function OpenActivity ({ID, onBack}) {
         fetchMember();
     }, [groupId]);*/
 
+    // Fetch all participants for this activity
     useEffect(() => {
         getAllParticipants(ID)
             .then(setMember)
@@ -94,6 +98,16 @@ export function OpenActivity ({ID, onBack}) {
             );
     }, [ID]);
 
+    // Fetch the user's going status for this activity
+    useEffect(() => {
+    getMyGoingStatus(ID)
+        .then(setGoing)
+        .catch((error) =>
+            console.error("Error fetching going status:", error)
+        );
+    }, [ID]);
+
+    // Fetch the organiser group for this activity, if any
     useEffect(() => {
         const groupId = activity?.groupId ?? activity?.group?.groupId;
         if (groupId == null) {
@@ -159,6 +173,26 @@ export function OpenActivity ({ID, onBack}) {
             cancelled = true;
         };
     }, [activity?.information?.informationId]);
+
+    // Handle the "Going" button click
+    const handleGoing = async (activityId) => {
+        try {
+            if (going) {
+                await leaveActivity(activityId);
+                setGoing(false);
+            } else {
+                await joinActivity(activityId);
+                setGoing(true);
+            }
+
+            const updatedParticipants = await getAllParticipants(activityId);
+            setMember(updatedParticipants);
+
+        } catch (error) {
+            console.error("Error updating activity participation:", error);
+        }
+    };
+
 
     // Look up an optional selected facility to show its name with the address.
     useEffect(() => {
@@ -228,6 +262,21 @@ export function OpenActivity ({ID, onBack}) {
                     </div>
                 </div>
 
+                <div className={'activityActionButton'}>
+                     <button
+                        className={bookmarked ? "bookmark-button-active" : ""}
+                        onClick={() => setBookmarked(prev => !prev)}
+                        >
+                            Bookmarked
+                        </button>
+
+                        <button
+                            className={going ? "going-button-active" : ""}
+                            onClick={() => handleGoing(activity.activityId)}
+                        >
+                            {going ? "Going" : "Going"}
+                        </button>
+                    </div>   
                 <div className={'infoPanel'}>
                     <div className={'Publicity'}>
                         Publicity: {activity?.information?.public === true
@@ -274,7 +323,7 @@ export function OpenActivity ({ID, onBack}) {
                         )}
                     </div>
                 </div>
-                <div className={'buttonBackground'}></div>
+
                 <div className={'chatBackground'}>
                     <div className={'chatInputField'}>
 

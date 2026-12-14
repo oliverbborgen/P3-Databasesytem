@@ -198,17 +198,7 @@
 }
 
 
-.buttonBackground{
-    position: absolute;
-    float: left;
-    height: 3vw;
-    width: 23%;
-    left: 75%;
-    top: 11vw;
-    background: #FFFFFF;
-    border-radius: 15px;
-    z-index: 1090;
-}
+
 
 .chatBackground{
     position: absolute;
@@ -257,4 +247,31 @@
     height: 5vw;
     top: 1vw;
     left: 5%;
+}
+
+.activityActionButton {
+    position: absolute;
+    display: flex;
+    gap: 1vw;
+    left: 82%;
+    top: 11vw;
+    z-index: 1095;
+}
+
+.activityActionButton button {
+    padding: 0.6vw 1.5vw;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1vw;
+    background: white;
+    color: black;
+}
+
+.activityActionButton .bookmark-button-active {
+    background: #F1C856;
+}
+
+.activityActionButton .going-button-active {
+    background: #71AFE3;
 }
