@@ -9,27 +9,13 @@ const navLinks = [
   { to: "/Dashboard", label: "Dashboard" },
   { to: "/Discoveractivities", label: "Discover activities" },
   { to: "/Activitymap", label: "Activity map" },
-  { to: "/Activitiesfollowedgroups", label: "Followed groups' activities" },
-  { to: "/Myactivities", label: "My activities" },
-  { to: "/Bookmarked", label: "Bookmarked" },
   { to: "/Specificactivity", label: "Specific activity" },
-  { to: "/Specificpoll", label: "Specific poll" },
   { to: "/Createactivity", label: "Create activity" },
   { to: "/Calendar", label: "Calendar" },
   { to: "/Facilities", label: "Facilities" },
-  { to: "/Equipment", label: "Equipment" },
-  { to: "/Specificequipment", label: "Specific equipment" },
-  { to: "/Rooms", label: "Rooms" },
-  { to: "/Roommap", label: "Room map" },
-  { to: "/Specificroom", label: "Specific room" },
   { to: "/Groups", label: "Groups" },
   { to: "/Discovergroups", label: "Discover groups" },
-  { to: "/Followedgroups", label: "Followed groups" },
-  { to: "/Mygroups", label: "My groups" },
   { to: "/Specificgroups", label: "Specific group" },
-  { to: "/Activitiesbygroup", label: "Activities by group" },
-  { to: "/Managegroup", label: "Manage group" },
-  { to: "/Leaderboard", label: "Leaderboard" },
   { to: "/Profile", label: "Profile" },
 ];
 
@@ -92,19 +78,7 @@ useEffect(() => {
           </svg>
         </Link>
 
-        <Link to="/Leaderboard" className="nav-btn">
-          <svg width="28" height="30" viewBox="0 0 38 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g id="LeaderboardIcon">
-              <g id="navbarIcon">
-                <path id="2ndPillar" d="M9.79199 11.6846C10.6204 11.6846 11.292 12.3561 11.292 13.1846V38.4541C11.292 39.2825 10.6204 39.9541 9.79199 39.9541H1.5C0.671573 39.9541 0 39.2825 0 38.4541V13.1846C0 12.3561 0.671573 11.6846 1.5 11.6846H9.79199ZM5.76562 16.6045C5.37249 16.6045 5.01927 16.6777 4.70605 16.8242C4.39275 16.9642 4.14272 17.1679 3.95605 17.4346C3.77605 17.7012 3.67935 18.0078 3.66602 18.3545V18.7842C3.66602 18.8508 3.69904 18.8847 3.76562 18.8848H4.53613C4.60255 18.8846 4.63574 18.8507 4.63574 18.7842V18.4844C4.6291 18.1712 4.72902 17.9179 4.93555 17.7246C5.14219 17.5313 5.41902 17.4346 5.76562 17.4346C6.11229 17.4346 6.38904 17.5313 6.5957 17.7246C6.80901 17.9113 6.91602 18.1613 6.91602 18.4746C6.91594 18.8813 6.60528 19.4544 5.98535 20.1943L5.2959 21.0244C4.48256 21.9844 3.96202 22.5945 3.73535 22.8545C3.70216 22.8878 3.68555 22.928 3.68555 22.9746V23.584C3.68555 23.6507 3.71947 23.6846 3.78613 23.6846H7.97559C8.04225 23.6846 8.07617 23.6507 8.07617 23.584V22.9541C8.07605 22.8877 8.04213 22.8545 7.97559 22.8545H4.96582C4.96222 22.8545 4.95885 22.8543 4.95571 22.8538C4.94097 22.8516 4.93003 22.838 4.93065 22.8231C4.93117 22.8104 4.93985 22.7999 4.94834 22.7905C5.31076 22.3884 5.67373 21.9796 6.03613 21.5645C6.40273 21.1379 6.71873 20.754 6.98535 20.4141C7.58533 19.6608 7.88574 19.0074 7.88574 18.4541C7.88568 18.1011 7.79908 17.7847 7.62598 17.5049C7.45266 17.2249 7.20569 17.0047 6.88574 16.8447C6.56574 16.6847 6.19229 16.6045 5.76562 16.6045Z"/>
-                <path id="3rdPillar" d="M36.375 23.3662C37.2034 23.3662 37.875 24.0378 37.875 24.8662V38.4541C37.875 39.2825 37.2034 39.9541 36.375 39.9541H28.083C27.2546 39.9541 26.583 39.2825 26.583 38.4541V24.8662C26.583 24.0378 27.2546 23.3662 28.083 23.3662H36.375ZM30.3584 28.3662C30.2921 28.3663 30.2589 28.3995 30.2588 28.4658V29.0957C30.2588 29.1622 30.292 29.1962 30.3584 29.1963H33.0186C33.068 29.1963 33.022 29.2643 32.9883 29.3004L31.3291 31.0762C31.3091 31.1028 31.2988 31.1265 31.2988 31.1465C31.299 31.1948 31.3327 31.2354 31.3613 31.2744L31.6992 31.7363C31.7191 31.7693 31.7453 31.786 31.7783 31.7861C31.7916 31.7861 31.8122 31.7799 31.8389 31.7666C32.0121 31.6667 32.1553 31.6163 32.2686 31.6162C32.7486 31.6162 33.0819 31.823 33.2686 32.2363C33.3752 32.503 33.4287 32.8065 33.4287 33.1465C33.4287 33.4662 33.3854 33.7259 33.2988 33.9258C33.1255 34.3858 32.785 34.6162 32.2783 34.6162C32.0053 34.6161 31.7754 34.543 31.5889 34.3965C31.409 34.2499 31.2854 34.0531 31.2188 33.8066C31.1788 33.6933 31.152 33.5163 31.1387 33.2764C31.1387 33.2098 31.1055 33.1759 31.0391 33.1758H30.2686C30.202 33.1758 30.1689 33.2098 30.1689 33.2764C30.1823 33.6229 30.2255 33.8895 30.2988 34.0762C30.4388 34.496 30.6818 34.8295 31.0283 35.0762C31.3815 35.3228 31.7985 35.4462 32.2783 35.4463C32.7583 35.4463 33.1688 35.3362 33.5088 35.1162C33.8487 34.8896 34.0916 34.5695 34.2383 34.1562C34.3449 33.8562 34.3984 33.5291 34.3984 33.1758C34.3984 32.7493 34.3325 32.3725 34.1992 32.0459C34.0726 31.7526 33.8925 31.519 33.6592 31.3457C33.4301 31.1689 33.1491 31.0635 32.8171 31.0282C32.805 31.0269 32.7888 31.0233 32.7778 31.0181C32.7617 31.0105 32.7509 30.996 32.7584 30.9798C32.7605 30.9751 32.7639 30.9705 32.7686 30.9658L34.2891 29.3066C34.3223 29.2601 34.3387 29.2198 34.3389 29.1865V28.4658C34.3388 28.3994 34.3048 28.3662 34.2383 28.3662H30.3584Z"/>
-                <path id="1stPillar" d="M23.083 0.000976562C23.9114 0.000976562 24.583 0.672549 24.583 1.50098V38.4541C24.583 39.2825 23.9114 39.9541 23.083 39.9541H14.792C13.9636 39.9541 13.292 39.2825 13.292 38.4541V1.50098C13.292 0.67255 13.9636 0.000976562 14.792 0.000976562H23.083ZM18.7676 5C18.721 5 18.6776 5.01035 18.6377 5.03027L17.4971 5.59961C17.4572 5.61294 17.4376 5.65325 17.4375 5.71973L17.4775 6.29004C17.4842 6.34315 17.5071 6.36995 17.5469 6.37012C17.5669 6.37012 17.5843 6.36702 17.5977 6.36035L18.6475 6C18.6667 5.99044 18.6936 6.00336 18.6968 6.02459C18.6971 6.02642 18.6973 6.02832 18.6973 6.03027V11.9004C18.6974 11.9667 18.7306 11.9999 18.7969 12H19.5576C19.6239 11.9999 19.6571 11.9667 19.6572 11.9004V5.09961C19.6571 5.03332 19.6239 5.00012 19.5576 5H18.7676Z"/>
-              </g>            
-            </g>
-          </svg>
-        </Link>
-
-        <div className="dropdown">
+        <div className="left-header">
           <Link to="/Discovergroups" className="nav-btn">
             <svg width="34" height="22" viewBox="0 0 44 32" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="navbarIcon">
@@ -112,27 +86,6 @@ useEffect(() => {
               </g>
             </svg>
           </Link>
-          <div className="dropdown-content">
-            <Link to="/Discovergroups" className="dropdown-item">
-              Groups
-            </Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Followedgroups" className="dropdown-item">
-              Followed groups
-            </Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Mygroups" className="dropdown-item">
-              My groups
-            </Link>
-          </div>
         </div>
 
         <Link to="/Calendar" className="nav-btn">
@@ -166,36 +119,9 @@ useEffect(() => {
                 <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
               </g>
             </svg>
-            <Link to="/Bookmarked" className="dropdown-item">Upcoming activities</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Activitiesfollowedgroups" className="dropdown-item">Followed groups' activities</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Myactivities" className="dropdown-item">Activities by me</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
             <Link to="/Activitymap" className="dropdown-item">Activity map</Link>
           </div>
         </div>
-      </div>
-
-      <div className="search-container">
-        <svg width="30" height="" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <g id="navbarIcon">
-            <path id="SearchIcon" d="M27.5598 24.253H25.8182L25.2009 23.6578C26.5787 22.0572 27.5856 20.1719 28.1496 18.1368C28.7137 16.1016 28.8209 13.967 28.4636 11.8856C27.4275 5.75699 22.313 0.86294 16.1403 0.1134C13.9702 -0.161139 11.7661 0.0643971 9.69654 0.77275C7.62701 1.4811 5.74695 2.6535 4.20023 4.20023C2.6535 5.74695 1.4811 7.62701 0.77275 9.69654C0.0643971 11.7661 -0.161139 13.9702 0.1134 16.1403C0.86294 22.313 5.75699 27.4275 11.8856 28.4636C13.967 28.8209 16.1016 28.7137 18.1368 28.1496C20.1719 27.5856 22.0572 26.5787 23.6578 25.2009L24.253 25.8182V27.5598L33.6222 36.929C34.5261 37.8329 36.0031 37.8329 36.907 36.929C37.8108 36.0252 37.8108 34.5481 36.907 33.6443L27.5598 24.253ZM14.3326 24.253C8.84333 24.253 4.41223 19.8219 4.41223 14.3326C4.41223 8.84334 8.84333 4.41223 14.3326 4.41223C19.8219 4.41223 24.253 8.84334 24.253 14.3326C24.253 19.8219 19.8219 24.253 14.3326 24.253Z" fill="#954F96"/>
-          </g>
-        </svg>
-        <input className="search-bar" placeholder="Search" />
       </div>
 
       <div className="right-header">
@@ -222,7 +148,7 @@ useEffect(() => {
           <NotificationTray open={trayOpen} onCountChange={setInviteCount} />
         </div>
 
-        <div className="dropdown dropdown-right">
+        <div className="header-right">
           <Link to="/Profile" className="nav-btn">
             <svg width="31" height="28" viewBox="0 0 41 38" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="navbarIcon">
@@ -230,45 +156,6 @@ useEffect(() => {
               </g>
             </svg>
           </Link>
-          <div className="dropdown-content">
-            <Link to="/Profile" className="dropdown-item">My account</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Profile" className="dropdown-item">Settings</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Profile" className="dropdown-item">Activities by me</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Profile" className="dropdown-item">Polls by me</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Profile" className="dropdown-item">Groups by me</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Profile" className="dropdown-item">Terms of Service</Link>
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
-              <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
-              </g>
-            </svg>
-            <Link to="/Login" className="dropdown-item" onClick={handleLogout}>Log out</Link>
-          </div>
         </div>
       </div>
     </div>

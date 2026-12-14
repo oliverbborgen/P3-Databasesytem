@@ -6,6 +6,7 @@ import { getAllGroups, getGroupMembers } from "@/Api/Group";
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import verified from "@/assets/verified.svg";
 import { useNavigate } from "react-router-dom";
+import CreateGroup from "@/Components/CreateGroup";
 
 export default function GroupDiscover() {
     // navigate med ID når man trykker på en gruppe
@@ -94,6 +95,10 @@ useEffect(() => {
 
     fetchMemberCounts();
 }, [groups]);
+
+// used for create group overlay
+const [expanded, setExpanded] = useState(false);
+
     return (
         <div className="GroupBoardBackground">
         <h1 className="group-title">Discover group</h1>
@@ -131,6 +136,12 @@ useEffect(() => {
                 </div>
             ))}
             </div>
+            <button
+                type="button"
+                className="create-group-button"
+                onClick={() => setExpanded(true)}>+
+            </button>
+            <CreateGroup expanded={expanded} setExpanded={setExpanded} />
         </div>
     );
 }
