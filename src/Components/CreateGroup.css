@@ -14,10 +14,13 @@
 }
 
 .create-group-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
     position: fixed;
-    top: 50%;
+    bottom: 24px;
     right: 24px;
-    transform: translateY(-50%);
+    background-color: #31A9C1;
 }
 
 .create-group-header {
