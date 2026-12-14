@@ -341,3 +341,512 @@ ____________________________________________________
     filter: invert(100%) sepia(0%) saturate(7492%) hue-rotate(263deg) brightness(101%) contrast(100%);
 }
 
+
+
+/* =====================================================================
+   SPECIFIC GROUP PAGE – new look (matches the mock-up)
+   Everything below is scoped to .SpecificGroupBoardBackground, which only
+   this page uses. The poster classes (.poster, .pin, .headerTitle …) are
+   shared with the Discover page, so they are only restyled inside
+   .specificGroupActivityBackground here.
+   ===================================================================== */
+
+/* show the site background instead of flat purple */
+.background:has(> .SpecificGroupBoardBackground) {
+  background: transparent;
+  /* SpecificActivityCSS.css also styles .background (position: absolute;
+     height: 100vw), which made this page scroll – undo that here */
+  position: static;
+  height: auto;
+  z-index: auto;
+}
+
+.background > .SpecificGroupBoardBackground {
+  --sg-cream: #fffde8;
+  --sg-frame: #ecdfbb;
+  --sg-cork: #b69372;
+  --sg-line: #eeddb4;
+  --sg-ink: #1a1a1a;
+  --sg-tag: #4aaecb;
+
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  margin: 0;
+  /* 80px fixed navbar + 12px gap */
+  padding: 92px 24px 20px;
+  box-sizing: border-box;
+  border-radius: 0;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--sg-ink);
+}
+
+/* ---------- Back ---------- */
+
+.SpecificGroupBoardBackground .backContainer {
+  flex-shrink: 0;
+  width: fit-content;
+  margin: 0 0 8px;
+  gap: 6px;
+}
+
+.SpecificGroupBoardBackground .backIcon {
+  width: 16px;
+  height: 16px;
+}
+
+.SpecificGroupBoardBackground .back {
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- Two columns that fill the screen ---------- */
+
+.SpecificGroupBoardBackground .specificGroupContentRow {
+  flex: 1 1 auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.SpecificGroupBoardBackground .specificGroupDetailsColumn {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------- Header: picture, name, followers, owner, buttons ---------- */
+
+.SpecificGroupBoardBackground .specific-group-img-text {
+  position: relative;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.SpecificGroupBoardBackground .big-group-pic {
+  flex-shrink: 0;
+  width: 180px;
+  height: 180px;
+  margin: 0;
+  object-fit: cover;
+  background: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* name + followers + owner */
+.SpecificGroupBoardBackground .specific-group-img-text > div:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.SpecificGroupBoardBackground .verifiedIcon {
+  min-width: 0;
+  margin: 0 0 6px;
+  gap: 10px;
+}
+
+.SpecificGroupBoardBackground .specific-group-title {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: inherit;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.SpecificGroupBoardBackground .specific-group-verified-icon {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+}
+
+.SpecificGroupBoardBackground .specific-group-text {
+  margin: 2px 0 0;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Follow / Unfollow / Rediger gruppe / Invite / Forlad gruppe:
+   pinned to the bottom-right corner of the header, so the name keeps
+   the full width */
+.SpecificGroupBoardBackground .specific-group-img-text > div:nth-child(3) {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.SpecificGroupBoardBackground .specific-group-img-text > div:nth-child(3) > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.SpecificGroupBoardBackground .specific-group-img-text > div:nth-child(3) > div:empty {
+  display: none;
+}
+
+.SpecificGroupBoardBackground .specific-group-img-text button {
+  height: 32px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--sg-ink);
+  background: var(--sg-frame);
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.SpecificGroupBoardBackground .specific-group-img-text button:hover {
+  filter: brightness(0.95);
+}
+
+/* invite search drops down under the buttons */
+.SpecificGroupBoardBackground .groupInvitePanel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  width: min(320px, 100%);
+  margin: 6px 0 0;
+  padding: 10px;
+  background: var(--sg-cream);
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.SpecificGroupBoardBackground .groupInvitePanel .inviteSearch {
+  width: 100%;
+  height: 38px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--sg-ink);
+  background: #ffffff;
+  border: 1px solid var(--sg-line);
+  border-radius: 999px;
+}
+
+.SpecificGroupBoardBackground .groupInvitePanel .inviteList {
+  max-height: 220px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: #ffffff;
+  border: none;
+  border-radius: 10px;
+}
+
+.SpecificGroupBoardBackground .groupInvitePanel .inviteItem {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.SpecificGroupBoardBackground .groupInvitePanel .inviteItem:hover {
+  background: #f7efd8;
+}
+
+/* ---------- Details card: description, members, tags ---------- */
+
+.SpecificGroupBoardBackground .specificGroupBoardBackground {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 16px 18px;
+  overflow-y: auto;
+  background: var(--sg-cream);
+  border-radius: 18px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  scrollbar-width: thin;
+}
+
+.SpecificGroupBoardBackground .specific-Group-Description-Background {
+  min-height: 0;
+  padding: 14px 22px;
+  background: #ffffff;
+  border: 1px solid var(--sg-line);
+  border-radius: 16px;
+}
+
+.SpecificGroupBoardBackground .specific-group-description-text {
+  font-family: inherit;
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: pre-line; /* keep the line breaks from the description */
+  overflow-wrap: anywhere;
+}
+
+/* the "_______" paragraphs become thin divider lines */
+.SpecificGroupBoardBackground .line {
+  height: 1px;
+  margin: 14px 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  background: var(--sg-line);
+}
+
+/* overlapping member circles (first 6 shown, like the mock-up) */
+.SpecificGroupBoardBackground .specificGroupParticipantContainer {
+  flex-wrap: nowrap;
+  padding-left: 14px;
+  overflow: hidden;
+}
+
+.SpecificGroupBoardBackground .specificGroupParticipantContainer > p {
+  flex-shrink: 0;
+  margin: 0 0 0 -14px;
+}
+
+.SpecificGroupBoardBackground .specificGroupParticipantContainer > p:nth-child(n + 7) {
+  display: none;
+}
+
+.SpecificGroupBoardBackground .specificGroupParticipantImg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  object-fit: cover;
+  background: #e4e4e4;
+  border: 2px solid var(--sg-cream);
+  border-radius: 50%;
+}
+
+.SpecificGroupBoardBackground .specificGroupParticipantsText {
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.SpecificGroupBoardBackground .specificGroupParticipantsTextNoUnderLine,
+.SpecificGroupBoardBackground .specificGroupParticipantsTextUnderLine {
+  margin: 0;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.SpecificGroupBoardBackground .specificGroupParticipantsTextUnderLine {
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* tags */
+.SpecificGroupBoardBackground .specificGroupBoardBackground .badge {
+  margin: 0 6px 6px 0 !important;
+  padding: 9px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sg-ink) !important;
+  background-color: var(--sg-tag) !important;
+  border-radius: 6px;
+}
+
+/* ---------- Activity board (right) ---------- */
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* two rows of posters fill the board; more than 6 → the board scrolls */
+  grid-auto-rows: calc((100% - 22px) / 2);
+  align-content: start;
+  align-items: stretch; /* the old rule centred them, which gave 0 height */
+  justify-items: stretch;
+  gap: 22px 18px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 78px 18px 18px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--sg-cork);
+  border: 26px solid var(--sg-frame);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.4) transparent;
+}
+
+/* "Upcoming Activities" label */
+.SpecificGroupBoardBackground .specificGroupActivityBackground::before {
+  content: "Upcoming Activities";
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 18px;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--sg-cream);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+.SpecificGroupBoardBackground .specificGroupNoActivityText {
+  grid-column: 1 / -1;
+  margin: 24px 0 0;
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* posters */
+.SpecificGroupBoardBackground .specificGroupActivityBackground .poster-card {
+  position: relative;
+  float: none;
+  left: 0;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* lets the poster size itself from the card's width AND height */
+  container-type: size;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .poster {
+  position: relative;
+  display: block;
+  left: 0;
+  /* as big as fits in its grid square, keeping paper proportions */
+  width: min(100cqw, 92cqh * 0.73);
+  aspect-ratio: 0.73;
+  padding: 0;
+  overflow: visible;
+  color: var(--sg-ink);
+  text-align: left;
+  border: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+      center / cover,
+    #e9e8df;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease-in-out;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .poster:hover {
+  transform: scale(1.04);
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .headerPanel {
+  height: 22%;
+  background: none;
+}
+
+/* white text with a dark outline, like the mock-up */
+.SpecificGroupBoardBackground .specificGroupActivityBackground .headerTitle,
+.SpecificGroupBoardBackground .specificGroupActivityBackground .headerDate {
+  height: auto;
+  color: #ffffff;
+  font-family: inherit;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 #555, 1px -1px 0 #555,
+    -1px 1px 0 #555, 1px 1px 0 #555,
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .headerTitle {
+  top: 62%;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .headerDate {
+  top: 22%;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* red push pin */
+.SpecificGroupBoardBackground .specificGroupActivityBackground .pin {
+  top: -12px;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #e2674a, #8f2c1a 75%);
+  box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* hover details: readable sizes instead of tiny vw-based ones */
+.SpecificGroupBoardBackground .specificGroupActivityBackground .creatorName,
+.SpecificGroupBoardBackground .specificGroupActivityBackground .addressText {
+  font-size: 12px;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .addressBackground {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 10%;
+  overflow: hidden;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .addressText,
+.SpecificGroupBoardBackground .specificGroupActivityBackground .creatorName,
+.SpecificGroupBoardBackground .specificGroupActivityBackground .creatorEmail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .addressText {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .creatorName {
+  height: auto;
+  left: 32%;
+  width: 66%;
+  font-size: 11px;
+}
+
+.SpecificGroupBoardBackground .specificGroupActivityBackground .creatorEmail,
+.SpecificGroupBoardBackground .specificGroupActivityBackground .tagsContainer .tags {
+  font-size: 10px;
+}

@@ -1,4 +1,3 @@
-
 .pageTitle{
     position: absolute;
     float: left;
@@ -57,7 +56,6 @@
 .poster{
     position: absolute;
     width: 70%;
-    /* height: 100%; */
     left: 15%;
     background: #FFF2DA;
     color: #000000;
@@ -122,12 +120,7 @@
     height: 10%;
     top: 45%;
     z-index: 1100;
-}
-
-.activityTagList{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5vw;
+    overflow: hidden;
 }
 
 /* Tag limiter, 25% = 4 tags */
@@ -150,8 +143,22 @@
     border: 1px solid rgb(0 0 0 / 0.50);
     display: flex;
     justify-content: center;
+    font-size: 70%;
     align-items: center;
+    overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.activityTagList{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5vw;
+}
+
+.activityTag{
+    padding: 0.3vw 0.7vw;
+    border-radius: 15px;
+    background: rgb(11, 203, 187);
 }
 
 .addressBackground{
@@ -159,18 +166,16 @@
     width: 80%;
     height: 10%;
     left: 18%;
-    top: 80%;
+    top: 79%;
     background: white;
     border-radius: 10px;
     z-index: 1200;
 }
 
 .addressText{
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    top: 10%;
-    z-index: 1210;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: normal;
 }
 
 .creatorBackground{
@@ -188,25 +193,26 @@
     height: 30%;
     width: 60%;
     top: 20%;
-    left: 40%;
+    left: 30%;
     text-align: center;
-    font-size: 100%;
+    display: inline-block;
+    vertical-align: middle;
+    line-height: normal;
 }
 .creatorEmail{
     position: absolute;
     height: 20%;
     width: 60%;
     top: 70%;
-    left: 40%;
+    left: 30%;
     text-align: center;
-    font-size: 50%;
+    font-size: 60%;
 }
 .creatorImage{
     position: absolute;
-    height: 90%;
-    width: 35%;
-    top: 5%;
-    left: 5%;
+    height: 100%;
+    width: 40%;
+    left: -10%;
     background: #656565;
     border-radius: 50%;
 }
@@ -296,4 +302,262 @@
 .filterButton:hover {
     background: transparent !important;
     outline: none;
+}
+
+/* =====================================================================
+   DISCOVER PAGE – new look (matches the mock-up)
+   Scoped to the page's <main> when it contains the Discover label
+   (.pageTitleBackground), which only the Discover page has. The poster
+   classes (.poster, .pin …) and .containerLimit are shared with other
+   pages, so they are only restyled inside it.
+
+   The cork board is drawn on .containerLimit itself, so the board grows
+   with the posters and the whole page scrolls – board and posters move
+   together.
+   ===================================================================== */
+
+main:has(.pageTitleBackground) {
+  --dc-cream: #fffde8;
+  --dc-frame: #ecdfbb;
+  --dc-cork: #b69372;
+  --dc-ink: #1a1a1a;
+  --dc-frame-w: 38px;
+  --dc-top: 104px; /* 80px fixed navbar + gap */
+
+  position: relative;
+  display: block;
+  padding: var(--dc-top) 40px 40px;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--dc-ink);
+}
+
+/* the old separate board (sized inline in vw) is replaced by the one
+   drawn on .containerLimit below */
+main:has(.pageTitleBackground) .PosterBoardBackground {
+  display: none !important;
+}
+
+/* ---------- "Discover" label + filter button, on the top edge ---------- */
+
+main:has(.pageTitleBackground) .pageTitleBackground {
+  position: absolute;
+  top: var(--dc-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: auto;
+  height: auto;
+  padding: 8px 18px 8px 22px;
+  background: var(--dc-cream);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 1050;
+}
+
+main:has(.pageTitleBackground) .pageTitle {
+  position: static;
+  float: none;
+  width: auto;
+  height: auto;
+  font-size: clamp(28px, 2.4vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--dc-ink);
+}
+
+/* the mock-up has no tape on the label */
+main:has(.pageTitleBackground) .pageTitleBackground .tape {
+  display: none;
+}
+
+main:has(.pageTitleBackground) .filterButton {
+  position: static;
+  transform: none;
+}
+
+main:has(.pageTitleBackground) .filterCircle,
+main:has(.pageTitleBackground) .filterButton:hover .filterCircle,
+main:has(.pageTitleBackground) .filterButton.selected .filterCircle {
+  width: 58px;
+  height: 58px;
+  background: linear-gradient(180deg, #a862b8, #8a4c9c);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+main:has(.pageTitleBackground) .filterButton:hover .filterCircle {
+  filter: brightness(1.08);
+}
+
+/* a filter is active: white ring */
+main:has(.pageTitleBackground) .filterButton.selected .filterCircle {
+  box-shadow: inset 0 0 0 3px #ffffff, 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+main:has(.pageTitleBackground) .filterCircle i,
+main:has(.pageTitleBackground) .filterButton.selected .filterCircle i {
+  font-size: 26px;
+  color: #ffffff;
+  transform: translateY(2px);
+}
+
+/* ---------- The board + posters (centred, max 5 per row) ---------- */
+
+main:has(.pageTitleBackground) .containerLimit {
+  position: relative;
+  top: 0;
+  left: 0;
+  float: none;
+  width: auto;
+  min-height: calc(100vh - var(--dc-top) - 40px);
+  aspect-ratio: auto;
+  margin: 0;
+  display: grid;
+  /* posters are 210–260px wide. space-evenly + side padding equal to the
+     column gap gives the same space between posters as at the sides */
+  grid-template-columns: repeat(auto-fill, minmax(210px, 260px));
+  justify-content: space-evenly;
+  align-content: start;
+  column-gap: 60px;
+  row-gap: 50px;
+  padding: 90px 60px 60px;
+  overflow: visible;
+  transform: none;
+  background: var(--dc-cork);
+  border: var(--dc-frame-w) solid var(--dc-frame);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  z-index: 1010;
+}
+
+main:has(.pageTitleBackground) .containerLimit .poster-card {
+  position: relative;
+  top: 0;
+  left: 0;
+  float: none;
+  width: auto;
+  height: auto;
+  margin: 0;
+  z-index: auto;
+}
+
+main:has(.pageTitleBackground) .containerLimit .poster {
+  position: relative;
+  display: block;
+  top: 0 !important; /* random % offset set inline */
+  left: 0 !important;
+  width: 100% !important;
+  aspect-ratio: 0.73;
+  padding: 0;
+  overflow: visible;
+  color: var(--dc-ink);
+  text-align: left;
+  border: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+      center / cover,
+    #e9e8df;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+}
+
+main:has(.pageTitleBackground) .containerLimit .headerPanel {
+  height: 22%;
+  background: none;
+}
+
+/* white text with a dark outline */
+main:has(.pageTitleBackground) .containerLimit .headerTitle,
+main:has(.pageTitleBackground) .containerLimit .headerDate {
+  height: auto;
+  color: #ffffff;
+  font-family: inherit;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 #555, 1px -1px 0 #555,
+    -1px 1px 0 #555, 1px 1px 0 #555,
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+main:has(.pageTitleBackground) .containerLimit .headerTitle {
+  top: 62%;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+main:has(.pageTitleBackground) .containerLimit .headerDate {
+  top: 22%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* red push pin */
+main:has(.pageTitleBackground) .containerLimit .pin {
+  top: -12px;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #e2674a, #8f2c1a 75%);
+  box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* hover details (creator, location, tags) – readable, one line each */
+main:has(.pageTitleBackground) .containerLimit .addressBackground {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 10%;
+  overflow: hidden;
+}
+
+main:has(.pageTitleBackground) .containerLimit .addressText,
+main:has(.pageTitleBackground) .containerLimit .creatorName,
+main:has(.pageTitleBackground) .containerLimit .creatorEmail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+main:has(.pageTitleBackground) .containerLimit .addressText {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+main:has(.pageTitleBackground) .containerLimit .creatorName {
+  height: auto;
+  left: 32%;
+  width: 66%;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+main:has(.pageTitleBackground) .containerLimit .creatorEmail {
+  font-size: 9px;
+}
+
+main:has(.pageTitleBackground) .containerLimit .activityTagList {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+main:has(.pageTitleBackground) .containerLimit .activityTag {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  font-size: 10px;
+  white-space: nowrap;
+  background: #2fc7b4;
+  border-radius: 4px;
 }

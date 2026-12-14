@@ -91,8 +91,8 @@ export default function Dashboard() {
       }
 
       for (let i = 0; i < data.length; i++){
-        if(data[i].information.groupId != null){
-          tempGroup.push(await getGroupById(data[i].information.groupId))
+        if(data[i].groupId != null){
+          tempGroup.push(await getGroupById(data[i].groupId))
         }
       }
       for(let i = 0; i < 6; i++){
@@ -110,13 +110,28 @@ export default function Dashboard() {
 
   function CreateTagsList(index){
     const currentTags = activityTags[index]
+    const smallList = [];
+
+    if(currentTags.length > 4){
+      for (let i = 0; i < 4; i++){
+        if(currentTags[i] !== null){
+          smallList.push(currentTags[i])
+        }
+      }
+    }else {
+      for (let i = 0; i < currentTags.length; i++){
+        if(currentTags[i] !== null){
+          smallList.push(currentTags[i])
+        }
+      }
+    }
     return(
         <>
-          {currentTags.map(t => (
-              <div className={'tagsCard'} key={t.tag.tagId}>
-                <div className={'tags'}>
-                  {t.tag.title}
-                </div>
+          {smallList.map(t => (
+              <div className={'activityTag'} key={t.tag.tagId} style={{
+                fontSize: '0.65vw'
+              }}>
+                {t.tag.title}
               </div>
           ))}
         </>

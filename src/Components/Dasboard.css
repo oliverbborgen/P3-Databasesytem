@@ -1,4 +1,3 @@
-
 .DiscoverText {
     transform: translate(0px, 15px);
     position: absolute;
@@ -132,3 +131,369 @@
     width: 40%;
 }
 
+
+
+/* =====================================================================
+   DASHBOARD – new look (matches the mock-up)
+   Scoped to .DashboardContentLayout, which only the dashboard uses.
+   The poster classes (.poster, .pin …) and the side-list classes
+   (.containerPos, .postStyle …) are shared with other pages, so they are
+   only restyled inside the dashboard here.
+   ===================================================================== */
+
+.DashboardContentLayout {
+  --db-cream: #fffde8;
+  --db-frame: #ecdfbb;
+  --db-cork: #b69372;
+  --db-line: #e6d6b0;
+  --db-ink: #1a1a1a;
+  --db-gap: 22px;
+
+  /* fill the window under the 80px navbar, no page scrolling */
+  top: 100px;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 0.7fr) minmax(0, 0.7fr);
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: "board mine groups";
+  gap: var(--db-gap);
+  align-items: stretch;
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--db-ink);
+}
+
+/* let the two lists become columns of the grid above */
+.DashboardContentLayout .DashboardActivitiesLayout,
+.DashboardContentLayout .DashboardActivityCards,
+.DashboardContentLayout .DashboardActivityCards > .DashboardUpcomingGroupsActivities:first-child {
+  display: contents;
+}
+
+/* not in the mock-up: the "See all …" buttons, the empty second box
+   and the patch notes */
+.DashboardContentLayout .DashboardUpcomingGroupsActivities > button,
+.DashboardContentLayout .DashboardActivityCards > .DashboardUpcomingGroupsActivities:nth-child(2),
+.DashboardContentLayout .DashboardPatchNotes {
+  display: none;
+}
+
+/* ---------- Discover board ---------- */
+
+.DashboardContentLayout .PosterBoardBackground {
+  grid-area: board;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  border: 34px solid var(--db-frame);
+  background: var(--db-cork);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* "Discover" label on the top edge of the frame */
+.DashboardContentLayout .DiscoverText {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 20px;
+  background: var(--db-cream);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 3;
+}
+
+.DashboardContentLayout .DiscoverText h1 {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(28px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* the posters sit on top of the board, in a 3 × 2 grid */
+.DashboardContentLayout .discoverContainer {
+  grid-area: board;
+  position: relative;
+  top: 0;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 26px 22px;
+  /* frame + room for the "Discover" label */
+  padding: calc(34px + 56px) calc(34px + 18px) calc(34px + 18px);
+  background: none;
+  z-index: 2;
+}
+
+.DashboardContentLayout .discoverContainer .poster-card {
+  position: relative;
+  float: none;
+  left: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 0;
+  z-index: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* lets the poster size itself from both the width and height */
+  container-type: size;
+}
+
+.DashboardContentLayout .discoverContainer .poster {
+  position: relative;
+  display: block;
+  top: 0 !important;
+  left: 0 !important;
+  width: min(100cqw, 96cqh * 0.73) !important;
+  aspect-ratio: 0.73;
+  padding: 0;
+  overflow: visible;
+  color: var(--db-ink);
+  text-align: left;
+  border: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+      center / cover,
+    #e9e8df;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease-in-out;
+}
+
+.DashboardContentLayout .discoverContainer .poster:hover {
+  transform: scale(1.04);
+}
+
+.DashboardContentLayout .discoverContainer .headerPanel {
+  height: 22%;
+  background: none;
+}
+
+/* white text with a dark outline */
+.DashboardContentLayout .discoverContainer .headerTitle,
+.DashboardContentLayout .discoverContainer .headerDate {
+  height: auto;
+  color: #ffffff;
+  font-family: inherit;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-shadow:
+    -1px -1px 0 #555, 1px -1px 0 #555,
+    -1px 1px 0 #555, 1px 1px 0 #555,
+    0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+.DashboardContentLayout .discoverContainer .headerTitle {
+  top: 62%;
+  overflow: hidden;
+  padding: 0 8px;
+  font-size: 15px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+
+.DashboardContentLayout .discoverContainer .headerDate {
+  top: 22%;
+  font-size: 11px !important;
+  font-weight: 600;
+}
+
+/* red push pin */
+.DashboardContentLayout .discoverContainer .pin {
+  top: -12px;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #e2674a, #8f2c1a 75%);
+  box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* hover details (location, creator, tags) – readable sizes, one line each */
+.DashboardContentLayout .discoverContainer .addressBackground {
+  display: flex;
+  align-items: center;
+  height: auto;
+  min-height: 10%;
+  overflow: hidden;
+}
+
+.DashboardContentLayout .discoverContainer .addressText,
+.DashboardContentLayout .discoverContainer .creatorName,
+.DashboardContentLayout .discoverContainer .creatorEmail {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.DashboardContentLayout .discoverContainer .addressText {
+  display: block;
+  width: 100%;
+  padding: 4px 8px;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.DashboardContentLayout .discoverContainer .creatorName {
+  height: auto;
+  left: 32%;
+  width: 66%;
+  font-size: 12px !important;
+  font-weight: 600;
+}
+
+.DashboardContentLayout .discoverContainer .creatorEmail {
+  font-size: 9px;
+}
+
+.DashboardContentLayout .discoverContainer .activityTagList {
+  flex-wrap: nowrap; /* one row of tags; extra ones are cut off */
+  gap: 4px;
+  padding: 0 6px;
+  overflow: hidden;
+}
+
+.DashboardContentLayout .discoverContainer .activityTag {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.DashboardContentLayout .discoverContainer .activityTag {
+  padding: 2px 8px;
+  font-size: 10px !important;
+  background: #2fc7b4;
+  border-radius: 4px;
+}
+
+/* ---------- "My Upcoming" and "Followed Groups" columns ---------- */
+
+.DashboardContentLayout .activityListContainer {
+  position: relative;
+  top: 0;
+  left: auto !important; /* the second list has left: 80.7% inline */
+  width: auto;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 14px;
+  background: var(--db-cream);
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.DashboardContentLayout .activityListContainer:nth-of-type(1) {
+  grid-area: mine;
+}
+
+.DashboardContentLayout .activityListContainer:nth-of-type(2) {
+  grid-area: groups;
+}
+
+/* column headings */
+.DashboardContentLayout .activityListContainer::before {
+  flex-shrink: 0;
+  padding: 0 0 10px;
+  margin-bottom: 14px;
+  font-size: clamp(26px, 2.4vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--db-line);
+}
+
+.DashboardContentLayout .activityListContainer:nth-of-type(1)::before {
+  content: "My Upcoming";
+}
+
+.DashboardContentLayout .activityListContainer:nth-of-type(2)::before {
+  content: "Followed Groups";
+}
+
+.DashboardContentLayout .containerPos {
+  position: relative;
+  flex: 1 1 auto;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2px 4px 6px;
+  overflow-y: auto;
+  background: none;
+  border-radius: 0;
+  z-index: auto;
+  scrollbar-width: thin;
+}
+
+/* one activity card: paper thumbnail on the left, text on the right */
+.DashboardContentLayout .postLimit {
+  position: relative;
+  flex-shrink: 0;
+  top: 0;
+  left: 0;
+  width: auto;
+  height: auto;
+}
+
+.DashboardContentLayout .postStyle {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(70px, 42%) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  column-gap: 14px;
+  row-gap: 4px;
+  width: auto;
+  height: auto;
+  min-height: 118px;
+  padding: 10px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.DashboardContentLayout .postStyle::before {
+  content: "";
+  grid-row: 1 / -1;
+  grid-column: 1;
+  align-self: stretch;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='4' seed='5'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+      center / cover,
+    #e9e8df;
+  border-radius: 2px;
+}
+
+.DashboardContentLayout .postTittle,
+.DashboardContentLayout .postDate {
+  position: static;
+  grid-column: 2;
+  width: auto;
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.DashboardContentLayout .postTittle {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.DashboardContentLayout .postDate {
+  align-self: start;
+  font-size: 16px;
+  line-height: 1.25;
+  color: #333;
+}

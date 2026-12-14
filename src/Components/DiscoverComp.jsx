@@ -202,11 +202,10 @@ export function Discover() {
             }
 
             for (let i = 0; i < data.length; i++){
-                if(data[i].information.groupId != null){
-                    tempGroup.push(await getGroupById(data[i].information.groupId))
+                if(data[i].groupId != null){
+                    tempGroup.push(await getGroupById(data[i].groupId))
                 }
             }
-
             // saves the activities with random positions and rotations to the state
         const postsWithPositions = data.map(p => ({
             ...p,
@@ -228,12 +227,12 @@ export function Discover() {
         const currentTags = activityTags[index] ?? [];
         return(
             <>
-                {currentTags.map(t => (
-                    <div className={'tagsCard'} key={t.tag.tagId}>
-                        <div className={'tags'}>
-                            {t.tag.title}
-                        </div>
+                {smallList.map(t => (
+
+                    <div className={'activityTag'} key={t.tag.tagId}>
+                        {t.tag.title}
                     </div>
+
                 ))}
             </>
         )
@@ -254,7 +253,7 @@ export function Discover() {
                     return(
                         <>
                             <div className={'creatorName'}>
-                                {users[i][h].user.name}
+                                {users[i][h].user.name }
                             </div>
                             <div className={'creatorEmail'}>
                                 {users[i][h].user.email}

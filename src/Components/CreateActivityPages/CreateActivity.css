@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
+
 .size {
   position: fixed;
   width: 80vw;
@@ -284,4 +286,1078 @@
   border: 1px solid #ddd;
   border-radius: 5px;
   background: #e7f1ff;
+}
+
+/* =====================================================================
+   CREATE ACTIVITY – corkboard look (matches the Figma mock-ups)
+   Everything below is scoped to the create-activity window only:
+   .size:has(> .createActivityLayout)  → CreateGroup (which also uses
+   .size/.close/.formName from this file) is left untouched.
+   ===================================================================== */
+
+.size:has(> .createActivityLayout) {
+  --ca-cream: #ecdfbb;
+  --ca-brown: #b69372;
+  --ca-paper: #fffdf0;
+  --ca-line: #dcc9a6;
+  --ca-ink: #1e1e1e;
+  --ca-purple: #9653a8;
+  --ca-purple-light: #c18ee0;
+  --ca-red: #d4435a;
+  --ca-teal: #5dc9b9;
+  --ca-teal-dark: #23897b;
+  --ca-day: #f3e0ae;
+  --ca-shadow: 0 4px 8px rgba(0, 0, 0, 0.28);
+  --ca-poster-w: 32%;
+  --ca-gap: 28px;
+
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--ca-ink);
+
+  inset: 0;
+  margin: auto;
+  top: 0;
+  left: 0;
+  width: min(1520px, 95vw);
+  height: min(960px, 93vh);
+  padding: 22px 28px;
+  gap: 16px;
+  background: var(--ca-brown);
+  border: 34px solid var(--ca-cream);
+  border-radius: 0;
+  outline: 2px solid #7d7d7d;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  z-index: 1050;
+}
+
+/* ---------- Header: step tabs + avatar + name field ---------- */
+
+.size:has(> .createActivityLayout) .activityHeader {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 64px;
+  grid-template-areas:
+    "tabs   tabs tabs"
+    "avatar name .";
+  gap: 14px 22px;
+  align-items: center;
+  margin: 0;
+}
+
+.size:has(> .createActivityLayout) .activityHeader::before {
+  content: "";
+  grid-area: avatar;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 12px 12px;
+  box-shadow: var(--ca-shadow);
+}
+
+.size:has(> .createActivityLayout) .overview {
+  grid-area: tabs;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.size:has(> .createActivityLayout) .overview h3 {
+  margin: 0;
+  padding: 8px 18px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+  background: var(--ca-cream);
+  border-radius: 18px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.size:has(> .createActivityLayout) .overview h3.activeStep {
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(180deg, #a862b8, #8a4c9c);
+}
+
+.size:has(> .createActivityLayout) .formName {
+  grid-area: name;
+  width: 100%;
+  height: 64px;
+  padding: 0 22px;
+  font-size: 20px;
+  border: none;
+  border-radius: 2px;
+  background: #f1f1f3;
+  box-shadow: var(--ca-shadow);
+}
+
+.size:has(> .createActivityLayout) .formName:focus {
+  outline: 3px solid var(--ca-purple-light);
+}
+
+/* Close button → red round "trash" button, lined up with the name field */
+.size:has(> .createActivityLayout) > .close {
+  position: absolute;
+  top: calc(22px + 44px + 14px); /* padding + tab row + row gap */
+  right: 28px;
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ca-red);
+  opacity: 1;
+  box-shadow: var(--ca-shadow);
+  z-index: 3;
+}
+
+.size:has(> .createActivityLayout) > .close::before {
+  content: "\f78a"; /* bootstrap-icons trash3-fill */
+  font-family: "bootstrap-icons";
+  font-size: 28px;
+  color: #111;
+}
+
+.size:has(> .createActivityLayout) > .close:hover {
+  filter: brightness(1.08);
+}
+
+/* ---------- Main two-column layout ---------- */
+
+.size:has(> .createActivityLayout) .createActivityLayout {
+  position: relative;
+  grid-template-columns: var(--ca-poster-w) minmax(0, 1fr);
+  gap: var(--ca-gap);
+  height: auto;
+  padding: 14px 0 0;
+  border: none;
+  border-radius: 0;
+}
+
+/* Push pins on the content sheet's top corners */
+.size:has(> .createActivityLayout) .createActivityLayout::before,
+.size:has(> .createActivityLayout) .createActivityLayout::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.size:has(> .createActivityLayout) .createActivityLayout::before {
+  left: calc(var(--ca-poster-w) + var(--ca-gap) - 10px);
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #c9a0e6, #7c3f92 75%);
+}
+
+.size:has(> .createActivityLayout) .createActivityLayout::after {
+  right: 6px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.75) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #f2cf6b, #b5871c 75%);
+}
+
+/* ---------- Poster preview (left) ---------- */
+
+.size:has(> .createActivityLayout) .activityImage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 58px;
+}
+
+/* "Poster preview" taped label */
+.size:has(> .createActivityLayout) .activityImage::before {
+  content: "Poster preview";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) rotate(3deg);
+  padding: 8px 34px;
+  font-size: clamp(22px, 2.1vw, 34px);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  background:
+    linear-gradient(90deg, rgba(236, 223, 187, 0.9) 0 18px, transparent 18px calc(100% - 18px), rgba(236, 223, 187, 0.9) calc(100% - 18px)),
+    #fdfbe8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+}
+
+.size:has(> .createActivityLayout) .pictureUpload {
+  position: relative;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+  color: var(--ca-ink);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='850'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.009' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+      center / cover,
+    #e9e8df;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.35);
+}
+
+.size:has(> .createActivityLayout) .pictureUpload:hover {
+  color: var(--ca-ink);
+}
+
+/* red pin on the poster */
+.size:has(> .createActivityLayout) .pictureUpload::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #e2674a, #8f2c1a 75%);
+  box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
+  z-index: 1;
+}
+
+/* "Click to upload a poster" → "Upload a picture" + purple + button */
+.size:has(> .createActivityLayout) .pictureUpload > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  font-size: 0;
+}
+
+.size:has(> .createActivityLayout) .pictureUpload > span::before {
+  content: "Upload a picture";
+  font-size: clamp(24px, 2.4vw, 38px);
+}
+
+.size:has(> .createActivityLayout) .pictureUpload > span::after {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  font-size: 32px;
+  color: #fff;
+  background: linear-gradient(180deg, #a862b8, #8a4c9c);
+  box-shadow: var(--ca-shadow);
+  transition: transform 0.15s;
+}
+
+.size:has(> .createActivityLayout) .pictureUpload:hover > span::after {
+  transform: scale(1.08);
+}
+
+/* ---------- Content sheet (right) ---------- */
+
+.size:has(> .createActivityLayout) .createActivityContent {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 28px;
+  overflow-y: auto;
+  background: var(--ca-paper);
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+  font-size: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: #d8cdb8 transparent;
+}
+
+/* shared heading look */
+.size:has(> .createActivityLayout) .createActivityContent h3,
+.size:has(> .createActivityLayout) .createActivityContent label {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent h3 {
+  margin: 0 0 12px;
+}
+
+/* --- Buttons inside the sheet --- */
+.size:has(> .createActivityLayout) .createActivityContent .btn {
+  font-family: inherit;
+  font-weight: 500;
+  border: none;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.size:has(> .createActivityLayout) .createActivityContent .btn-outline-primary {
+  color: var(--ca-ink);
+  background: var(--ca-cream);
+}
+
+.size:has(> .createActivityLayout) .createActivityContent .btn-primary {
+  color: #fff;
+  background: var(--ca-purple);
+}
+
+.size:has(> .createActivityLayout) .createActivityContent .btn:hover {
+  filter: brightness(0.96);
+}
+
+/* ===== Step 1: Describe activity ===== */
+
+/* section order: organisers → publicity → paid → tags → description */
+.size:has(> .createActivityLayout) .createActivityContent > .organiserSection { order: 1; }
+.size:has(> .createActivityLayout) .createActivityContent > .publicRow { order: 2; }
+.size:has(> .createActivityLayout) .createActivityContent > .invitePanel { order: 3; }
+.size:has(> .createActivityLayout) .createActivityContent > .inviteChips { order: 4; }
+.size:has(> .createActivityLayout) .createActivityContent > .paidSwitch { order: 5; }
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) { order: 6; }
+.size:has(> .createActivityLayout) .createActivityContent > div:has(> .descriptionBox) { order: 7; }
+
+/* divider lines between sections */
+.size:has(> .createActivityLayout) .createActivityContent > .publicRow,
+.size:has(> .createActivityLayout) .createActivityContent > .paidSwitch,
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) {
+  margin: 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--ca-line);
+}
+
+.size:has(> .createActivityLayout) .createActivityContent > .organiserSection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  padding-bottom: 18px;
+}
+
+/* "Set organisers and co-organisers" reads as a heading, still clickable */
+.size:has(> .createActivityLayout) .organiserSection > .btn {
+  flex-basis: 100%;
+  padding: 0;
+  text-align: left;
+  font-size: 20px;
+  background: none;
+  box-shadow: none;
+}
+
+.size:has(> .createActivityLayout) .organiserSection > .btn::after {
+  content: "\f229"; /* caret-down-fill */
+  font-family: "bootstrap-icons";
+  font-size: 14px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.size:has(> .createActivityLayout) .organiserSection > .btn:hover {
+  text-decoration: underline;
+}
+
+/* "Organiser: You" → beige pill */
+.size:has(> .createActivityLayout) .organiserSummary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(390px, 100%);
+  height: 54px;
+  padding: 0 22px 0 12px;
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--ca-cream);
+  border-radius: 999px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.size:has(> .createActivityLayout) .organiserSummary::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 8px 8px;
+}
+
+.size:has(> .createActivityLayout) .organiserPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.size:has(> .createActivityLayout) .organiserPanel .btn-group .btn {
+  padding: 10px 26px;
+}
+
+.size:has(> .createActivityLayout) .organiserPanel .btn-group .btn:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.size:has(> .createActivityLayout) .organiserPanel .btn-group .btn:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
+.size:has(> .createActivityLayout) .organiserList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.size:has(> .createActivityLayout) .organiserItem {
+  padding: 8px 18px;
+  font-size: 17px;
+  background: var(--ca-cream);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.size:has(> .createActivityLayout) .organiserItem:hover {
+  filter: brightness(0.96);
+}
+
+.size:has(> .createActivityLayout) .organiserSelected {
+  color: #fff;
+  background: var(--ca-purple);
+}
+
+.size:has(> .createActivityLayout) .organiserEmpty {
+  font-size: 16px;
+  color: #777;
+}
+
+/* --- Publicity + invite --- */
+.size:has(> .createActivityLayout) .publicRow {
+  flex-wrap: wrap;
+  gap: 12px 16px;
+}
+
+.size:has(> .createActivityLayout) .publicRow::before {
+  content: "Set publicity and invite people";
+  flex-basis: 100%;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.size:has(> .createActivityLayout) .publicKnap {
+  width: min(390px, 100%);
+  height: 54px;
+}
+
+.size:has(> .createActivityLayout) .publicKnap .btn {
+  color: var(--ca-ink);
+  font-size: 17px;
+  font-weight: 600;
+  background: var(--ca-cream);
+}
+
+.size:has(> .createActivityLayout) .publicKnap > .btn:first-child {
+  flex: 1;
+  padding-left: 22px;
+  text-align: left;
+  border-radius: 999px 0 0 999px;
+}
+
+.size:has(> .createActivityLayout) .publicKnap > .dropdown-toggle {
+  flex: 0 0 auto;
+  padding: 0 22px;
+  border-left: none;
+  border-radius: 0 999px 999px 0;
+}
+
+.size:has(> .createActivityLayout) .publicKnap .dropdown-menu {
+  min-width: 220px;
+  width: auto;
+  padding: 6px;
+  border: none;
+  border-radius: 14px;
+  background: var(--ca-paper);
+  box-shadow: var(--ca-shadow);
+}
+
+.size:has(> .createActivityLayout) .publicKnap .dropdown-item {
+  border-radius: 8px;
+  font-size: 17px;
+}
+
+.size:has(> .createActivityLayout) .publicKnap .dropdown-item:hover {
+  background: var(--ca-cream);
+}
+
+.size:has(> .createActivityLayout) .inviteButton {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  font-size: 28px !important;
+  line-height: 1;
+  border-radius: 50%;
+}
+
+.size:has(> .createActivityLayout) .invitePanel {
+  margin: 0 0 14px;
+}
+
+.size:has(> .createActivityLayout) .inviteSearch {
+  height: 48px;
+  padding: 0 20px;
+  font-size: 17px;
+  border: 1px solid var(--ca-line);
+  border-radius: 999px;
+  background: #fff;
+}
+
+.size:has(> .createActivityLayout) .inviteList {
+  margin-top: 8px;
+  border: none;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--ca-shadow);
+}
+
+.size:has(> .createActivityLayout) .inviteItem {
+  padding: 8px 16px;
+}
+
+.size:has(> .createActivityLayout) .inviteItem:hover {
+  background: #f7efd8;
+}
+
+.size:has(> .createActivityLayout) .inviteSelected {
+  background: var(--ca-cream);
+}
+
+.size:has(> .createActivityLayout) .inviteChip {
+  padding: 4px 12px;
+  font-size: 15px;
+  background: var(--ca-cream);
+}
+
+/* --- "Does it cost money…" → text + square checkbox --- */
+.size:has(> .createActivityLayout) .paidSwitch .form-check {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent .form-switch .form-check-input {
+  float: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  border: 2px solid #111;
+  border-radius: 3px;
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent .form-switch .form-check-input:checked {
+  background-color: #111;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23fff' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m5 10 3 3 7-7'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 100%;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent .form-check-label {
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* --- Tags --- */
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) > label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 0;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) > label::before {
+  content: "Set tags for activity";
+  font-size: 20px;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) > div > .btn {
+  margin: 0 !important;
+  height: 54px;
+  padding: 0 8px;
+  font-size: 16px;
+  color: var(--ca-ink);
+  background: var(--ca-teal);
+  border-radius: 6px;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent > div:not([class]):has(> label) > div > .btn-primary {
+  color: #fff;
+  font-weight: 700;
+  background: var(--ca-teal-dark);
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.55), 0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+/* --- Description --- */
+.size:has(> .createActivityLayout) .createActivityContent > div:has(> .descriptionBox) {
+  padding-top: 18px;
+  border-top: 1px solid var(--ca-line);
+}
+
+.size:has(> .createActivityLayout) .descriptionBox {
+  display: block;
+  min-height: 230px;
+  padding: 16px 22px;
+  font-size: 20px;
+  border: 1px solid #c9c9c9;
+  border-radius: 4px;
+  background: #fff;
+  resize: vertical;
+}
+
+.size:has(> .createActivityLayout) .descriptionBox:focus {
+  outline: 3px solid var(--ca-purple-light);
+}
+
+/* ===== Step 2: Location and time ===== */
+
+.size:has(> .createActivityLayout) .createActivityContent > div:has(> .locationSection) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "loc  loc"
+    "fac  fac"
+    "cal  time";
+  column-gap: 36px;
+}
+
+.size:has(> .createActivityLayout) .calendarRow {
+  display: contents;
+}
+
+.size:has(> .createActivityLayout) .locationSection {
+  grid-area: loc;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding-bottom: 20px;
+}
+
+.size:has(> .createActivityLayout) .locationSection h3 {
+  margin: 0;
+}
+
+.size:has(> .createActivityLayout) .locationSection > label {
+  font-size: 15px;
+  color: #6b6152;
+}
+
+.size:has(> .createActivityLayout) .createActivityContent input.form-control:not([type="time"]) {
+  height: 56px;
+  padding: 0 22px;
+  font-size: 20px;
+  border: none;
+  border-radius: 2px;
+  background: #e9e7e1;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.18);
+}
+
+.size:has(> .createActivityLayout) .createActivityContent input.form-control:focus {
+  outline: 3px solid var(--ca-purple-light);
+}
+
+.size:has(> .createActivityLayout) .locationSection .form-check {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0 0;
+  padding: 0;
+}
+
+.size:has(> .createActivityLayout) .facilitySection {
+  grid-area: fac;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+}
+
+.size:has(> .createActivityLayout) .facilitySection > .btn {
+  order: 2;
+  height: 54px;
+  padding: 0 26px;
+  font-size: 20px;
+  font-weight: 400;
+  border-radius: 999px;
+}
+
+.size:has(> .createActivityLayout) .facilityChosen {
+  order: 1;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  height: 54px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.size:has(> .createActivityLayout) .facilityChosen::before {
+  content: "\f305"; /* door-closed-fill */
+  font-family: "bootstrap-icons";
+  font-size: 22px;
+}
+
+.size:has(> .createActivityLayout) .facilityChosen .facilityName {
+  font-weight: 400;
+}
+
+.size:has(> .createActivityLayout) .facilityList {
+  order: 3;
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px;
+  max-height: 230px;
+  margin: 0;
+  padding: 4px;
+  border: none;
+}
+
+.size:has(> .createActivityLayout) .facilityItem {
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+}
+
+.size:has(> .createActivityLayout) .facilityItem:hover {
+  background: #f7efd8;
+}
+
+.size:has(> .createActivityLayout) .facilitySelected,
+.size:has(> .createActivityLayout) .facilitySelected:hover {
+  background: var(--ca-cream);
+  box-shadow: inset 0 0 0 2px var(--ca-purple);
+}
+
+.size:has(> .createActivityLayout) .calendarSection,
+.size:has(> .createActivityLayout) .timeSection {
+  padding-top: 22px;
+  border-top: 1px solid var(--ca-line);
+}
+
+.size:has(> .createActivityLayout) .calendarSection {
+  grid-area: cal;
+}
+
+/* --- react-datepicker → beige tile calendar --- */
+.size:has(> .createActivityLayout) .react-datepicker {
+  display: block;
+  max-width: 480px;
+  font-family: inherit;
+  border: none;
+  background: transparent;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__month-container {
+  float: none;
+  width: 100%;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__header {
+  padding: 0 0 6px;
+  border: none;
+  background: transparent;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__current-month {
+  margin-bottom: 16px;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__navigation {
+  top: 2px;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__navigation--previous { left: 60px; }
+.size:has(> .createActivityLayout) .react-datepicker__navigation--next { right: 60px; }
+
+.size:has(> .createActivityLayout) .react-datepicker__navigation-icon::before {
+  border-color: var(--ca-ink);
+  border-width: 2.5px 2.5px 0 0;
+  height: 12px;
+  width: 12px;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day-names,
+.size:has(> .createActivityLayout) .react-datepicker__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day-name {
+  width: auto;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ca-ink);
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day-name:nth-child(n + 6) {
+  font-weight: 400;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__month {
+  margin: 0;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day {
+  display: grid;
+  place-items: center;
+  width: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ca-ink);
+  background: var(--ca-day);
+  border-radius: 8px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.15);
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day:hover {
+  background: #e8cd8a;
+  border-radius: 8px;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day--outside-month,
+.size:has(> .createActivityLayout) .react-datepicker__day--disabled,
+.size:has(> .createActivityLayout) .react-datepicker__day--disabled:hover {
+  color: #6f675b;
+  background: #d5c9b3;
+  box-shadow: none;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day--keyboard-selected {
+  background: var(--ca-day);
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day--in-range,
+.size:has(> .createActivityLayout) .react-datepicker__day--in-selecting-range:not(.react-datepicker__day--in-range) {
+  color: var(--ca-ink);
+  background: #e6cff2;
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day--selected,
+.size:has(> .createActivityLayout) .react-datepicker__day--range-start,
+.size:has(> .createActivityLayout) .react-datepicker__day--range-end,
+.size:has(> .createActivityLayout) .react-datepicker__day--selecting-range-start {
+  color: var(--ca-ink);
+  font-weight: 700;
+  background: var(--ca-purple-light);
+}
+
+.size:has(> .createActivityLayout) .react-datepicker__day--today {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* --- Start / end time --- */
+.size:has(> .createActivityLayout) .timeSection {
+  grid-area: time;
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 22px;
+  row-gap: 8px;
+  min-width: 0;
+}
+
+.size:has(> .createActivityLayout) .timeSection h3 {
+  grid-column: 1 / -1;
+}
+
+.size:has(> .createActivityLayout) .timeSection label {
+  justify-self: center;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.size:has(> .createActivityLayout) .timeSection label:nth-of-type(1) { grid-area: 2 / 1; }
+.size:has(> .createActivityLayout) .timeSection input:nth-of-type(1) { grid-area: 3 / 1; }
+.size:has(> .createActivityLayout) .timeSection label:nth-of-type(2) { grid-area: 2 / 2; }
+.size:has(> .createActivityLayout) .timeSection input:nth-of-type(2) { grid-area: 3 / 2; }
+
+.size:has(> .createActivityLayout) .timeSection input[type="time"] {
+  height: 52px;
+  padding: 0 10px;
+  font-size: 26px;
+  text-align: center;
+  border: 1px solid #555;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.size:has(> .createActivityLayout) .timeSection input[type="time"]:disabled {
+  background: #efeae0;
+  opacity: 0.7;
+}
+
+/* ===== Step 3: Preview / publish ===== */
+
+.size:has(> .createActivityLayout) .publishContent {
+  gap: 0;
+}
+
+.size:has(> .createActivityLayout) .publishContent > * {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ca-line);
+}
+
+.size:has(> .createActivityLayout) .publishContent > :first-child {
+  padding-top: 0;
+}
+
+.size:has(> .createActivityLayout) .publishContent > :last-child {
+  border-bottom: none;
+}
+
+.size:has(> .createActivityLayout) .activityNameRow:has(h2:empty) {
+  display: none;
+}
+
+.size:has(> .createActivityLayout) .activityNameRow h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.size:has(> .createActivityLayout) .publishContent .publicKnap {
+  width: auto;
+  height: auto;
+  font-size: 22px;
+}
+
+.size:has(> .createActivityLayout) .publishContent .publicKnap::before {
+  content: "Publicity: ";
+}
+
+.size:has(> .createActivityLayout) .publishContent h4 {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 8px 24px;
+  font-size: 26px;
+  font-weight: 600;
+  background: var(--ca-cream);
+  border-radius: 999px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.22);
+}
+
+.size:has(> .createActivityLayout) .publishDescription p {
+  min-height: 110px;
+  margin: 0;
+  padding: 14px 20px;
+  font-size: 20px;
+  white-space: pre-wrap;
+  border: 1px solid #c9c9c9;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.size:has(> .createActivityLayout) .publishLocationTime p {
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+/* ---------- Bottom buttons ---------- */
+
+.size:has(> .createActivityLayout) .navigationButtons {
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.size:has(> .createActivityLayout) .navigationButtons button {
+  min-width: min(260px, 40%);
+  height: 64px;
+  padding: 0 28px;
+  font-family: inherit;
+  font-size: 20px;
+  border: none;
+  border-radius: 18px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.size:has(> .createActivityLayout) .navigationButtons button:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.size:has(> .createActivityLayout) .prevButton {
+  color: #1d1d3a;
+  background: var(--ca-cream);
+}
+
+.size:has(> .createActivityLayout) .nextButton {
+  color: #fff;
+  font-weight: 700;
+  background: linear-gradient(180deg, #a862b8, #8a4c9c);
+}
+
+/* ---------- Keep typed text dark (dark mode / Bootstrap colour modes) ---------- */
+
+.size:has(> .createActivityLayout) {
+  color-scheme: light;
+  --bs-body-color: var(--ca-ink);
+  --bs-body-bg: var(--ca-paper);
+  --bs-emphasis-color: var(--ca-ink);
+  --bs-secondary-color: #6b6152;
+  --bs-tertiary-bg: var(--ca-cream);
+  --bs-border-color: #c9c9c9;
+}
+
+.size:has(> .createActivityLayout) input,
+.size:has(> .createActivityLayout) textarea,
+.size:has(> .createActivityLayout) select,
+.size:has(> .createActivityLayout) .form-control {
+  color: var(--ca-ink) !important;
+  caret-color: var(--ca-ink);
+  -webkit-text-fill-color: var(--ca-ink);
+}
+
+.size:has(> .createActivityLayout) input::placeholder,
+.size:has(> .createActivityLayout) textarea::placeholder {
+  color: #7a7a7a;
+  -webkit-text-fill-color: #7a7a7a;
+  opacity: 1;
+}
+
+.size:has(> .createActivityLayout) .dropdown-item,
+.size:has(> .createActivityLayout) .facilityItem,
+.size:has(> .createActivityLayout) .inviteItem {
+  color: var(--ca-ink);
 }
