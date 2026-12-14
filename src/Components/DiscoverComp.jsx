@@ -7,6 +7,7 @@ import { ActivityFilterPopup } from "@/Components/ActivityFilter/ActivityFilterP
 import { getInformationTagsByInformationId } from "@/api/InformationTag.js";
 import { getGroupById } from "@/api/Group.js"
 import { getAllParticipants } from "@/api/Participants.js"
+import {CreatePosters} from "@/Components/poster"
 
 export function randomNumber(min, max){
     return(Math.floor(Math.random()
@@ -224,7 +225,7 @@ export function Discover() {
 
 
     function CreateTagsList(index){
-        const currentTags = activityTags[index]
+        const currentTags = activityTags[index] ?? [];
         return(
             <>
                 {currentTags.map(t => (
@@ -272,70 +273,6 @@ export function Discover() {
     }
 
     // Creates the activity posters
-    function CreatePosters(){
-        return(
-            <>
-                {activityPosts.map(p => (
-                    <div
-                        key={p.activityId}
-                        className="poster-card"                         
-
-                        //the saved rotation and position is used to style the posters
-                        > 
-                            <button className="poster" style={{
-                                zIndex: p.zIndex,
-                                rotate: p.rotation + 'deg',
-                                top: p.top + '%',
-                            }}
-                                    // Onclick run function for updating selected sending the activity ID
-                                    onClick={() => updateSelected(p.activityId)}
-                            >
-                                    <div>
-                                        <div className={'headerPanel'}>
-                                            <div className={'headerTitle'}>
-                                                {p.information.name}
-                                            </div>
-                                            <div className={'headerDate'} style={{left: '-30%'}}>
-                                                {splitStringDate(p.startDate)}
-                                            </div>
-                                            <div className={'headerDate'} style={{left: '30%'}}>
-                                                {splitStringTime(p.startDate)}
-                                            </div>
-                                            <div className={"pin"}></div>
-                                        </div>
-                                    </div>
-                                <span className={'hover-button--on'}>
-                                    <div className={'infoOverlay'} ></div>
-                                    <div className={'creatorBackground'}>
-                                        {(p.groupId != null) ?
-                                            <>
-                                                <div className={'creatorName'}>
-                                                    {getGroupByID(p.groupId)}
-                                                </div>
-                                            </>
-                                            :
-                                            <>
-                                                {getUserByActivityID(p.activityId)}
-                                            </>
-                                        }
-                                        <div className={'creatorImage'}></div>
-                                    </div>
-                                    <div className={'addressBackground'}>
-                                        <div className={'addressText'}>
-                                            {p.location ?? 'No address'}
-                                        </div>
-                                    </div>
-                                    <div className={'tagsContainer'}>
-                                        {CreateTagsList(activityPosts.indexOf(p))}
-                                    </div>
-                                </span>
-                                <span className={'hover-button--off'}></span>
-                            </button>
-                        </div>
-                ))}
-            </>
-        );
-    }
 
     return(
         <>
@@ -413,7 +350,14 @@ export function Discover() {
 
                         <div className="containerLimit">
 
-                            <CreatePosters/>
+                            <CreatePosters
+                                activityPosts={activityPosts}
+                                onSelect={updateSelected}
+                                groups={groups}
+                                getUserByActivityID={getUserByActivityID}
+                                createTagsList={CreateTagsList}
+                            />
+                            
 
                         </div>
                     </>

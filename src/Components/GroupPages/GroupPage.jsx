@@ -69,15 +69,15 @@ useEffect(() => {
 
                     counts[group.groupId] = {
                         members: relations.filter(
-                            (relation) => relation.role === "member" || "owner"
+                            (relation) => relation.role === "Member" || relation.role === "Owner"
                         ).length,
                         followers: relations.filter(
-                            (relation) => relation.role === "follower"
+                            (relation) => relation.role === "Follower"
                         ).length,
                     };
                 } catch (error) {
                     console.error(
-                        `Could not get froup member from ${group.groupId}:`,
+                        `Could not get group member from ${group.groupId}:`,
                         error
                     );
 
