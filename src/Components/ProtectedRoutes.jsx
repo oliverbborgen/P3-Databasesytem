@@ -9,5 +9,5 @@ function getUser() {
 }
 
 export default function ProtectedRoute() {
-  return getUser() ? <Outlet /> : <Navigate to='/login' replace />
+  return getUser() ? <Outlet /> : <Navigate to='/' replace />
 }
