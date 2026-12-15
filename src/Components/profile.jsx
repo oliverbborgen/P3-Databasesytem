@@ -1,92 +1,76 @@
 import Navbar from "@/Components/Navbar";
-import {logoutUser} from "@/Api/User";
+import "./profileCSS.css"
+import "@/App.css"
+import {loadSession, logoutUser} from "@/Api/User";
 import { useNavigate } from 'react-router-dom'
+import {useEffect, useState} from "react";
 
-export default function profile() {
+export function Profile() {
+
+    const [currentName, setCurrentName] = useState()
+    const [currentEmail, setCurrentEmail] = useState()
+    const [currentPassword, setCurrentPassword] = useState()
+
+
     const navigate = useNavigate();
     async function handleLogout() {
-    setBusy(true)
       try {
       await logoutUser()
       navigate('/Login')
     } catch (error) {
-      setMeMessage(error instanceof Error ? error.message : 'Logout failed')
-    } finally {
-      setBusy(false)
+      console.log(error instanceof Error ? error.message : 'Logout failed')
     }
   }
 
-return (
+    useEffect(() => {
+        (async function () {
+            const tempUser = await loadSession()
+            //console.log(tempUser)
+            setCurrentName( await tempUser.name)
+            setCurrentEmail(await tempUser.email)
+        }())
+    }, []);
+
+    function CurrentProfileInfo(){
+
+        return(
+            <>
+                <div className={'profilePic'}></div>
+                <div className={'shortText'}>
+                    {currentName}
+                </div>
+                <div className={'shortText'} style={{top: '55%'}}>
+                    {currentEmail}
+                </div>
+                <div className={'logOut'}>
+                    <LogOut handleLogout={handleLogout} title={'Log out'}/>
+                </div>
+
+            </>
+        )
+    }
+
+
+    return (
     <div className="page">
           <Navbar />
           <main className="page-content">
-            <h1>Profile</h1>
-            <li><MyAccount title="My account"/></li>
-            <li><Settings title="Settings"/></li>
-            <li><ActivitiesByMe title="Activities by me"/></li>
-            <li><PollsByMe title="Polls by me"/></li>
-            <li><GroupsByMe title="Groups by me"/></li>
-            <li><TOS title="Terms of Service"/></li>
-            <li><LogOut title="Log out" handleLogout={handleLogout} link="/login"/></li>
+              {/*<li><LogOut title="Log out" handleLogout={handleLogout} link="/login"/></li>*/}
+              <div className={'profileBackground'}>
+                  <CurrentProfileInfo/>
+              </div>
           </main>
         </div>
       );
 }
 
-function MyAccount({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
 
-function Settings({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
 
-function ActivitiesByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function PollsByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function GroupsByMe({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
-
-function TOS({title}) {
-  return (
-    <div>
-      <button>{title}</button>
-    </div>
-  );
-}
 
 function LogOut({title, handleLogout, link}) {
   return (
     <a href={link}>
-      <div>
-          <button onClick={handleLogout}>{title}</button>
-      </div>
+        <button className={'button'} style={{color: "black", fontSize: "large"}} onClick={handleLogout}>{title}</button>
     </a>
   );
 }
