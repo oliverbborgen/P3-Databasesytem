@@ -9,6 +9,7 @@ import { loadSession, getUsers } from "@/api/user";
 import { uploadInfoPic } from "@/api/InfoPic";
 import { getTags } from "@/api/TagList";
 import { createInformationTag } from "@/api/InformationTag";
+import "@/Components/CreateGroup.css";
 
 export default function CreateGroup({ expanded, setExpanded }) {
     
@@ -165,34 +166,11 @@ export default function CreateGroup({ expanded, setExpanded }) {
                 throw new Error("The created group did not return a group ID.");
             }
             
-            // Create member relations for the signed-in user and invited users seperately
-            /*const savedMemberRelation = await createMemberRelation({
-                user: { userId: signedInUserId },
-                group: { groupId: savedGroup.groupId },
-                role: "Owner",
-            });
-            console.log("Saved member relation:", savedMemberRelation);
-
-            // Invite selected users to the group and assign them the role of "Member"
-            console.log("Invited users:", invitedUsers);
-            const MemberInvites = await Promise.all(
-                invitedUsers.map((user) =>
-                    createMemberRelation({
-                        user: { userId: user.userId },
-                        group: { groupId: savedGroup.groupId },
-                        role: "Member",
-                    })
-                )
-            );
-            console.log("Created member relations:", MemberInvites);*/
-
-            // Create member relations for the signed-in user and invited users in one array.
-            // OBS. needs confirmation whether it works or not
             const groupMembers = [
                 { userId: signedInUserId, role: "Owner" },
                 ...invitedUsers.map((user) => ({
                     userId: user.userId,
-                    role: "Member",
+                    role: "Invited",
                 })),
             ];
             console.table(groupMembers);

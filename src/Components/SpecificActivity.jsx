@@ -51,6 +51,10 @@ export function OpenActivity ({ID, onBack}) {
     const ownerRelation = Array.isArray(member)
         ? member.find((relation) => relation.role === "organiser")
         : null;
+    // information id of the organising group, used for its picture
+    const organiserInfoId =
+        ownerRelation?.group?.information?.informationId
+        ?? organiserGroup?.information?.informationId;
     const ownerName =
         ownerRelation?.group?.information?.name
         ?? ownerRelation?.group?.name
@@ -299,7 +303,15 @@ export function OpenActivity ({ID, onBack}) {
                     <div className={'owner'}>
                         Organiser: {ownerName}
                     </div>
-                    <div className={'profilImage'}></div>
+                    <div
+                        className={'profilImage'}
+                        style={{
+                            // the organising group's picture (drawn by SpecificActivityCSS.css)
+                            "--organiser-img": organiserInfoId != null
+                                ? `url("/api/infopic/${organiserInfoId}")`
+                                : undefined,
+                        }}
+                    ></div>
                     <div className={'description'}>
                         <div className={'descriptionText'}>
                             {activity?.information?.description || "No description provided."}

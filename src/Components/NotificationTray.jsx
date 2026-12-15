@@ -2,6 +2,11 @@ import { useState, useEffect, useCallback } from "react";
 import Button from "react-bootstrap/Button";
 import { getInvitations, acceptInvitation, declineInvitation } from "@/Api/Participants";
 import "./NotificationTray.css";
+import {
+  getGroupInvitations,
+  acceptGroupInvitation,
+  declineGroupInvitation,
+} from "@/Api/MemberRelation";
 
 function formatDate(value) {
   if (!value) return "";
@@ -10,15 +15,29 @@ function formatDate(value) {
 
 export default function NotificationTray({ open, onCountChange }) {
   const [invitations, setInvitations] = useState([]);
+  const [groupInvitations, setGroupInvitations] = useState([]);
 
   const loadInvitations = useCallback(async () => {
-    try {
-      const list = (await getInvitations()) ?? [];
-      setInvitations(list);
-      onCountChange(list.length);
-    } catch (error) {
-      console.error("Could not load invitations:", error);
+    // activity and group invitations are loaded separately,
+    // so one failing doesn't hide the other
+    const [activityResult, groupResult] = await Promise.allSettled([
+      getInvitations(),
+      getGroupInvitations(),
+    ]);
+
+    const activityList = activityResult.status === "fulfilled" ? activityResult.value ?? [] : [];
+    const groupList = groupResult.status === "fulfilled" ? groupResult.value ?? [] : [];
+
+    if (activityResult.status === "rejected") {
+      console.error("Could not load invitations:", activityResult.reason);
     }
+    if (groupResult.status === "rejected") {
+      console.error("Could not load group invitations:", groupResult.reason);
+    }
+
+    setInvitations(activityList);
+    setGroupInvitations(groupList);
+    onCountChange(activityList.length + groupList.length);
   }, [onCountChange]);
 
   // load once, then check for new invitations every 30 seconds
@@ -46,13 +65,50 @@ export default function NotificationTray({ open, onCountChange }) {
     }
   };
 
+    const handleAcceptGroup = async (groupId) => {
+    try {
+      await acceptGroupInvitation(groupId);
+      await loadInvitations();
+    } catch (error) {
+      console.error("Could not accept group invitation:", error);
+    }
+  };
+
+  const handleDeclineGroup = async (groupId) => {
+    try {
+      await declineGroupInvitation(groupId);
+      await loadInvitations();
+    } catch (error) {
+      console.error("Could not decline group invitation:", error);
+    }
+  };
+
   if (!open) return null;
 
   return (
     <div className="notificationPanel">
-      {invitations.length === 0 && (
+      {invitations.length === 0 && groupInvitations.length === 0 && (
         <div className="notificationEmpty">No new invitations</div>
       )}
+
+      {groupInvitations.map((invitation) => (
+        <div key={`group-${invitation.group.groupId}`} className="notificationItem">
+          <div>
+            You have been invited to join the group{" "}
+            <strong>{invitation.group.information?.name ?? "a group"}</strong>
+          </div>
+          <div className="notificationActions">
+            <Button size="sm" variant="primary"
+              onClick={() => handleAcceptGroup(invitation.group.groupId)}>
+              Accept
+            </Button>
+            <Button size="sm" variant="outline-danger"
+              onClick={() => handleDeclineGroup(invitation.group.groupId)}>
+              Decline
+            </Button>
+          </div>
+        </div>
+      ))}
 
       {invitations.map((invitation) => (
         <div key={invitation.activity.activityId} className="notificationItem">

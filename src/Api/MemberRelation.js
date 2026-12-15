@@ -42,3 +42,15 @@ export const updateMemberRelation = (userId, groupId) =>
 // Removes a user from a group
 export const deleteMemberRelation = (userId, groupId) =>
   request(`/memberrelation/user/${userId}/group/${groupId}`, { method: "DELETE" });
+
+// Gets all pending group invitations for the logged-in user
+export const getGroupInvitations = () =>
+  request("/memberrelation/invitations", { method: "GET" });
+
+// Accepts a group invitation: the user becomes a Member
+export const acceptGroupInvitation = (groupId) =>
+  request(`/memberrelation/${groupId}/accept`, { method: "PUT" });
+
+// Declines a group invitation: the invitation is removed
+export const declineGroupInvitation = (groupId) =>
+  request(`/memberrelation/${groupId}/decline`, { method: "DELETE" });

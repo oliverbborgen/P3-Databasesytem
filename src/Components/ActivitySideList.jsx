@@ -65,7 +65,9 @@ export function ListingMain({version}){
                     );
                 } else if (version === 3) {
                     // every group you have a relation to: Owner, Member or Follower
-                    const memberships = (await getMembershipsByUser(userId)) ?? [];
+                    // pending invitations ("Invited") don't count until accepted
+                    const memberships = ((await getMembershipsByUser(userId)) ?? [])
+                        .filter((m) => m.role !== "Invited");
                     const myGroupIds = new Set(
                         memberships.map((m) => String(m.group?.groupId ?? m.groupId))
                     );
