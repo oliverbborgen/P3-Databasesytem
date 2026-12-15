@@ -50,7 +50,6 @@
     left: 6%;
     float: left;
     z-index: 1060;
-    
 }
 
 .poster{
@@ -434,10 +433,10 @@ main:has(.pageTitleBackground) .containerLimit {
 main:has(.pageTitleBackground) .containerLimit .poster-card {
   position: relative;
   top: 0;
-  left: 0;
+  left: 0 !important;   /* the shared poster.jsx sets width/height/left inline */
   float: none;
-  width: auto;
-  height: auto;
+  width: auto !important;
+  height: auto !important;
   margin: 0;
   z-index: auto;
 }
@@ -454,7 +453,11 @@ main:has(.pageTitleBackground) .containerLimit .poster {
   color: var(--dc-ink);
   text-align: left;
   border: none;
+  /* --poster-img is set per poster in poster.jsx (the activity's uploaded
+     picture). If there is none, that layer is skipped and the paper shows. */
   background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 30%),
+    var(--poster-img, none) center / cover no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
       center / cover,
     #e9e8df;
@@ -509,55 +512,205 @@ main:has(.pageTitleBackground) .containerLimit .pin {
   box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
 }
 
-/* hover details (creator, location, tags) – readable, one line each */
-main:has(.pageTitleBackground) .containerLimit .addressBackground {
+
+/* =====================================================================
+   POSTER HOVER DETAILS – location, creator and tags (matches the mock-up)
+   One shared design for the posters on Discover, the dashboard and the
+   specific group page.
+   ===================================================================== */
+
+/* the details panel fills the poster and stacks its pills bottom-right */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster:hover .hover-button--on {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 10px;
+  z-index: 2;
+  pointer-events: none; /* clicks still open the activity */
+}
+
+/* soft grey shade over the whole poster */
+/* date, time and name stay bright above the shade */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster:hover .headerPanel {
+  z-index: 3;
+}
+
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .infoOverlay {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  width: auto;
+  height: auto;
+  background: linear-gradient(
+    to bottom,
+    rgba(60, 60, 50, 0.45),
+    rgba(60, 60, 50, 0.15) 45%,
+    rgba(60, 60, 50, 0.1)
+  );
+  z-index: 0;
+}
+
+/* shared white pill look */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .addressBackground,
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorBackground {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  max-width: 88%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+/* ---- location: pin icon + place ---- */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .addressBackground {
+  order: 1;
   display: flex;
   align-items: center;
-  height: auto;
-  min-height: 10%;
+  gap: 6px;
+  padding: 6px 12px 6px 9px;
   overflow: hidden;
 }
 
-main:has(.pageTitleBackground) .containerLimit .addressText,
-main:has(.pageTitleBackground) .containerLimit .creatorName,
-main:has(.pageTitleBackground) .containerLimit .creatorEmail {
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .addressBackground::before {
+  content: "\f3e7"; /* bootstrap-icons geo-alt-fill */
+  flex-shrink: 0;
+  font-family: "bootstrap-icons";
+  font-size: 15px;
+  line-height: 1;
+  color: #111111;
+}
+
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .addressText {
+  display: block;
+  width: auto;
+  min-width: 0;
+  padding: 0;
   overflow: hidden;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #111111;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 
-main:has(.pageTitleBackground) .containerLimit .addressText {
-  display: block;
-  width: 100%;
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 600;
+/* ---- creator: name, and e-mail for a person (no picture) ---- */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorBackground {
+  order: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "name"
+    "email";
+  row-gap: 1px;
+  padding: 8px 14px;
 }
 
-main:has(.pageTitleBackground) .containerLimit .creatorName {
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorImage {
+  display: none;
+}
+
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorName,
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorEmail {
+  position: static;
+  width: auto;
   height: auto;
-  left: 32%;
-  width: 66%;
-  font-size: 12px;
-  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #111111;
 }
 
-main:has(.pageTitleBackground) .containerLimit .creatorEmail {
-  font-size: 9px;
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorName {
+  grid-area: name;
+  align-self: end;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
-main:has(.pageTitleBackground) .containerLimit .activityTagList {
-  flex-wrap: nowrap;
-  gap: 4px;
-  padding: 0 6px;
+/* a group has only a name: no empty e-mail line under it */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorName:not(:has(+ .creatorEmail)) {
+  grid-row: 1 / -1;
+  align-self: center;
+}
+
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .creatorEmail {
+  grid-area: email;
+  align-self: start;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #555555;
+}
+
+/* ---- tags: one row of teal pills along the bottom ---- */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .tagsContainer {
+  order: 3;
+  position: relative;
+  top: auto;
+  float: none;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  z-index: 1;
+}
+
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .activityTagList {
+  display: flex;
+  /* tags that don't fit wrap onto a hidden second line, so you only
+     ever see whole tags */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  max-height: 24px;
+  padding: 0;
   overflow: hidden;
 }
 
-main:has(.pageTitleBackground) .containerLimit .activityTag {
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .activityTag {
   flex-shrink: 0;
-  padding: 2px 8px;
-  font-size: 10px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
   white-space: nowrap;
-  background: #2fc7b4;
-  border-radius: 4px;
+  color: #111111;
+  background: #5dc9b9;
+  border: none;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* the specific group page still uses the older single "tags" box */
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .tagsCard {
+  position: static;
+  float: none;
+  width: auto;
+  height: auto;
+  display: flex;
+  justify-content: flex-end;
+}
+
+:is(main:has(.pageTitleBackground) .containerLimit, .DashboardContentLayout .discoverContainer, .SpecificGroupBoardBackground .specificGroupActivityBackground) .poster .tags {
+  position: static;
+  width: auto;
+  height: auto;
+  padding: 3px 10px;
+  font-size: 12px;
+  color: #111111;
+  background: #5dc9b9;
+  border: none;
+  border-radius: 6px;
 }
