@@ -191,6 +191,7 @@
   flex-direction: column;
   padding: 6px 10px;
   cursor: pointer;
+  color: black;
 }
 
 .inviteItem:hover {

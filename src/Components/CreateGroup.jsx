@@ -262,6 +262,7 @@ export default function CreateGroup({ expanded, setExpanded }) {
                                     </Dropdown.Item>
                                 </Dropdown.Menu>
                             </Dropdown>
+                            <p className="groupInvite">Invite people</p>
                             <div className="groupInviteRow">
                             <Button
                                 variant="outline-primary"
