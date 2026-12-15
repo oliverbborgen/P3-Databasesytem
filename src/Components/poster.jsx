@@ -76,7 +76,6 @@ export function CreatePosters({
                                 width: "55%",
                                 "--poster-img": pictureUrl,
                             }}
-                            onClick={() => changePage(p.activityId)}
                         >
                             <div>
                                 <div className="headerPanel">

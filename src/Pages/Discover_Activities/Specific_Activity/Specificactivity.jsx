@@ -9,7 +9,6 @@ export default function SpecificActivity() {
     <div className="page">
       <Navbar />
       <main className="page-content">
-        <h1>Specific Activity</h1>
           <OpenActivity ID={ActivityID}/>
       </main>
     </div>

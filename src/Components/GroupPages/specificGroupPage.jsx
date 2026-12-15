@@ -210,6 +210,17 @@ const handleInviteUser = async (user) => {
         console.error("Kunne ikke invitere brugeren:", error);
     }
 };
+
+    const handleUnMember = async () => { 
+        const session = await loadSession();
+        const sessionId = session.Id
+
+        const unFollowUpdate = await deleteMemberRelation(
+            sessionId,
+            groupId,
+        )
+        const updatedMembers = await getGroupMembers(groupId);
+        setMember(updatedMembers);}
 // get tags
     const [groupTags, setGroupTags] = useState([])
     const [noGroupTags, setNoGroupTags] = useState()
@@ -284,43 +295,42 @@ const handleInviteUser = async (user) => {
                             )}
                             <div>
                                 {currentUserRole === "Owner" && (
-                                    <button>Rediger gruppe</button>
-                                )}
-                                {currentUserRole === "Owner" && (
                                     <button onClick={handleInviteGroup}>
                                         {inviteOpen ? "Luk invitation" : "Invite"}
                                     </button>
                                 )}
 
                                 {inviteOpen && (
-    <div className="invitePanel groupInvitePanel">
-        <input
-            type="text"
-            value={search}
-            placeholder="Search for a username"
-            className="inviteSearch"
-            onChange={(event) => setSearch(event.target.value)}
-        />
+                            <div className="invitePanel groupInvitePanel">
+                            <input
+                                type="text"
+                                value={search}
+                                placeholder="Search for a username"
+                                className="inviteSearch"
+                                onChange={(event) => setSearch(event.target.value)}
+                            />
 
-        {availableUsers.length > 0 && (
-            <ul className="inviteList">
-                {availableUsers.map((user) => (
-                    <li
-                        key={user.userId}
-                        className="inviteItem"
-                        onClick={() => handleInviteUser(user)}
-                    >
-                        <span className="inviteName">{user.username}</span>
-                        <span className="inviteEmail">{user.email}</span>
-                    </li>
-                ))}
-            </ul>
-        )}
-    </div>
-)}
+                            {availableUsers.length > 0 && (
+                                <ul className="inviteList">
+                                {availableUsers.map((user) => (
+                            <li
+                                key={user.userId}
+                                className="inviteItem"
+                                onClick={() => handleInviteUser(user)}
+                            >
+                            <span className="inviteName">{user.username}</span>
+                            <span className="inviteEmail">{user.email}</span>
+                            </li>
+                            ))}
+                        </ul>
+                        )}
+                    </div>
+                    )}
 
                                 {currentUserRole === "Member" && (
-                                    <button>Forlad gruppe</button>
+                                    <button onClick={handleUnMember}>
+                                        Leave group
+                                    </button>
                                 )}
                             </div>
                             
@@ -342,7 +352,7 @@ const handleInviteUser = async (user) => {
                                     ))}
                                 </div>
                                 <div className="specificGroupParticipantsText">
-                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{memberRelations.length}  Members •</h3> <h3 className="specificGroupParticipantsTextUnderLine">See all members</h3>
+                                    <h3 className="specificGroupParticipantsTextNoUnderLine">{memberRelations.length}  Members </h3> 
                                 </div>
                             </div>
                             <p className="line">_______________________________________</p>

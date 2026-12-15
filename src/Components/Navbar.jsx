@@ -126,25 +126,25 @@ useEffect(() => {
 
       <div className="right-header">
         <div ref={detailsRef}>
-          <button className="nav-btn" onClick={() => setExpanded((current) => !current)}>
+          <div className="nav-btn-round" onClick={() => setExpanded((current) => !current)}>
             <svg width="23" height="23" viewBox="0 0 33 33" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="navbarIcon">
                 <path id="CreateIcon" d="M16.25 0C7.28 0 0 7.28 0 16.25C0 25.22 7.28 32.5 16.25 32.5C25.22 32.5 32.5 25.22 32.5 16.25C32.5 7.28 25.22 0 16.25 0ZM22.75 17.875H17.875V22.75C17.875 23.6437 17.1437 24.375 16.25 24.375C15.3562 24.375 14.625 23.6437 14.625 22.75V17.875H9.75C8.85625 17.875 8.125 17.1437 8.125 16.25C8.125 15.3562 8.85625 14.625 9.75 14.625H14.625V9.75C14.625 8.85625 15.3562 8.125 16.25 8.125C17.1437 8.125 17.875 8.85625 17.875 9.75V14.625H22.75C23.6437 14.625 24.375 15.3562 24.375 16.25C24.375 17.1437 23.6437 17.875 22.75 17.875Z"/>
               </g>
             </svg>
-          </button>
+          </div>
           <CreateActivity expanded={expanded} setExpanded={setExpanded} />
         </div>
         
         <div className="notificationWrapper" ref={trayRef}>
-          <button className="nav-btn" onClick={() => setTrayOpen((current) => !current)}>
+          <div className="nav-btn-round" onClick={() => setTrayOpen((current) => !current)}>
             <svg width="19" height="28" viewBox="0 0 29 38" fill="none" xmlns="http://www.w3.org/2000/svg">
               <g id="navbarIcon">
               <path id="NotificationsIcon" d="M14.4646 37.1794C16.5619 37.1794 18.2779 35.4634 18.2779 33.3661H10.6514C10.6514 34.3774 11.0531 35.3473 11.7682 36.0625C12.4834 36.7776 13.4533 37.1794 14.4646 37.1794ZM25.9044 25.7396V16.2064C25.9044 10.353 22.7776 5.45297 17.3246 4.15646V2.85995C17.3246 1.27744 16.0471 0 14.4646 0C12.8821 0 11.6047 1.27744 11.6047 2.85995V4.15646C6.13264 5.45297 3.02483 10.334 3.02483 16.2064V25.7396L0.565273 28.1991C-0.635906 29.4003 0.203013 31.4594 1.89992 31.4594H27.0103C28.7072 31.4594 29.5652 29.4003 28.364 28.1991L25.9044 25.7396Z"/>
               </g>
             </svg>
             {inviteCount > 0 && <span className="notificationBadge">{inviteCount}</span>}
-          </button>
+          </div>
           <NotificationTray open={trayOpen} onCountChange={setInviteCount} />
         </div>
 
