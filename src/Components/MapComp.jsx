@@ -18,7 +18,7 @@ export default function Map (){
 
 
     return(
-        <div style={{ position: "absolute", height: '95%', width: '100%', top:'2vw', zIndex: '1050'}}>
+        <div style={{ position: "absolute", height: '100%', width: '100%', zIndex: '1050'}}>
             <MapContainer center={center} zoom={18} maxZoom={19}  minZoom={14} scrollWheelZoom={true} zoomControl={false} style={{ height: '100%', width: '100%' }}>
                 <TileLayer
                     //attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -28,7 +28,7 @@ export default function Map (){
             <Created/>
             <div style={{
                 position: "absolute",
-                top: "1vw",
+                top: "5vw",
                 left: "80%",
                 height: "80%"
             }}>
