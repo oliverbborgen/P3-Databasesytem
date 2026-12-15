@@ -143,23 +143,53 @@ export function Discover() {
 
 
         // Handles the filters selected in ActivityFilterPopup
-            async function handleFilterSave(filters) {
-                try {
-                    // Calculate the selected date range
-                    const dateRange = getDateRange(filters.selectedDate);
+    async function handleFilterSave(filters) {
+        try {
+            // Calculate the selected date range
+            const dateRange = getDateRange(filters.selectedDate);
 
-                    // Combine the date range with the other filters
-                    const updatedFilters = {
-                        ...filters,
-                        ...dateRange
-                    };
+            // Combine the date range with the other filters
+            const updatedFilters = {
+                ...filters,
+                ...dateRange
+            };
 
         
-                    // Send all filters to the backend
-                    const data = await filterActivities(updatedFilters);
+            // Send all filters to the backend
 
-                    // Gem de filtre, der nu er blevet anvendt
-                    setAppliedFilters(updatedFilters);
+            const tempData = await filterActivities(updatedFilters);
+            const tempTag = []
+            const tempUser = []
+            const tempGroup = []
+            const data = tempData.filter((activity) => activity.information.public === true)
+
+
+            for (let i = 0; i < tempData.length; i++){
+            }
+
+
+            for (let i = 0; i < data.length; i++){
+                tempTag.push(await getInformationTagsByInformationId(data[i].information.informationId))
+            }
+
+            for (let i = 0; i < data.length; i++){
+                const comp = await getAllParticipants(data[i].activityId)
+                if(comp != null){
+                    tempUser.push(comp)
+                }
+            }
+
+            for (let i = 0; i < data.length; i++){
+                if(data[i].groupId != null){
+                    tempGroup.push(await getGroupById(data[i].groupId))
+                }
+            }
+
+            // Gem de filtre, der nu er blevet anvendt
+            setAppliedFilters(updatedFilters);
+            setActivityTags(tempTag)
+            setGroups(tempGroup)
+            setUsers(tempUser)
 
             // Add the visual properties used by the posters
             const postsWithPositions = data.map(p => ({
@@ -185,10 +215,12 @@ export function Discover() {
             // Fetches all activities from the server
     useEffect(() => {
         (async function () {
-            const data = await getAllActivities();
+            const tempData =await getAllActivities();
             const tempTag = []
             const tempUser = []
             const tempGroup = []
+
+            const data = tempData.filter((activity) => activity.information.public === true)
 
             for (let i = 0; i < data.length; i++){
                 tempTag.push(await getInformationTagsByInformationId(data[i].information.informationId))
@@ -237,14 +269,6 @@ function CreateTagsList(index){
         </>
     )
 }
-
-    function getGroupByID(groupID){
-        for (let i = 0; i < groups.length; i++){
-            if(groups[i].groupId === groupID){
-                return(groups[i].information.name)
-            }
-        }
-    }
 
     function getUserByActivityID(actID){
         for (let i = 0; i < users.length; i++){
