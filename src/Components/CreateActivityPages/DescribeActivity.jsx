@@ -68,7 +68,15 @@ export default function DescribeActivity({
         </Button>
 
         {!organiserOpen && (
-          <div className="organiserSummary">
+          <div
+            className="organiserSummary"
+            style={{
+              // the chosen group's picture in the circle (drawn by CreateActivity.css)
+              "--organiser-img": selectedGroup?.information?.informationId != null
+                ? `url("/api/infopic/${selectedGroup.information.informationId}")`
+                : undefined,
+            }}
+          >
             Organiser: {selectedGroup ? groupName(selectedGroup) : "You"}
           </div>
         )}

@@ -484,7 +484,11 @@
   position: static;
   width: 64px;
   height: 64px;
-  background: repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 14px 14px;
+  /* --organiser-img is the organising group's picture (set in SpecificActivity.jsx).
+     No group or no picture → the checkered circle shows instead. */
+  background:
+    var(--organiser-img, none) center / cover no-repeat,
+    repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 14px 14px;
   border-radius: 50%;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
 }

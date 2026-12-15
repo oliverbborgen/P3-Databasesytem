@@ -200,7 +200,7 @@ const handleInviteUser = async (user) => {
         await createMemberRelation({
             user: { userId: user.userId },
             group: { groupId },
-            role: "Member",
+            role: "Invited",
         });
 
         const updatedMembers = await getGroupMembers(groupId);

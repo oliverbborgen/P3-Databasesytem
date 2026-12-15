@@ -113,6 +113,273 @@ letter-spacing: 0%;
     align-items: center;
     gap: 6px;
 }
+/* =====================================================================
+   DISCOVER GROUPS – restyle to match the mock-up
+   Everything is scoped to .GroupBoardBackground, so the specific group
+   page below is not affected. The cream panel fits the screen and the
+   cards scroll inside it.
+   ===================================================================== */
+
+.GroupBoardBackground {
+    --dg-cream: #fffff0;
+    --dg-line: #9c9c8c;
+    --dg-ink: #111111;
+    --dg-tag: #4aa9c2;
+    --dg-tag-hover: #3797b1;
+    --dg-verified: #e8f7f7;
+    --dg-verified-hover: #d6f0f0;
+    --dg-button: #ecdfbb;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    height: calc(100dvh - 104px);
+    min-height: 0;
+    margin: 88px 32px 16px;
+    padding: 0 26px 26px 50px;
+    font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+    color: var(--dg-ink);
+    background: var(--dg-cream);
+    border-radius: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+}
+
+/* keeps the panel's top margin inside the page, so the page itself
+   never scrolls (only the cards do) */
+main:has(> .GroupBoardBackground) {
+    display: flow-root;
+}
+
+/* ---------- Title with a line under it ---------- */
+
+.GroupBoardBackground .group-title {
+    flex: none;
+    width: auto;
+    margin: 0 24px 0 0;
+    padding: 14px 190px 10px;
+    font-family: inherit;
+    font-size: clamp(30px, 2.5vw, 40px);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    border-bottom: 1px solid var(--dg-line);
+}
+
+/* ---------- "Create Group" button, top right of the panel ---------- */
+/* the button's own text is "+", so it is hidden and replaced */
+
+.GroupBoardBackground > .create-group-button {
+    position: absolute;
+    top: 14px;
+    right: 50px;
+    bottom: auto;
+    width: auto;
+    height: auto;
+    padding: 12px 34px;
+    font-size: 0;
+    color: var(--dg-ink);
+    background: var(--dg-button);
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.GroupBoardBackground > .create-group-button::before {
+    content: "Create Group";
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.GroupBoardBackground > .create-group-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.28);
+}
+
+/* ---------- Card grid (scrolls inside the panel) ---------- */
+
+.GroupBoardBackground .group-card-container {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-content: start;
+    gap: 36px 52px;
+    margin: 0;
+    padding: 16px 24px 16px 0;
+    overflow-y: auto;
+    scrollbar-color: #2b2420 transparent;
+}
+
+.GroupBoardBackground .group-card-container::-webkit-scrollbar {
+    width: 10px;
+}
+
+.GroupBoardBackground .group-card-container::-webkit-scrollbar-thumb {
+    background: #2b2420;
+    border-radius: 5px;
+}
+
+/* ---------- One card ---------- */
+/* picture on the left, name + counts on the right, tags along the bottom */
+
+.GroupBoardBackground :is(.group-card, .group-card-verified) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: 22px;
+    row-gap: 0;
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    padding: 14px 14px 12px;
+    background: #ffffff;
+    border: 2px solid var(--dg-ink);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.GroupBoardBackground .group-card-verified {
+    background: var(--dg-verified);
+}
+
+.GroupBoardBackground .group-card:hover {
+    background: #f4f4ec;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.GroupBoardBackground .group-card-verified:hover {
+    background: var(--dg-verified-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* the text wrapper steps aside so its parts join the card's grid */
+.GroupBoardBackground .group-card-text {
+    display: contents;
+}
+
+/* round group picture */
+.GroupBoardBackground .group-card-image {
+    grid-column: 1;
+    grid-row: 1 / 4;
+    width: clamp(80px, 6.5vw, 115px);
+    height: clamp(80px, 6.5vw, 115px);
+    object-fit: cover;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px #ececec, 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+/* group name + verified badge (a very long name ends in "…") */
+.GroupBoardBackground .group-test-big {
+    grid-column: 2;
+    min-width: 0;
+    margin: 0 0 2px;
+    font-family: inherit;
+    font-size: clamp(24px, 2vw, 34px);
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.GroupBoardBackground .verified-icon {
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 0 0.12em 0.3em;
+    vertical-align: middle;
+}
+
+/* Followers / Members */
+.GroupBoardBackground .group-text-small {
+    grid-column: 2;
+    margin: 0;
+    font-family: inherit;
+    font-size: clamp(17px, 1.35vw, 23px);
+    font-weight: 400;
+    line-height: 1.5;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ---------- Tags along the bottom ---------- */
+
+.GroupBoardBackground :is(.group-card, .group-card-verified) .overflow {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: flex;
+    flex-wrap: nowrap; /* one row; long tag names shorten with "…" */
+    gap: clamp(8px, 1.3vw, 24px);
+    margin-top: 16px;
+    overflow: hidden;
+}
+
+.GroupBoardBackground .overflow:empty {
+    display: none;
+}
+
+.GroupBoardBackground .overflow .badge {
+    flex: 0 1 auto;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 12px clamp(12px, 1.4vw, 26px);
+    font-family: inherit;
+    text-align: center;
+    overflow: hidden;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--dg-ink) !important;
+    background-color: var(--dg-tag) !important;
+    border-radius: 6px;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1250px) {
+    .GroupBoardBackground .group-card-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 32px;
+    }
+}
+
+@media (max-width: 800px) {
+    .GroupBoardBackground {
+        margin: 88px 12px 12px;
+        padding: 0 12px 16px 20px;
+    }
+
+    .GroupBoardBackground .group-title {
+        margin-right: 8px;
+        padding: 70px 0 10px;
+    }
+
+    .GroupBoardBackground > .create-group-button {
+        right: 50%;
+        transform: translateX(50%);
+    }
+
+    .GroupBoardBackground > .create-group-button:hover {
+        transform: translateX(50%) translateY(-1px);
+    }
+
+    .GroupBoardBackground .group-card-container {
+        grid-template-columns: minmax(0, 1fr);
+        padding-right: 8px;
+    }
+}
+
 /*
 Fra denne linje er det specifikke grupper
 ____________________________________________________
@@ -727,9 +994,11 @@ ____________________________________________________
 .SpecificGroupBoardBackground .specificGroupActivityBackground .poster-card {
   position: relative;
   float: none;
-  left: 0;
-  width: auto;
-  height: auto;
+  /* poster.jsx sets a small width/height/left inline; !important fills the
+     grid square instead */
+  left: 0 !important;
+  width: auto !important;
+  height: auto !important;
   min-height: 0;
   z-index: auto;
   display: flex;
@@ -742,16 +1011,21 @@ ____________________________________________________
 .SpecificGroupBoardBackground .specificGroupActivityBackground .poster {
   position: relative;
   display: block;
-  left: 0;
+  /* poster.jsx sets width/top/left inline; these win so it fills its square */
+  top: 0 !important;
+  left: 0 !important;
   /* as big as fits in its grid square, keeping paper proportions */
-  width: min(100cqw, 92cqh * 0.73);
+  width: min(100cqw, 92cqh * 0.73) !important;
   aspect-ratio: 0.73;
   padding: 0;
   overflow: visible;
   color: var(--sg-ink);
   text-align: left;
   border: none;
+  /* --poster-img is the activity's picture (set in poster.jsx);
+     no picture → the paper texture shows */
   background:
+    var(--poster-img, none) center / cover no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
       center / cover,
     #e9e8df;

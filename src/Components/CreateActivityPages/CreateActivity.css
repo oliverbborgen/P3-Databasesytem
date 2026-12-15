@@ -469,8 +469,11 @@
   position: relative;
   display: flex;
   flex-direction: column;
+  align-items: center;
   min-height: 0;
   padding-top: 58px;
+  /* lets the poster below size itself from this column's width and height */
+  container-type: size;
 }
 
 /* "Poster preview" taped label */
@@ -494,7 +497,14 @@
 
 .size:has(> .createActivityLayout) .pictureUpload {
   position: relative;
-  flex: 1;
+  /* same shape as the posters on Discover and the dashboard (width 0.73 ×
+     height), as big as fits in the column */
+  flex: none;
+  width: min(100cqw, 100cqh * 0.73);
+  height: auto;
+  aspect-ratio: 0.73;
+  /* text and + button below scale with the poster */
+  container-type: size;
   flex-direction: column;
   min-height: 0;
   border: none;
@@ -533,23 +543,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: min(26px, 7cqh);
   font-size: 0;
+  text-align: center;
 }
 
 .size:has(> .createActivityLayout) .pictureUpload > span::before {
   content: "Upload a picture";
-  font-size: clamp(24px, 2.4vw, 38px);
+  font-size: clamp(14px, 11cqw, 38px);
 }
 
 .size:has(> .createActivityLayout) .pictureUpload > span::after {
   content: "+";
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 64px;
+  width: min(64px, 20cqw);
+  height: min(64px, 20cqw);
   border-radius: 50%;
-  font-size: 32px;
+  font-size: min(32px, 10cqw);
   color: #fff;
   background: linear-gradient(180deg, #a862b8, #8a4c9c);
   box-shadow: var(--ca-shadow);
@@ -676,8 +687,13 @@
   content: "";
   width: 32px;
   height: 32px;
+  flex: none;
   border-radius: 50%;
-  background: repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 8px 8px;
+  /* --organiser-img is the chosen group's picture (set in DescribeActivity.jsx).
+     No group or no picture → the checkered circle shows instead. */
+  background:
+    var(--organiser-img, none) center / cover no-repeat,
+    repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 8px 8px;
 }
 
 .size:has(> .createActivityLayout) .organiserPanel {

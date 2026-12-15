@@ -409,6 +409,28 @@
   background: #ffffff;
   border-radius: 8px;
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+
+/* hover (and keyboard focus): cream card, purple outline, purple title.
+   The outline is drawn inside the card, so the scrolling list never cuts it off. */
+.DashboardContentLayout .postLimit {
+  cursor: pointer;
+  border-radius: 8px;
+  outline: none;
+}
+
+.DashboardContentLayout .postLimit:hover .postStyle,
+.DashboardContentLayout .postLimit:focus-visible .postStyle {
+  background: #fdf8e6;
+  box-shadow:
+    inset 0 0 0 2px #9653a8,
+    0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.DashboardContentLayout .postLimit:hover .postTittle,
+.DashboardContentLayout .postLimit:focus-visible .postTittle {
+  color: #7c3f92;
 }
 
 .DashboardContentLayout .postStyle::before {
@@ -440,6 +462,7 @@
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
+  transition: color 0.15s;
 }
 
 .DashboardContentLayout .postDate {
