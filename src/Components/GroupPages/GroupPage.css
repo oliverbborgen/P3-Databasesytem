@@ -18,9 +18,10 @@
 
 .group-card-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(400px, 400px));
     gap: 16px;
     padding: 16px;
+    justify-content: center;
 }
 .group-card {
     display: flex;
@@ -118,9 +119,6 @@ Fra denne linje er det specifikke grupper
 ____________________________________________________
 */
 
-.background{
-    background: #770ec2
-}
 .big-group-pic {
     width: 250px;
     height: 250px;
@@ -643,7 +641,6 @@ ____________________________________________________
 .SpecificGroupBoardBackground .specificGroupParticipantsText {
   align-items: baseline;
   gap: 6px;
-  margin-top: 8px;
 }
 
 .SpecificGroupBoardBackground .specificGroupParticipantsTextNoUnderLine,

@@ -57,11 +57,34 @@
     box-shadow: 0 4px 4px 0 rgba(55, 28, 5, 0.25);
 }
 
+.nav-btn-round {
+    padding: 0;
+    margin: 0;
+    border-radius: 0px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    width: 50px;
+    height: 50px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 50%;
+    background: var(--Paper, #FFE);
+/* ButtonDropShadow */
+    box-shadow: 0 4px 4px 0 rgba(55, 28, 5, 0.25);
+}
+
 .nav-btn:hover #navbarIcon {
     fill: #510d53;
     /* transform: scale(1.15); -- Makes icons bigger, but viewbox value doesn't change – too low prio to fix right now - Nana*/
 }
 
+
+.nav-btn-round:hover #navbarIcon {
+    fill: #510d53;
+    /* transform: scale(1.15); -- Makes icons bigger, but viewbox value doesn't change – too low prio to fix right now - Nana*/
+}
 .dropdown {
     position: relative;
     display: inline-block;

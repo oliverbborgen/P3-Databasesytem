@@ -105,7 +105,7 @@ const [expanded, setExpanded] = useState(false);
             <div className="group-card-container">
             {groups.map((group) => (
                 <div className={group.verification ? "group-card-verified" : "group-card"} key={group.groupId} onClick={() => changePage(group.groupId)}>
-                       <img
+                    <img
                             src={`/api/infopic/${group.information.informationId}`}
                             alt={group.information.name}
                             className="group-card-image"

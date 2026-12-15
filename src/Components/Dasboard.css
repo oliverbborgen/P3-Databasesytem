@@ -364,8 +364,8 @@
   content: "My Upcoming";
 }
 
-.DashboardContentLayout .activityListContainer:nth-of-type(2)::before {
-  content: "Followed Groups";
+.DashboardContentLayout .activityListContainer::before {
+  content: "Group activites";
 }
 
 .DashboardContentLayout .containerPos {

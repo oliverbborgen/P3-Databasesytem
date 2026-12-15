@@ -35,7 +35,7 @@ export default function Dashboard() {
       const session = await loadSession()
 
       if (!session?.authenticated) {
-        navigate('/login')
+        navigate('/')
         return
       }
 
@@ -201,9 +201,6 @@ export default function Dashboard() {
         <div className="DashboardActivitiesLayout">
           <div className="DashboardActivityCards">
             <div className="DashboardUpcomingGroupsActivities">
-              <button onClick={() => navigate('/Myactivities')}>
-                See all activities
-              </button>
               <div className={'activityListContainer'} >
                 <ListingMain version = {2}/>
               </div>
@@ -212,18 +209,6 @@ export default function Dashboard() {
               </div>
 
             </div>
-            <div className="DashboardUpcomingGroupsActivities">
-              <button onClick={() => navigate('/Activitiesfollowedgroups')}>
-                See all group activities
-              </button>
-            </div>
-          </div>
-          <div className="DashboardPatchNotes">
-            <h2>Patch notes</h2>
-            <ul>
-              <li>Added bulletin board to dashboard</li>
-              <li>Updated logo</li>
-            </ul>
           </div>
         </div>
       </div>
