@@ -258,7 +258,11 @@
   color: var(--db-ink);
   text-align: left;
   border: none;
+  /* --poster-img is set per poster in poster.jsx (the activity's uploaded
+     picture). If there is none, that layer is skipped and the paper shows. */
   background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0) 30%),
+    var(--poster-img, none) center / cover no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.014' numOctaves='4' seed='3'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
       center / cover,
     #e9e8df;
@@ -316,62 +320,6 @@
     radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 12%, transparent 14%),
     radial-gradient(circle at 40% 35%, #e2674a, #8f2c1a 75%);
   box-shadow: 3px 5px 5px rgba(0, 0, 0, 0.35);
-}
-
-/* hover details (location, creator, tags) – readable sizes, one line each */
-.DashboardContentLayout .discoverContainer .addressBackground {
-  display: flex;
-  align-items: center;
-  height: auto;
-  min-height: 10%;
-  overflow: hidden;
-}
-
-.DashboardContentLayout .discoverContainer .addressText,
-.DashboardContentLayout .discoverContainer .creatorName,
-.DashboardContentLayout .discoverContainer .creatorEmail {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.DashboardContentLayout .discoverContainer .addressText {
-  display: block;
-  width: 100%;
-  padding: 4px 8px;
-  font-size: 12px !important;
-  font-weight: 600;
-}
-
-.DashboardContentLayout .discoverContainer .creatorName {
-  height: auto;
-  left: 32%;
-  width: 66%;
-  font-size: 12px !important;
-  font-weight: 600;
-}
-
-.DashboardContentLayout .discoverContainer .creatorEmail {
-  font-size: 9px;
-}
-
-.DashboardContentLayout .discoverContainer .activityTagList {
-  flex-wrap: nowrap; /* one row of tags; extra ones are cut off */
-  gap: 4px;
-  padding: 0 6px;
-  overflow: hidden;
-}
-
-.DashboardContentLayout .discoverContainer .activityTag {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-.DashboardContentLayout .discoverContainer .activityTag {
-  padding: 2px 8px;
-  font-size: 10px !important;
-  background: #2fc7b4;
-  border-radius: 4px;
 }
 
 /* ---------- "My Upcoming" and "Followed Groups" columns ---------- */
@@ -468,7 +416,10 @@
   grid-row: 1 / -1;
   grid-column: 1;
   align-self: stretch;
+  /* --post-img is the activity's picture, set in ActivitySideList.jsx.
+     No picture → that layer is skipped and the paper texture shows. */
   background:
+    var(--post-img, none) center / cover no-repeat,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='4' seed='5'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
       center / cover,
     #e9e8df;

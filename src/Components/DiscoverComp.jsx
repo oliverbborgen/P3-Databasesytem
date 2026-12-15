@@ -223,20 +223,20 @@ export function Discover() {
     }, []);
 
 
-    function CreateTagsList(index){
-        const currentTags = activityTags[index] ?? [];
-        return(
-            <>
-                {smallList.map(t => (
+function CreateTagsList(index){
+    const currentTags = activityTags[index] ?? [];
+    const smallList = currentTags.filter((t) => t != null).slice(0, 4);
 
-                    <div className={'activityTag'} key={t.tag.tagId}>
-                        {t.tag.title}
-                    </div>
-
-                ))}
-            </>
-        )
-    }
+    return(
+        <>
+            {smallList.map(t => (
+                <div className={'activityTag'} key={t.tag.tagId}>
+                    {t.tag.title}
+                </div>
+            ))}
+        </>
+    )
+}
 
     function getGroupByID(groupID){
         for (let i = 0; i < groups.length; i++){
