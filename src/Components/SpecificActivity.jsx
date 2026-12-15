@@ -6,7 +6,10 @@ import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import {getFacilities} from "@/Api/Facility"
 import {getGroupById} from "@/Api/Group"
 import Back from "@/assets/back.svg";
-import { getAllParticipants, getMyGoingStatus, joinActivity, leaveActivity} from "../Api/Participants.js";
+import { getAllParticipants, getMyGoingStatus, joinActivity, leaveActivity} from "../Api/Participants.js";import { useLocation, useNavigate } from "react-router-dom";
+
+
+
 
 // Format the activity start date and time for the detail header.
 function formatActivityDateTime(value) {
@@ -63,6 +66,7 @@ export function OpenActivity ({ID, onBack}) {
     // Going and bookmarked
     const [bookmarked, setBookmarked] = useState(false);
     const [going, setGoing] = useState(false);
+    const navigate = useNavigate();
 
     //
     useEffect(() => {
@@ -236,7 +240,7 @@ export function OpenActivity ({ID, onBack}) {
     return(
         <>
             <div className={'background'}>
-                <div className="activityBackButton" onClick={onBack}>
+                <div className="activityBackButton" onClick={() => navigate(-1)}>
                     <img src={Back} alt="Back" className="activityBackIcon" />
                     <h3 className="activityBackText">Back</h3>
                 </div>

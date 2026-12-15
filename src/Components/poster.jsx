@@ -1,6 +1,7 @@
 import "@/Components/Dasboard.css"
 import "@/Components/DiscoverCSS.css"
 import "@/App.css"
+import { useNavigate, useLocation } from "react-router-dom";
 
 function splitStringDate(string) {
     const [date] = string.split("T");
@@ -21,13 +22,20 @@ function stableRandom(seed, min, max) {
     return Math.floor(fraction * (max - min + 1)) + min;
 }
 
+
 export function CreatePosters({
     activityPosts = [],
     onSelect,
     groups = [],
     getUserByActivityID,
     createTagsList,
-}) {
+}) 
+{
+    const navigate = useNavigate();
+
+    const changePage = (activityId) => {
+    navigate(`/Specificactivity/${activityId}`);
+    }
     return (
         <>
             {activityPosts.map((p, index) => {
@@ -55,7 +63,8 @@ export function CreatePosters({
                             width: "33.33%",
                             height: "48%",
                             left: "0%",
-                        }}
+                        }} 
+                        onClick={() => changePage(p.activityId)}
                     >
                         <button
                             className="poster"
@@ -67,7 +76,7 @@ export function CreatePosters({
                                 width: "55%",
                                 "--poster-img": pictureUrl,
                             }}
-                            onClick={() => onSelect?.(p.activityId)}
+                            onClick={() => changePage(p.activityId)}
                         >
                             <div>
                                 <div className="headerPanel">
