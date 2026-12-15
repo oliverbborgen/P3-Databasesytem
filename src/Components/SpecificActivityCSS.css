@@ -1,4 +1,3 @@
-
 .background{
     position: absolute;
     width: 100%;
@@ -197,58 +196,6 @@
     font-size: 1.2vw;
 }
 
-
-
-
-.chatBackground{
-    position: absolute;
-    float: left;
-    height: 35vw;
-    width: 58%;
-    left: 40%;
-    top: 62vw;
-    background: #FFFFFF;
-    border-radius: 15px;
-    z-index: 1090;
-}
-
-.chatInputField{
-    position: absolute;
-    width: 80%;
-    height: 4vw;
-    top: 30vw;
-    left: 10%;
-    border-radius: 25px;
-    background: #dfdfdf;
-    border: 3px solid #656565;
-}
-
-.mapPosition{
-    position: absolute;
-    width: 37%;
-    height: 35vw;
-    top: 62vw;
-    left: 2%;
-    z-index: 1060;
-}
-
-.mapLocation{
-    position: absolute;
-    width: 100%;
-    height: 5vw;
-    top: 30vw;
-    z-index: 1080;
-    background: #ffffff;
-}
-
-.mapLocationText{
-    position: absolute;
-    width: 100%;
-    height: 5vw;
-    top: 1vw;
-    left: 5%;
-}
-
 .activityActionButton {
     position: absolute;
     display: flex;
@@ -274,4 +221,413 @@
 
 .activityActionButton .going-button-active {
     background: #71AFE3;
+}
+
+
+/* =====================================================================
+   SPECIFIC ACTIVITY – new look, fits on one screen (matches the mock-up)
+   Scoped to the .background that holds the activity's back button, so
+   other pages' .background elements are not affected.
+   Poster on the left; date, title, location, buttons and the cream info
+   card on the right. The page is exactly one window tall: the poster
+   sizes itself to fit, and a long description scrolls inside the card.
+   ===================================================================== */
+
+.background:has(> .activityBackButton) {
+  --sa-paper: #fffde8;
+  --sa-cream: #ecdfbb;
+  --sa-line: #e2cfa6;
+  --sa-ink: #1a1a1a;
+  --sa-tag: #4aaecb;
+  --sa-top: 92px;    /* 80px fixed navbar + gap */
+  --sa-bottom: 24px;
+  /* the poster column is as wide as the poster: limited by the screen
+     width AND by the height available under the navbar */
+  --sa-poster-w: min(38vw, calc((100vh - var(--sa-top) - var(--sa-bottom) - 44px - 26px) * 0.69));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--sa-poster-w) minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr);
+  grid-template-areas:
+    "back   back  back"
+    "poster date  date"
+    "poster title title"
+    "poster loc   btns"
+    "poster info  info";
+  column-gap: 38px;
+  width: auto;
+  height: 100vh;
+  height: 100dvh;
+  padding: var(--sa-top) 40px var(--sa-bottom);
+  box-sizing: border-box;
+  overflow: hidden; /* never scrolls – everything fits in the window */
+  font-family: "Barlow", "Segoe UI", system-ui, sans-serif;
+  color: var(--sa-ink);
+  background: transparent; /* show the site background */
+  z-index: auto;
+}
+
+/* ---------- Back ---------- */
+
+.background:has(> .activityBackButton) .activityBackButton {
+  grid-area: back;
+  position: static;
+  width: fit-content;
+  height: 44px;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+.background:has(> .activityBackButton) .activityBackText {
+  font-family: inherit;
+  font-size: 22px;
+}
+
+/* ---------- Date, title, location (white, on the background) ---------- */
+
+.background:has(> .activityBackButton) .dateTitle,
+.background:has(> .activityBackButton) .title,
+.background:has(> .activityBackButton) .locationTitle {
+  position: static;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.background:has(> .activityBackButton) .dateTitle {
+  grid-area: date;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(17px, 1.5vw, 24px);
+  font-weight: 600;
+}
+
+.background:has(> .activityBackButton) .dateTitle::before {
+  content: "\f1e8"; /* bootstrap-icons calendar-event */
+  font-family: "bootstrap-icons";
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+.background:has(> .activityBackButton) .title {
+  grid-area: title;
+  margin: 2px 0 4px;
+  font-size: clamp(34px, min(4vw, 6.5vh), 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  overflow-wrap: anywhere;
+}
+
+.background:has(> .activityBackButton) .locationTitle {
+  grid-area: loc;
+  align-self: end;
+  margin-bottom: 16px;
+  font-size: clamp(16px, 1.45vw, 23px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* ---------- Going / Bookmarked buttons (right of the location) ---------- */
+
+.background:has(> .activityBackButton) .activityActionButton {
+  grid-area: btns;
+  position: static;
+  align-self: end;
+  justify-self: end;
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px 16px;
+}
+
+.background:has(> .activityBackButton) .activityActionButton button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--sa-ink);
+  background: var(--sa-cream);
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.15s;
+}
+
+.background:has(> .activityBackButton) .activityActionButton button:hover {
+  filter: brightness(0.96);
+  transform: translateY(-1px);
+}
+
+/* Going first, like the mock-up (it is the 2nd button in the code) */
+.background:has(> .activityBackButton) .activityActionButton button:nth-child(2) {
+  order: -1;
+}
+
+/* icons: outline when off, filled when on */
+.background:has(> .activityBackButton) .activityActionButton button::after {
+  font-family: "bootstrap-icons";
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.background:has(> .activityBackButton) .activityActionButton button:nth-child(1)::after { content: "\f1a2"; } /* bookmark */
+.background:has(> .activityBackButton) .activityActionButton button:nth-child(2)::after { content: "\f26b"; } /* check-circle */
+
+.background:has(> .activityBackButton) .activityActionButton .bookmark-button-active {
+  background: #f1c856;
+}
+
+.background:has(> .activityBackButton) .activityActionButton .bookmark-button-active::after {
+  content: "\f199" !important; /* bookmark-fill */
+}
+
+.background:has(> .activityBackButton) .activityActionButton .going-button-active {
+  background: #71afe3;
+}
+
+.background:has(> .activityBackButton) .activityActionButton .going-button-active::after {
+  content: "\f26a" !important; /* check-circle-fill */
+}
+
+/* ---------- Poster (left) ---------- */
+
+.background:has(> .activityBackButton) .posterImage {
+  grid-area: poster;
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 0.69;
+  align-self: start;
+  margin-top: 26px; /* room for the pin */
+  background: none;
+  z-index: 1;
+}
+
+.background:has(> .activityBackButton) .posterImage .posterDetail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  rotate: none;
+  /* --poster-img is the activity's picture (set in SpecificActivity.jsx).
+     No picture → that layer is skipped and the paper texture shows. */
+  background:
+    var(--poster-img, none) center / cover no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='870'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='4' seed='7'/%3E%3CfeDiffuseLighting lighting-color='%23eeede3' surfaceScale='2.2'%3E%3CfeDistantLight azimuth='45' elevation='60'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")
+      center / cover,
+    #e9e8df;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* big red push pin */
+.background:has(> .activityBackButton) .posterImage .posterDetail .pin {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  width: clamp(44px, 4.6vw, 72px);
+  height: auto;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0 12%, transparent 14%),
+    radial-gradient(circle at 40% 35%, #e2674a, #8f2c1a 75%);
+  box-shadow: 4px 7px 7px rgba(0, 0, 0, 0.35);
+  z-index: 2;
+}
+
+/* ---------- Cream info card (right) ---------- */
+
+.background:has(> .activityBackButton) .infoPanel {
+  grid-area: info;
+  position: static;
+  align-self: stretch; /* fills the space down to the bottom of the poster */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* the description row takes only the room that is left, so a long
+     description scrolls inside its box instead of leaving the card */
+  grid-template-rows: auto minmax(0, max-content) auto auto;
+  align-content: start;
+  grid-template-areas:
+    "img  owner pub"
+    "desc desc  desc"
+    "part part  part"
+    "tags tags  tags";
+  column-gap: 16px;
+  row-gap: 14px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 16px 18px 20px;
+  box-sizing: border-box;
+  background: var(--sa-paper);
+  border-radius: 18px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.background:has(> .activityBackButton) .profilImage {
+  grid-area: img;
+  position: static;
+  width: 64px;
+  height: 64px;
+  background: repeating-conic-gradient(#e6e6e6 0 25%, #fafafa 0 50%) 0 0 / 14px 14px;
+  border-radius: 50%;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.background:has(> .activityBackButton) .owner {
+  grid-area: owner;
+  position: static;
+  align-self: center;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.background:has(> .activityBackButton) .Publicity {
+  grid-area: pub;
+  position: static;
+  align-self: center;
+  width: auto;
+  height: auto;
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* the description is the part that scrolls if it is very long */
+.background:has(> .activityBackButton) .description {
+  grid-area: desc;
+  position: static;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px;
+  background: #ffffff;
+  border: 1px solid #d9bb8c;
+  border-radius: 16px;
+  scrollbar-width: thin;
+}
+
+.background:has(> .activityBackButton) .descriptionText {
+  position: static;
+  width: auto;
+  height: auto;
+  font-size: 17px;
+  line-height: 1.4;
+  color: var(--sa-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* participants and tags, separated by thin lines */
+.background:has(> .activityBackButton) .activityParticipants,
+.background:has(> .activityBackButton) .activityTags {
+  position: static;
+  width: auto;
+  font-size: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--sa-line);
+}
+
+.background:has(> .activityBackButton) .activityParticipants {
+  grid-area: part;
+}
+
+.background:has(> .activityBackButton) .activityTags {
+  grid-area: tags;
+}
+
+/* the "Participants" / "Tags" headings are not in the mock-up,
+   so they are hidden visually (screen readers still read them) */
+.background:has(> .activityBackButton) .activityParticipants h3,
+.background:has(> .activityBackButton) .activityTags h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.background:has(> .activityBackButton) .activityParticipants p,
+.background:has(> .activityBackButton) .activityTags p {
+  margin: 0;
+}
+
+.background:has(> .activityBackButton) .activityTagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.background:has(> .activityBackButton) .activityTag {
+  padding: 7px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--sa-ink);
+  background: var(--sa-tag);
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* ---------- Narrow screens: one column that may scroll ---------- */
+
+@media (max-width: 900px) {
+  .background:has(> .activityBackButton) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "back"
+      "date"
+      "title"
+      "loc"
+      "btns"
+      "poster"
+      "info";
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: var(--sa-top) 20px 30px;
+  }
+
+  .background:has(> .activityBackButton) .activityActionButton {
+    justify-self: start;
+    margin: 0 0 20px;
+  }
+
+  .background:has(> .activityBackButton) .posterImage {
+    width: min(100%, 420px);
+    max-height: none;
+    justify-self: center;
+    margin: 20px 0 28px;
+  }
+
+  .background:has(> .activityBackButton) .infoPanel {
+    align-self: start;
+    grid-template-rows: auto auto auto auto;
+  }
+
+  .background:has(> .activityBackButton) .description {
+    overflow: visible;
+  }
 }

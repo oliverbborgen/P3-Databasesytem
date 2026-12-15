@@ -116,7 +116,7 @@ useEffect(() => {
             <Link to="/Discoveractivities" className="dropdown-item">Discover</Link>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 246 1" fill="none"> 
               <g id="seperator">
-                <path d="M0.5 0.5L245.5 0.5" stroke-linecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
+                <path d="M0.5 0.5L245.5 0.5" strokeLinecap="round" stroke="var(--DarkPaper, #EEDDB4)"/>
               </g>
             </svg>
             <Link to="/Activitymap" className="dropdown-item">Activity map</Link>
