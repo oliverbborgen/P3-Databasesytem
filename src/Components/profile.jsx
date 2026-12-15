@@ -16,7 +16,7 @@ export function Profile() {
     async function handleLogout() {
       try {
       await logoutUser()
-      navigate('/Login')
+      navigate('/')
     } catch (error) {
       console.log(error instanceof Error ? error.message : 'Logout failed')
     }

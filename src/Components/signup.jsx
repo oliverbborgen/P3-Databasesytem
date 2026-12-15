@@ -63,7 +63,7 @@ const Signup = () => {
         fieldOfStudy: form.fieldOfStudy,
         password: form.password,
       })
-      navigate('/Login')
+      navigate('/')
     } catch (err) {
       setError(err.message) //"An account with this email already exists"
     }
@@ -119,7 +119,7 @@ const Signup = () => {
           </div>
         </form>
             <div className='login'>
-                <Link to="/login" className="signup-link">Already have an account?</Link>
+                <Link to="/" className="signup-link">Already have an account?</Link>
             </div>
       </div>
     </div>
