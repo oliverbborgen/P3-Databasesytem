@@ -9,12 +9,6 @@ import { getGroupById } from "@/api/Group.js"
 import { getAllParticipants } from "@/api/Participants.js"
 import {CreatePosters} from "@/Components/poster"
 
-export function randomNumber(min, max){
-    return(Math.floor(Math.random()
-            * (max - min + 1)) + min
-    )
-}
-
 // Splits the first part of the string
 function splitStringDate(string){
     let newString = []
@@ -186,16 +180,9 @@ export function Discover() {
             setGroups(tempGroup)
             setUsers(tempUser)
 
-            // Add the visual properties used by the posters
-            const postsWithPositions = data.map(p => ({
-                ...p,
-                zIndex: randomNumber(1020, 1030),
-                rotation: randomNumber(-5, 5),
-                top: randomNumber(8, 12)
-            }));
 
             // Update the displayed activities
-            setActivityPosts(postsWithPositions);
+            setActivityPosts(data);
             setHeight(31 * Math.ceil(data.length / 4));
 
             // Close the filter popup
@@ -233,14 +220,8 @@ export function Discover() {
                     tempGroup.push(await getGroupById(data[i].groupId))
                 }
             }
-            // saves the activities with random positions and rotations to the state
-        const postsWithPositions = data.map(p => ({
-            ...p,
-            zIndex: randomNumber(1020, 1030),
-            rotation: randomNumber(-5, 5),
-            top: randomNumber(8, 12)
-        }));
-            setActivityPosts(postsWithPositions);
+
+            setActivityPosts(data);
             setHeight((31 * Math.ceil(data.length / 4)))
             setActivityTags(tempTag)
             setGroups(tempGroup)
