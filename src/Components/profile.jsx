@@ -1,32 +1,33 @@
 import Navbar from "@/Components/Navbar";
 import "./profileCSS.css"
+import "@/App.css"
 import {loadSession, logoutUser} from "@/Api/User";
 import { useNavigate } from 'react-router-dom'
 import {useEffect, useState} from "react";
 
-export default function profile() {
+export function Profile() {
 
-    const [user,setUser] = useState()
+    const [currentName, setCurrentName] = useState()
+    const [currentEmail, setCurrentEmail] = useState()
+    const [currentPassword, setCurrentPassword] = useState()
+
 
     const navigate = useNavigate();
     async function handleLogout() {
-    setBusy(true)
       try {
       await logoutUser()
       navigate('/Login')
     } catch (error) {
-      setMeMessage(error instanceof Error ? error.message : 'Logout failed')
-    } finally {
-      setBusy(false)
+      console.log(error instanceof Error ? error.message : 'Logout failed')
     }
   }
 
     useEffect(() => {
         (async function () {
             const tempUser = await loadSession()
-
-            setUser( await tempUser)
-            console.log(tempUser)
+            //console.log(tempUser)
+            setCurrentName( await tempUser.name)
+            setCurrentEmail(await tempUser.email)
         }())
     }, []);
 
@@ -36,11 +37,15 @@ export default function profile() {
             <>
                 <div className={'profilePic'}></div>
                 <div className={'shortText'}>
-                    Jacob
+                    {currentName}
                 </div>
-                <div className={'shortText'} style={{top: '60%'}}>
-                    Email
+                <div className={'shortText'} style={{top: '55%'}}>
+                    {currentEmail}
                 </div>
+                <div className={'logOut'}>
+                    <LogOut handleLogout={handleLogout} title={'Log out'}/>
+                </div>
+
             </>
         )
     }
@@ -65,9 +70,7 @@ export default function profile() {
 function LogOut({title, handleLogout, link}) {
   return (
     <a href={link}>
-      <div>
-          <button onClick={handleLogout}>{title}</button>
-      </div>
+        <button className={'button'} style={{color: "black", fontSize: "large"}} onClick={handleLogout}>{title}</button>
     </a>
   );
 }

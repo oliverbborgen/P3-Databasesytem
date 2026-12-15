@@ -4,7 +4,7 @@
     height: 80%;
     width: 30%;
     top: 10%;
-    left: 5%;
+    left: 35%;
     background: #FFFFFF;
     border-radius: 5%;
 }
@@ -21,9 +21,20 @@
 
 .shortText{
     position: absolute;
-    width: 100%;
-    top: 50%;
+    width: 60%;
+    height: 5%;
+    top: 40%;
+    left: 20%;
     text-align: center;
     color: black;
     z-index: 1200;
+    border-radius: 20px;
+    border: 1px solid black;
+}
+
+
+.logOut{
+    position: absolute;
+    top: 90%;
+    left: 40%;
 }

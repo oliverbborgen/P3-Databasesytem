@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import Profile from "@/Components/profile";
+import { Profile } from "@/Components/profile";
 
 export default function ProfilePage() {
   const { pathname } = useLocation();
