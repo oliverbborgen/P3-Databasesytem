@@ -43,10 +43,10 @@ export function CreatePosters({
                 const groupId = p.groupId ?? p.information?.groupId;
                 const group = groups.find((item) => item.groupId === groupId);
 
-                // use the values Discover saved, otherwise a stable one per activity
-                const rotation = p.rotation ?? stableRandom(p.activityId, -5, 5);
-                const top = p.top ?? stableRandom(p.activityId + 1, 8, 12);
-                const zIndex = p.zIndex ?? stableRandom(p.activityId + 2, 1020, 1030);
+                // Generate stable visual properties based on the activity ID
+                const rotation = stableRandom(p.activityId, -5, 5);
+                const top = stableRandom(p.activityId + 1, 8, 12);
+                const zIndex = stableRandom(p.activityId + 2, 1020, 1030);
 
                 // the activity's uploaded picture, used as the poster background
                 // (DiscoverCSS.css / Dasboard.css draw it; no picture → paper)
