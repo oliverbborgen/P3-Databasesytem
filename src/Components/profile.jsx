@@ -8,7 +8,7 @@ export default function profile() {
     setBusy(true)
       try {
       await logoutUser()
-      navigate('/Login')
+      navigate('/')
     } catch (error) {
       setMeMessage(error instanceof Error ? error.message : 'Logout failed')
     } finally {
@@ -27,7 +27,7 @@ return (
             <li><PollsByMe title="Polls by me"/></li>
             <li><GroupsByMe title="Groups by me"/></li>
             <li><TOS title="Terms of Service"/></li>
-            <li><LogOut title="Log out" handleLogout={handleLogout} link="/login"/></li>
+            <li><LogOut title="Log out" handleLogout={handleLogout} link="/"/></li>
           </main>
         </div>
       );

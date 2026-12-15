@@ -27,7 +27,7 @@ export default function Navbar() {
     event.preventDefault();
     try {
       await logoutUser();
-      navigate("/Login");
+      navigate("/");
     } catch (error) {
       window.alert(error instanceof Error ? error.message : "Logout failed");
     }

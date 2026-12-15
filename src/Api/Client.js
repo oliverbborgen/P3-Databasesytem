@@ -20,7 +20,7 @@ export async function request(path, options = {}) {
   });
   if (res.status === 401 && path !== "/auth/login" && path !== "/auth/register"){
     localStorage.removeItem("user");
-    window.location.href = "/login";
+    window.location.href = "/";
     throw new Error("Unauthorized. Redirecting to login.");
   }
 
