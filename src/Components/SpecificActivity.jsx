@@ -1,6 +1,5 @@
 import {useEffect, useState} from "react";
 import "./SpecificActivityCSS.css"
-import {MapContainer, Marker, TileLayer} from "react-leaflet";
 import {getActivityById} from "@/Api/Activity"
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import {getFacilities} from "@/Api/Facility"
@@ -261,7 +260,15 @@ export function OpenActivity ({ID, onBack}) {
                 </div>
 
                 <div className={'posterImage'}>
-                    <div className="poster posterDetail">
+                    {/* the activity's picture from the database; no picture → paper */}
+                    <div
+                        className="poster posterDetail"
+                        style={{
+                            "--poster-img": activity?.information?.informationId != null
+                                ? `url("/api/infopic/${activity.information.informationId}")`
+                                : undefined,
+                        }}
+                    >
                         <div className="pin"></div>
                     </div>
                 </div>
@@ -328,32 +335,6 @@ export function OpenActivity ({ID, onBack}) {
                     </div>
                 </div>
 
-                <div className={'chatBackground'}>
-                    <div className={'chatInputField'}>
-
-                    </div>
-                </div>
-                <div className={'mapPosition'}>
-                    <MapContainer center={[57.01248964906922, 9.990847676851102]} zoom={18} maxZoom={19}  minZoom={14} scrollWheelZoom={true} style={{ height: '100%', width: '100%' }}>
-                        <TileLayer
-                            //attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-                            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        />
-                        <Marker position={[57.01248964906922, 9.990847676851102]}></Marker>
-                    </MapContainer>
-
-                    <div className={'mapLocation'}>
-                        <div className={'mapLocationText'}>
-                            {activity?.location ?? "Loading location..."}
-                            {facility?.name && (
-                                <>
-                                    <br />
-                                    {facility.name}
-                                </>
-                            )}
-                        </div>
-                    </div>
-                </div>
             </div>
         </>
 

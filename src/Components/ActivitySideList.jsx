@@ -1,4 +1,5 @@
 import {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 import {getAllActivities} from "@/Api/Activity.js";
 import "./ActivitySideListCSS.css"
 import {loadSession} from "@/Api/User.js";
@@ -34,6 +35,10 @@ function upcomingFirst(activities){
 export function ListingMain({version}){
 
     const [activityPosts, setActivityPosts] = useState([])
+    const navigate = useNavigate();
+
+    // opens the specific activity page (route in App.jsx: /Specificactivity/:ActivityID)
+    const openActivity = (activityId) => navigate(`/Specificactivity/${activityId}`);
 
     useEffect(() => {
         (async function () {
@@ -90,7 +95,20 @@ export function ListingMain({version}){
                     : undefined;
 
                 return (
-                    <div className={'postLimit'} key={a.activityId}>
+                    <div
+                        className={'postLimit'}
+                        key={a.activityId}
+                        role="link"
+                        tabIndex={0}
+                        style={{cursor: "pointer"}}
+                        onClick={() => openActivity(a.activityId)}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") {
+                                e.preventDefault();
+                                openActivity(a.activityId);
+                            }
+                        }}
+                    >
                         <div className={'postStyle'} style={{"--post-img": pictureUrl}}>
                             <div className={'postTittle'}>
                                 {a.information?.name}
