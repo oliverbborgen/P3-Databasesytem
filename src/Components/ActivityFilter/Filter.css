@@ -297,6 +297,7 @@
     border-radius: 10px;
     border: 1.5px solid #BC906B;
     outline: none;
+    background-color: white;
 }
 
 .group-item.group-item-selected {

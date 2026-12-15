@@ -406,19 +406,20 @@
 
 /* "Invite people" + round + button, search opens underneath */
 .size:has(> .group-content-layout) .Group-image-layout .groupInviteRow {
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
 }
 
-.size:has(> .group-content-layout) .Group-image-layout .groupInviteRow::before {
-  content: "Invite people";
-  margin-bottom: clamp(8px, 1.6vh, 16px);
+.groupInvite {
+  font-size: 19px;
+  font-weight: 500;
+  font-family: Barlow, Arial;
 }
 
 .size:has(> .group-content-layout) .Group-image-layout .groupInviteRow > .inviteButton {
   flex: 0 0 auto;
-  width: clamp(56px, 8vh, 88px);
-  height: clamp(56px, 8vh, 88px);
+  width: clamp(46px, 6vh, 88px);
+  height: clamp(46px, 6vh, 88px);
   padding: 0;
   font-size: 34px;
   font-weight: 300;
@@ -438,7 +439,9 @@
 .size:has(> .group-content-layout) .Group-image-layout .groupInvitePanel {
   position: static;
   width: 100%;
-  margin: 14px 0 0;
+  align-self: center;
+  margin-left: 1vh;
+  margin-top: 0.5vh;
   background: none;
 }
 
@@ -455,13 +458,15 @@
 }
 
 .size:has(> .group-content-layout) .Group-image-layout .inviteList {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 7vh;
+  width: 85%;
   max-height: 200px;
-  margin: 8px 0 0;
-  padding: 0;
+  margin: 0;
+  z-index: 40;
   overflow-y: auto;
-  list-style: none;
   background: #ffffff;
-  border: none;
   border-radius: 12px;
   box-shadow: var(--cg-shadow);
 }
@@ -483,6 +488,7 @@
 
 .size:has(> .group-content-layout) .Group-image-layout .inviteName {
   font-weight: 600;
+  color: black;
 }
 
 .size:has(> .group-content-layout) .Group-image-layout .inviteEmail {
