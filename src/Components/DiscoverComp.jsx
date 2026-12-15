@@ -163,11 +163,6 @@ export function Discover() {
             const tempGroup = []
             const data = tempData.filter((activity) => activity.information.public === true)
 
-
-            for (let i = 0; i < tempData.length; i++){
-            }
-
-
             for (let i = 0; i < data.length; i++){
                 tempTag.push(await getInformationTagsByInformationId(data[i].information.informationId))
             }
