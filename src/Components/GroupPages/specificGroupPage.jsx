@@ -342,7 +342,7 @@ const handleInviteUser = async (user) => {
                                     {group.information.description}
                                 </p>
                             </div>
-                            <p className="line">_______________________________________</p>
+                            <p className="line"></p>
                             <div>
                                 <div className="specificGroupParticipantContainer">
                                     {Array.isArray(memberRelations) && memberRelations.map((relation) => (
@@ -355,7 +355,7 @@ const handleInviteUser = async (user) => {
                                     <h3 className="specificGroupParticipantsTextNoUnderLine">{memberRelations.length}  Members </h3> 
                                 </div>
                             </div>
-                            <p className="line">_______________________________________</p>
+                            <p className="line"></p>
                             <div>
                                 {noGroupTags ? (
                                     groupTags[group?.information?.informationId].map((item) => {
