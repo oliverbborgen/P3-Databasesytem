@@ -510,7 +510,8 @@ ____________________________________________________
 }
 
 .line{
-    color: #eeddb4;
+  --db-line: #e6d6b0;
+  border-bottom: 1px solid var(--db-line);
 }
 
 .specificGroupParticipantsText{
