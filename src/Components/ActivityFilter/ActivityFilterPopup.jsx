@@ -119,7 +119,7 @@ export function ActivityFilterPopup({ onClose, onSave, initialFilters }) {
                 // Returner kun grupper, der ikke er en del af standardlisten og som matcher søgeteksten
                 return !isStandardGroup && name.toLowerCase().includes(term);
             });
- 
+
 
 
         // Gør søgeteksten til små bogstaver

@@ -406,19 +406,20 @@
 
 /* "Invite people" + round + button, search opens underneath */
 .size:has(> .group-content-layout) .Group-image-layout .groupInviteRow {
-  flex-direction: column;
+  flex-direction: row;
   align-items: flex-start;
 }
 
-.size:has(> .group-content-layout) .Group-image-layout .groupInviteRow::before {
-  content: "Invite people";
-  margin-bottom: clamp(8px, 1.6vh, 16px);
+.groupInvite {
+  font-size: 19px;
+  font-weight: 500;
+  font-family: Barlow, Arial;
 }
 
 .size:has(> .group-content-layout) .Group-image-layout .groupInviteRow > .inviteButton {
   flex: 0 0 auto;
-  width: clamp(56px, 8vh, 88px);
-  height: clamp(56px, 8vh, 88px);
+  width: clamp(46px, 6vh, 88px);
+  height: clamp(46px, 6vh, 88px);
   padding: 0;
   font-size: 34px;
   font-weight: 300;
@@ -438,7 +439,9 @@
 .size:has(> .group-content-layout) .Group-image-layout .groupInvitePanel {
   position: static;
   width: 100%;
-  margin: 14px 0 0;
+  align-self: center;
+  margin-left: 1vh;
+  margin-top: 0.5vh;
   background: none;
 }
 
@@ -455,13 +458,15 @@
 }
 
 .size:has(> .group-content-layout) .Group-image-layout .inviteList {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 7vh;
+  width: 85%;
   max-height: 200px;
-  margin: 8px 0 0;
-  padding: 0;
+  margin: 0;
+  z-index: 40;
   overflow-y: auto;
-  list-style: none;
   background: #ffffff;
-  border: none;
   border-radius: 12px;
   box-shadow: var(--cg-shadow);
 }
@@ -483,6 +488,7 @@
 
 .size:has(> .group-content-layout) .Group-image-layout .inviteName {
   font-weight: 600;
+  color: black;
 }
 
 .size:has(> .group-content-layout) .Group-image-layout .inviteEmail {
@@ -520,11 +526,12 @@
 /* the thin brown divider lines */
 .size:has(> .group-content-layout) .group-info::before,
 .size:has(> .group-content-layout) .group-info::after {
+  --db-line: #e6d6b0;
+  border-bottom: 1px solid var(--db-line);
   content: "";
   flex-shrink: 0;
   height: 2px;
   margin: clamp(12px, 2.6vh, 26px) 0;
-  background: linear-gradient(90deg, transparent, #c9a77d 8%, #b8916a 50%, #c9a77d 92%, transparent);
   opacity: 0.8;
 }
 
@@ -650,8 +657,6 @@
   display: inline-block;
   width: fit-content;
   padding-right: 1.45em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23000'/%3E%3Ccircle cx='8' cy='4.6' r='1.05' fill='%23fff'/%3E%3Crect x='7.05' y='6.6' width='1.9' height='5.6' rx='0.6' fill='%23fff'/%3E%3C/svg%3E")
-    right center / 0.95em 0.95em no-repeat;
 }
 
 /* "Set tags for group (At least 1)" */

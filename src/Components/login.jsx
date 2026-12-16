@@ -77,11 +77,6 @@ const handleSubmit = async (e) => {
                   autoComplete='off'
                   placeholder='Enter your password'
                   />
-                  {import.meta.env.DEV && (
-                    <p className='login-help'>
-                      Admin login: {ADMIN_CREDENTIALS.email} / {ADMIN_CREDENTIALS.password}
-                    </p>
-                  )}
                   {error && <p className='error'>{error}</p>}
                   <button type="submit" className="btn-solid theme-success">Sign in</button>
               </div>
