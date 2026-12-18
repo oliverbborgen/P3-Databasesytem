@@ -28,3 +28,6 @@ export const getAllGroups = () =>
 // Gets the groups a user is a member of
 export const getMyGroups = (userId) =>
   request(`/groups/user/${userId}`, { method: "GET" });
+
+export const deleteGroup = (groupId) =>
+    request(`/groups/${groupId}`, { method: "DELETE" });

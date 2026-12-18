@@ -32,6 +32,7 @@ export default function GroupDiscover() {
     //Henter alle ider fra array 
     const groupIds = groups.map((group) => group.informationId);
 
+    
 const [groupTags, setGroupTags] = useState([])
     useEffect(() => {
         if (groups.length === 0) return;
