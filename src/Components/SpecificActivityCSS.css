@@ -224,6 +224,7 @@
 }
 
 
+
 /* =====================================================================
    SPECIFIC ACTIVITY – new look, fits on one screen (matches the mock-up)
    Scoped to the .background that holds the activity's back button, so
@@ -397,6 +398,17 @@
 
 .background:has(> .activityBackButton) .activityActionButton .going-button-active::after {
   content: "\f26a" !important; /* check-circle-fill */
+}
+
+.background:has(> .activityBackButton) .activityActionButton .delete-button {
+  color: #ffffff;
+  background: #c92727;
+}
+
+.background:has(> .activityBackButton)
+.activityActionButton button.delete-button::after {
+  content: none;
+  display: none;
 }
 
 /* ---------- Poster (left) ---------- */

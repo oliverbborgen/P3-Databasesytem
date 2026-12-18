@@ -1,6 +1,6 @@
 import "@/Components/Dasboard.css";
 import { OpenActivity } from "@/Components/SpecificActivity";
-import {getGroupById , getGroupActivityById, getGroupMembers} from "@/Api/Group.js";
+import {getGroupById , getGroupActivityById, getGroupMembers, deleteGroup} from "@/Api/Group.js";
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import {createMemberRelation, deleteMemberRelation} from "@/Api/MemberRelation.js"
 import { useEffect, useState } from "react";
@@ -57,6 +57,7 @@ const currentUserRole = currentUserRelation?.role;
         setSelected(activityId);
         setOpen(true);
     };
+    //get memebers
 useEffect(() => {
     const fetchMember = async () => {
         try {
@@ -72,7 +73,7 @@ useEffect(() => {
             );
 
             if (!currentUser?.userId) {
-                throw new Error("Kunne ikke finde den aktuelle brugers ID.");
+                throw new Error("Could not find the specific user");
             }
 
             setCurrentUserId(currentUser.userId);
@@ -86,7 +87,7 @@ useEffect(() => {
 
             setFollowbutten(!isFollowing);
         } catch (error) {
-            console.error("Kunne ikke hente gruppens medlemmer:", error);
+            console.error("Could not get group members:", error);
         }
     };
 
@@ -116,7 +117,7 @@ useEffect(() => {
     }, [groupId]);
 
 
-
+// function to follow
     const handleFollow = async () => { 
         const session = await loadSession();
         const sessionId = session.Id
@@ -130,6 +131,7 @@ useEffect(() => {
         setMember(updatedMembers);
         setFollowbutten(false);
     };
+    //function for un forllow
     const handleUnFollow = async () => { 
         const session = await loadSession();
         const sessionId = session.Id
@@ -141,6 +143,11 @@ useEffect(() => {
         const updatedMembers = await getGroupMembers(groupId);
         setMember(updatedMembers);
         setFollowbutten(true);
+    };
+    //function for delete
+        const handleDelete = async () => { 
+            await deleteGroup(groupId)
+            navigate(`/Discovergroups`);
     };
 
 
@@ -161,6 +168,8 @@ useEffect(() => {
         return <OpenActivity ID={selected} onBack={() => setOpen(false)} />;
     }
 
+
+    //invite function to see all users to invite
 const [inviteOpen, setInviteOpen] = useState(false);
 const [search, setSearch] = useState("");
 const [users, setUsers] = useState([]);
@@ -190,11 +199,12 @@ const matches = term === ""
     )
 );
 
+//open close invite button
 const handleInviteGroup = () => {
     setInviteOpen((open) => !open);
 };
 
-
+// handels invite and creates member invitation
 const handleInviteUser = async (user) => {
     try {
         await createMemberRelation({
@@ -210,7 +220,7 @@ const handleInviteUser = async (user) => {
         console.error("Kunne ikke invitere brugeren:", error);
     }
 };
-
+// leave group update
     const handleUnMember = async () => { 
         const session = await loadSession();
         const sessionId = session.Id
@@ -295,8 +305,15 @@ const handleInviteUser = async (user) => {
                             )}
                             <div>
                                 {currentUserRole === "Owner" && (
+                                    <button onClick={handleDelete}>
+                                        Delete
+                                    </button>
+                                )}
+                            </div>
+                            <div>
+                                {currentUserRole === "Owner" && (
                                     <button onClick={handleInviteGroup}>
-                                        {inviteOpen ? "Luk invitation" : "Invite"}
+                                        {inviteOpen ? "Close invite" : "Invite"}
                                     </button>
                                 )}
 

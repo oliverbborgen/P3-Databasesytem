@@ -1,11 +1,12 @@
 import {useEffect, useState} from "react";
 import "./SpecificActivityCSS.css"
-import {getActivityById} from "@/Api/Activity"
+import {getActivityById , deleteActivity} from "@/Api/Activity"
 import {getInformationTagsByInformationId} from "@/Api/InformationTag"
 import {getFacilities} from "@/Api/Facility"
 import {getGroupById} from "@/Api/Group"
 import Back from "@/assets/back.svg";
 import { getAllParticipants, getMyGoingStatus, joinActivity, leaveActivity} from "../Api/Participants.js";import { useLocation, useNavigate } from "react-router-dom";
+import { loadSession } from "@/Api/User";
 
 
 
@@ -51,6 +52,16 @@ export function OpenActivity ({ID, onBack}) {
     const ownerRelation = Array.isArray(member)
         ? member.find((relation) => relation.role === "organiser")
         : null;
+
+    const [session, setSession] = useState()
+    const currentUserRelation = Array.isArray(member)
+    ? member.find(
+        (relation) =>
+            String(relation.user?.userId) === String(session.Id)
+    )
+    : null;
+
+const currentUserRole = currentUserRelation?.role;
     // information id of the organising group, used for its picture
     const organiserInfoId =
         ownerRelation?.group?.information?.informationId
@@ -98,6 +109,8 @@ export function OpenActivity ({ID, onBack}) {
 
     // Fetch all participants for this activity
     useEffect(() => {
+        loadSession()
+            .then(setSession)
         getAllParticipants(ID)
             .then(setMember)
             .catch((error) =>
@@ -200,6 +213,10 @@ export function OpenActivity ({ID, onBack}) {
         }
     };
 
+    const handleDelelet = async () =>{
+        await deleteActivity(ID)
+        navigate(-1)
+    }
 
     // Look up an optional selected facility to show its name with the address.
     useEffect(() => {
@@ -276,9 +293,9 @@ export function OpenActivity ({ID, onBack}) {
                         <div className="pin"></div>
                     </div>
                 </div>
-
+                {currentUserRole !== "organiser" && (
                 <div className={'activityActionButton'}>
-                     <button
+                    <button
                         className={bookmarked ? "bookmark-button-active" : ""}
                         onClick={() => setBookmarked(prev => !prev)}
                         >
@@ -291,7 +308,18 @@ export function OpenActivity ({ID, onBack}) {
                         >
                             {going ? "Going" : "Going"}
                         </button>
-                    </div>   
+                </div>   
+                )}
+                {currentUserRole === "organiser" && (
+                    <div className="activityActionButton">
+                        <button className={'delete-button'}
+                        onClick={handleDelelet}>
+                            Delete
+                        </button>
+                    </div>
+                )
+
+                }
                 <div className={'infoPanel'}>
                     <div className={'Publicity'}>
                         Publicity: {activity?.information?.public === true
