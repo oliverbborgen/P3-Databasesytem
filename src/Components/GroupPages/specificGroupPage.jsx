@@ -140,15 +140,19 @@ useEffect(() => {
             sessionId,
             groupId,
         )
-        const updatedMembers = await getGroupMembers(groupId);
+        const updatedMembers = await getGroupMembers(groupId); 
         setMember(updatedMembers);
         setFollowbutten(true);
     };
     //function for delete
         const handleDelete = async () => { 
-            await deleteGroup(groupId)
-            navigate(`/Discovergroups`);
-    };
+            try {
+                await deleteGroup(groupId);
+                navigate(`/Discovergroups`);
+            } catch (error) {
+                alert("could not delete group with an ungoing activity");
+            }
+        };
 
 
     //henter den grupppe der matcher groupId fra url'en
@@ -305,7 +309,8 @@ const handleInviteUser = async (user) => {
                             )}
                             <div>
                                 {currentUserRole === "Owner" && (
-                                    <button onClick={handleDelete}>
+                                    <button onClick={handleDelete}
+                                    className="delete">
                                         Delete
                                     </button>
                                 )}
